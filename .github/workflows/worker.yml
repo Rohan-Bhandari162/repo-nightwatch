@@ -1,0 +1,78 @@
+name: Omega and Tirion integration
+on:
+  push:
+    branches: ['nightwatch/worker-check']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  repair-test:
+    if: github.repository == 'Rohan-Bhandari162/repo-nightwatch' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify the signed release's pinned archive and executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --proto '=https' --proto-redir '=https' --retry 2 --max-time 240 -fsSL \
+            'https://github.com/tirioncode/tirion/releases/download/v0.5.0.983/tirion-x86_64-unknown-linux-musl.tar.gz' \
+            -o tirion.tar.gz
+          echo '1f6485f557e6669a2d766d57c0500490cc8fe2ecbd40a606ba7b7773d5b0529e  tirion.tar.gz' | sha256sum --check -
+          tar -xzf tirion.tar.gz tirion
+          echo '22a1619cc370d24c17693130c14bf692a53ee1a862beb4b0b7d73aa11a35b919  tirion' | sha256sum --check -
+          ./tirion --version
+      - name: Dispatch one existing lint diagnostic to the offline worker
+        shell: bash
+        run: |
+          set -euo pipefail
+          export TIRION_HOME="$RUNNER_TEMP/worker-home"
+          export PATH="$RUNNER_TEMP:$PATH"
+          export TIRION_OFFLINE=1
+          mkdir -m 700 -p "$TIRION_HOME/config"
+          cat > "$TIRION_HOME/config/user-settings.toml" <<'END_CONFIG'
+          [telemetry]
+          enabled = false
+          [traces]
+          uploads_enabled = false
+          [provider_profiles.llamacpp]
+          authentication = { primary = { source = "none" } }
+          base_url = "http://127.0.0.1:9931/v1"
+          [model_profiles.local]
+          provider_profile = "llamacpp"
+          base_model = "qwen3-4b"
+          reasoning_effort = "off"
+          [roles]
+          build = "local"
+          plan = "local"
+          ask = "local"
+          utility = "local"
+          END_CONFIG
+          source ops/model.sh
+          MODEL_CONTEXT=16384 prepare_model
+          npm run test:tirion
+          mapfile -t folders < <(find .worktrees -mindepth 1 -maxdepth 1 -type d)
+          [[ "${#folders[@]}" == 1 ]]
+          cd "${folders[0]}"
+          npm ci --offline --ignore-scripts --no-fund --no-audit
+          npm run check
+          git diff --check
+          git diff -- src/workflow.ts
+      - name: Keep only the timestamped worker receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: worker-receipts
+          path: runs/local-integration/*/events.jsonl
+          if-no-files-found: warn
+          retention-days: 14

@@ -116,6 +116,7 @@ const handlers = {
 		event("fixer", "omega dispatch to tirion", "started", { session });
 		try {
 			const r = await dispatch(folder, brief, session, {
+				PATH: process.env.PATH,
 				TIRION_OFFLINE: "1",
 				TIRION_HOME: process.env.TIRION_HOME,
 			});
