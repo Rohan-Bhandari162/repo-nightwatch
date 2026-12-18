@@ -4,7 +4,11 @@
 
 RepoNightwatch is a Night Shift project for maintainers who want to review small repairs in the morning. The design starts with a finding, produces an isolated change, and requires evidence about the exact revision before it can open a pull request. A person always decides whether the change merges.
 
-The monitor reads real GitHub and SonarQube state. The live repair path still needs a connected Vortex session, an eligible issue and a passing candidate analysis.
+[Agent definitions](src/agents.ts) · [Shift supervisor](src/shift.ts) · [Omega workflow](src/workflow.ts) · [Tirion worker](src/worker.ts) · [Reporting](src/report.ts)
+
+[PR #1](https://github.com/Rohan-Bhandari162/repo-nightwatch/pull/1) originally surfaced [11 security findings](evidence/development/sonar-before.json). The monitor held them for review. Codex corrected the permissions, download restrictions, test paths and stylesheet policy. The PR passed and the owner merged it. On 18 December the [main verification](https://github.com/Rohan-Bhandari162/repo-nightwatch/actions/runs/50344412352) and [SonarQube gate](https://sonarcloud.io/dashboard?id=Rohan-Bhandari162_repo-nightwatch) passed on `ac4ab4d56025c0bd51e252ddcf0c18b26d9b354d`, analysis `d63b23bd-1a6c-4a82-8d48-08276092687c`. The project had zero open issues at that scan.
+
+A connected Vortex repair needs an authorized worker and an eligible finding. [The overnight workflow](https://github.com/Rohan-Bhandari162/repo-nightwatch/actions/runs/50341735446) collects read-only observations.
 
 ## Try the recovery test first
 
@@ -68,7 +72,7 @@ The [GitHub project](https://github.com/Rohan-Bhandari162/repo-nightwatch/tree/f
 ```sh
 export SONAR_PROJECT_KEY=Rohan-Bhandari162_repo-nightwatch
 export SONAR_ORGANIZATION=rohan-bhandari162
-export WATCH_BRANCH=feat/nightwatch
+export WATCH_BRANCH=main
 export WATCH_MODE=observe
 export SCAN_SECONDS=600
 export SHIFT_HOURS=6
@@ -83,6 +87,12 @@ The watcher checks the public GitHub API and SonarQube Cloud. Supply a read-only
 ## Unattended execution
 
 The [observation workflow](.github/workflows/night-shift.yml) runs on a dedicated `shifts/observe-*` branch at a tested commit. Two GitHub-hosted Linux jobs share a shift ID. A planned pause at three active hours transfers the journal to the second runner. Setup and transfer time are excluded. Every ten minutes the team checks the branch, CI, main analysis, eligibility, revision drift and pending reviews. A local Qwen3 model, when available, reviews changes and hourly snapshots through Omega. Model setup failure is visible in the job log and the report records actual model calls. The workflow grants read access and zero repair dispatches. Download the nightwatch-evidence artifact and run `node ops/verify-shift.mjs resume` from a checkout with the artifact extracted at its root to validate elapsed time, coverage, handoff and unique completed scans.
+
+## Check Vortex on GitHub
+
+The [Tirion connection check](.github/workflows/vortex.yml) tests access to the EU project with the official CLI. The organization must offer [Vortex](https://www.tirioncode.com/docs/vortex/). Save the authorized SonarQube credential as the Actions secret `TIRION_VORTEX_TOKEN` in the dedicated repository. Review the workflow before granting access. Re-run the connection job after configuration. Once merged, choose **Actions → Tirion Vortex connection → Run workflow** on main.
+
+The check validates both the archive and executable against pinned SHA-256 digests. Only the status step receives the secret. The workflow prints a tool count or a fixed failure message. It runs no model, edits no code and leaves the existing monitoring job independent. A successful check establishes readiness for that job. A local repair worker needs its own environment.
 
 ## Enable supervised repairs
 

@@ -1,0 +1,63 @@
+name: Tirion Vortex connection
+on:
+  workflow_dispatch:
+  push:
+    branches: ['nightwatch/vortex-check']
+permissions: {}
+jobs:
+  connection:
+    if: >-
+      github.repository == 'Rohan-Bhandari162/repo-nightwatch' &&
+      github.event.repository.private == false &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/nightwatch/vortex-check')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify the signed release's pinned archive and executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --proto '=https' --proto-redir '=https' --retry 2 --max-time 240 -fsSL \
+            'https://github.com/tirioncode/tirion/releases/download/v0.5.0.983/tirion-x86_64-unknown-linux-musl.tar.gz' \
+            -o tirion.tar.gz
+          echo '1f6485f557e6669a2d766d57c0500490cc8fe2ecbd40a606ba7b7773d5b0529e  tirion.tar.gz' | sha256sum --check -
+          tar -xzf tirion.tar.gz tirion
+          echo '22a1619cc370d24c17693130c14bf692a53ee1a862beb4b0b7d73aa11a35b919  tirion' | sha256sum --check -
+          ./tirion --version
+      - name: Check the project with Tirion before any model call
+        shell: bash
+        env:
+          TIRION_VORTEX_CLOUD: eu
+          TIRION_VORTEX_ORGANIZATION: rohan-bhandari162
+          TIRION_VORTEX_PROJECT: Rohan-Bhandari162_repo-nightwatch
+          TIRION_VORTEX_TOKEN: ${{ secrets.TIRION_VORTEX_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$TIRION_VORTEX_TOKEN" ]]; then
+            echo '::error::Configure the TIRION_VORTEX_TOKEN Actions secret and rerun this job.'
+            exit 1
+          fi
+          export TIRION_HOME="$RUNNER_TEMP/tirion-home"
+          mkdir -m 700 "$TIRION_HOME"
+          # Keep the CLI response private. Only publish fixed diagnostics and tool counts.
+          result="$(timeout 120 "$RUNNER_TEMP/tirion" vortex status --json 2>/dev/null)" || {
+            unset TIRION_VORTEX_TOKEN
+            case "$result" in
+              *"not available"*|*"does not offer"*|*"not entitled"*|*"subscription"*) echo '::error::Check Vortex availability for this SonarQube organization.' ;;
+              *"unauthorized"*|*"invalid token"*|*"expired"*|*"401"*) echo '::error::Check the SonarQube credential and its expiry.' ;;
+              *"403"*|*"forbidden"*|*"permission"*) echo '::error::Check SonarQube project access and Vortex permissions.' ;;
+              *) echo '::error::Tirion could not confirm readiness. Check the project connection in Tirion.' ;;
+            esac
+            exit 1
+          }
+          unset TIRION_VORTEX_TOKEN
+          count="$(jq -er 'select(.command == "vortex.status" and .data.source == "variables") | .data.available_tools | select(type == "array") | length' <<<"$result" 2>/dev/null)"
+          [[ "$count" =~ ^[1-9][0-9]*$ ]] || { echo '::error::No Vortex tools available.'; exit 1; }
+          echo "Tirion confirmed Vortex for $TIRION_VORTEX_PROJECT with $count tools."
+          echo "Vortex ready for $TIRION_VORTEX_PROJECT · $count tools · $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
