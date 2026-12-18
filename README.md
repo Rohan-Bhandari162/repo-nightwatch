@@ -4,7 +4,7 @@
 
 RepoNightwatch is a Night Shift project for maintainers who want to review small repairs in the morning. The design starts with a finding, produces an isolated change, and requires evidence about the exact revision before it can open a pull request. A person always decides whether the change merges.
 
-**Development checkpoint.** The local Omega workflow, recovery tests and Tirion worker are implemented. The hosted project, SonarQube-bound repair path, autonomous monitoring, dashboard, final report and qualifying evidence are still outstanding. No command below publishes to GitHub.
+The monitor reads real GitHub and SonarQube state. The live repair path still needs a connected Vortex session, an eligible issue and a passing candidate analysis.
 
 ## Try the recovery test first
 
@@ -21,7 +21,7 @@ The last command creates a temporary test run. One Node process starts the real 
 - [Read the recovery timeline](evidence/development/Recovery-check.html) or inspect the [test output](evidence/development/workflow-tests.txt).
 - [Inspect Tirion development sessions](evidence/development/tirion-sessions.json). A finished CLI session can still carry an incomplete turn. Both fields are preserved.
 - [See Omega launch the Tirion CLI](evidence/development/cli-check.json). This receipt checks the installed version only.
-- [Review the test runs](evidence/development/test-suite.txt). All 17 checks passed in isolation. The same recovery test timed out once under concurrent local inference. Both outcomes are preserved.
+- [Review the test runs](evidence/development/test-suite.txt). The initial 17 checks passed in isolation. The [expanded suite](evidence/development/monitor-tests.txt) covers service failures, issue selection, replay and reporting. The same recovery test timed out once under concurrent local inference. Both outcomes are preserved.
 
 ## Local worker trial
 
@@ -44,7 +44,7 @@ flowchart TD
 
 The workflow in [src/workflow.ts](src/workflow.ts) uses the installed Omega 1.5.0 runner. It registers a separate tool for each role. Each receives the previous tool's serialized return value. A checkpoint callback and the caller's durable journal let another process resume. The two operations that can create a patch or a pull request require reconciliation when their outcome is unknown.
 
-[The specialist agents](src/agents.ts) run with separate instructions and no direct tool authority. The surrounding workflow provides each operation. Two checks cover different boundaries. The model test exercises advisory handoffs. The live-worker test exercises a deterministic policy and a real CLI change request. Joining both paths to a hosted SonarQube scan remains a separate milestone.
+[The specialist agents](src/agents.ts) run with separate instructions and no direct tool authority. The surrounding workflow provides each operation. Two checks cover different boundaries. The model test exercises advisory handoffs. The live-worker test exercises a deterministic policy and a real CLI change request. The supervisor passes structured evidence to agents and checks the outcome independently.
 
 [The worker](src/worker.ts) uses Omega's command runner to dispatch a real `tirion --prompt` job. It sends the task on standard input, limits the editing tools, refuses approval requests and validates the exit code and JSON result. A good receipt still requires an independent diff check. [Architecture](ARCHITECTURE.md) describes the hosted service boundaries and recovery requirements.
 
@@ -61,18 +61,42 @@ This opt-in POSIX test can consume local compute and create a branch and worktre
 
 The separate `npm run test:model` probe runs the six advisory agents on a local OpenAI-compatible model at `http://127.0.0.1:9931/v1`. It uses the alias `qwen3-4b` unless you set `NIGHTWATCH_LOCAL_MODEL`. It reads Git and Vortex readiness and supplies each role with the preceding answer. These model responses confer no write permissions and cannot establish service availability. Both optional probes require a Git checkout.
 
-## Hosted setup still required
+## Monitor the live repository
 
-1. Authorize a GitHub account and create a public `repo-nightwatch` repository. Work on feature branches. When creating a default branch through GitHub, reconcile its initial commit with this local history before opening a PR. Never force-push this bundle.
-2. [Import the repository into SonarQube Cloud](https://docs.sonarsource.com/sonarqube-cloud/getting-started/github) through the GitHub app with access limited to this repository. Confirm that the organization supports branch analysis and Vortex. Preserve the event quality gate.
-3. Open the repository in Tirion and use `/config vortex` to select the same region, organization and project. Use the official sign-in screen. In a connected session, run `tirion vortex status` and require a ready connection. The offline test configuration deliberately prevents cloud access.
-4. Keep credentials in protected settings or your deployment secret manager. [.env.example](.env.example) lists placeholder variable names for the planned hosted integration. The current tests do not load that file.
-5. Before starting unattended work, validate the live scanner, credential scope, finding removal, exact candidate gate, review-only pull request and human approval path. The six-hour shift and hosted resume commands are pending.
+The [GitHub project](https://github.com/Rohan-Bhandari162/repo-nightwatch/tree/feat/nightwatch) and [public SonarQube dashboard](https://sonarcloud.io/dashboard?id=Rohan-Bhandari162_repo-nightwatch) are connected. A maintainer can use a single scan to see whether CI passed, whether the scan is current and what is blocking review. Set these variables in a Bash terminal after installing dependencies.
+
+```sh
+export SONAR_PROJECT_KEY=Rohan-Bhandari162_repo-nightwatch
+export SONAR_ORGANIZATION=rohan-bhandari162
+export WATCH_BRANCH=feat/nightwatch
+export WATCH_MODE=observe
+export SCAN_SECONDS=600
+export SHIFT_HOURS=6
+npm run once
+npm run dashboard
+```
+
+Open [the dashboard](http://127.0.0.1:4317/) on that machine. Run `npm start` in a second terminal with the same variables for the scheduled shift. After interruption use `npm run resume` with the original environment and data directory. To regenerate the last handover use `npm run report`. The HTML and Markdown files appear under `reports/`. The JSON events, readable log, recovery log and checkpoints live under `runs/`. Use `NIGHTWATCH_DATA` to select a different root. One supervisor owns each directory.
+
+The watcher checks the public GitHub API and SonarQube Cloud. Supply a read-only GitHub token through the environment for sustained polling. The observer records the main gate separately when watching the feature branch. A missing branch analysis or a gate of `NONE` requires human attention. The [first live observation](evidence/development/observation.jsonl) illustrates both on a single scan. Run `npm run test:live-recovery` on Linux to repeat the [live interruption](evidence/development/live-recovery.jsonl). The harness kills a child after the fixer checkpoint and starts a second process against the same directory. Read-only mode skips edits.
+
+## Unattended execution
+
+The [observation workflow](.github/workflows/night-shift.yml) runs on a dedicated `shifts/observe-*` branch at a tested commit. Two GitHub-hosted Linux jobs share a shift ID. A planned pause at three active hours transfers the journal to the second runner. Setup and transfer time are excluded. Every ten minutes the team checks the branch, CI, main analysis, eligibility, revision drift and pending reviews. A local Qwen3 model, when available, reviews changes and hourly snapshots through Omega. Model setup failure is visible in the job log and the report records actual model calls. The workflow grants read access and zero repair dispatches. Download the nightwatch-evidence artifact and run `node ops/verify-shift.mjs resume` from a checkout with the artifact extracted at its root to validate elapsed time, coverage, handoff and unique completed scans.
+
+## Enable supervised repairs
+
+1. Use a reviewed checkout of main in an isolated environment. The remote must match this repository. Warm the npm cache with `npm ci --ignore-scripts`. The verifier repeats installation offline. Use a dedicated Tirion configuration and a compatible local model at `http://127.0.0.1:9931/v1`. Set `WATCH_ADVISORY=1` for local advisory observation.
+2. In Tirion use `/config vortex` to connect the same SonarQube organization and project. Check `tirion vortex status`. Supply `TIRION_HOME`, `TIRION_VORTEX_TOKEN` and `SONAR_TOKEN` from a secret manager. Repair requires a connected session and a repository-scoped GitHub token with contents and pull request writes plus check and status reads.
+3. For branch analysis use a project supporting the required branches. If the owner chooses CI analysis, switch off automatic analysis before enabling CI. Configure repository variables `SONAR_PROJECT_KEY`, `SONAR_ORGANIZATION` and `NIGHTWATCH_SONAR_CI=true` and the Actions secret `SONAR_TOKEN`. The verification workflow waits for the gate on push. Keep the original quality gate.
+4. Set `WATCH_BRANCH=main`, `WATCH_MODE=repair` and a small `MAX_DISPATCHES` budget. Run `npm run once` for a single cycle or `npm start` to poll. A repair cycle can publish a candidate branch after local verification and open a pull request after a matching successful scan and CI. Review uncertain dispatches and failures manually.
+
+The first repair policy accepts only open, low-severity TypeScript S7772 findings on unambiguous Node built-in imports outside sensitive files. The verifier requires the precise proposed edit, secret scan, lint, build, tests, a matching candidate revision and a clean issues list before review. The live Vortex repair and resulting PR still require evidence.
 
 ## Development and security
 
 Use [the contributing guide](CONTRIBUTING.md) before changing the workflow. This project uses the published `@future-agi` packages. No package from the unrelated `@omega` scope belongs here. Do not commit local model weights, API credentials, raw prompt transcripts or private target code. Treat local worktrees as checkout isolation only. They do not sandbox arbitrary repository scripts.
 
-The first drafts of the production modules were requested in Tirion. A reviewer corrected invalid output, checked it against installed types and ran independent tests. The evidence folder distinguishes those steps. Test fixtures, local model reviews and build time do not count toward the six-hour requirement.
+Tirion drafted the workflow, worker and agent modules. Codex reviewed them, implemented the monitoring, service adapters, ledger, issue policy and reports, and ran independent tests. The evidence folder distinguishes those steps. Test fixtures, local model reviews and build time do not count toward the six-hour requirement.
 
 [Demo shot list](DEMO_SCRIPT.md) · [Unpublished social drafts](SOCIAL_POSTS.md) · [MIT license](LICENSE)

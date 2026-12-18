@@ -1,0 +1,43 @@
+✔ six distinct Omega agents receive narrow handoffs without command authority (349.024703ms)
+✔ oversized untrusted input cannot reach the model (0.820538ms)
+✔ configuration excludes other repositories and limits unsafe operation (2.052696ms)
+✔ GET requests segregate credentials and strip untrusted finding messages (9.324542ms)
+✔ a changing analysis cannot authorize a different revision (2.734501ms)
+✔ API throttling yields a retry delay without exposing service response bodies (1.851778ms)
+✔ only one unambiguous built-in import is eligible (1.200481ms)
+✔ a gate must describe this revision, pass, and return no unresolved findings (1.037504ms)
+✔ one review is created and a replay returns the existing PR without a second write (1.057932ms)
+✔ unknown remote effects, CI errors, stale heads and moved gates block writes (0.678758ms)
+✔ an interrupted publish reconciles only the exact existing verified candidate (1.277496ms)
+✔ triage discards risky, previously seen, duplicate and out-of-scope findings (4.417386ms)
+✔ ledger appends timestamped evidence, refuses credential fields and records recovery separately (7.118344ms)
+✔ one observation runs Omega, updates the checkpoint and generates both reports without publishing (403.05169ms)
+✔ no Sonar credentials means missing coverage stays visible (156.576547ms)
+✔ a failed dependency retains failure receipts and does not reach the publisher (95.850358ms)
+✔ a second supervisor cannot steal an active lock (1.324149ms)
+✔ report isolates shifts, escapes untrusted values and never turns an absent gate into a pass (1.171081ms)
+✔ interrupted ledger append preserves committed rows and the next event (1.245852ms)
+✔ worker sends the job through stdin and restricts the allowed operations (242.771593ms)
+✔ rejects session names outside the per-task allocation (1.790106ms)
+✔ worker rejects denied results (169.355129ms)
+✔ worker rejects inner-failure results (204.684927ms)
+✔ worker rejects bypass results (111.494947ms)
+✔ worker rejects missing-id results (128.179822ms)
+✔ worker rejects failed results (99.724282ms)
+✔ worker rejects malformed results (118.431648ms)
+✔ worker rejects degraded results (157.550907ms)
+✔ worker rejects unsafe results (148.320662ms)
+✔ rejects leaked supervisor variables and empty or oversized repair briefs (1.331293ms)
+✔ Omega passes each tool only the preceding serialized handoff (291.975193ms)
+✔ a failed verification stops publication (241.121175ms)
+✔ a new process resumes after SIGKILL without repeating a finished fix (27138.430434ms)
+ℹ {"kind":"controlled recovery test","signal":"SIGKILL","checkpoint":"workflow_checkpoint_6e45fb8a-ee39-48e5-bc7d-75bc47810834","events":[{"at":"2026-12-18T16:39:55.456Z","id":"3ea0cfdd-1256-446f-84b9-2023221aea2a","role":"scout","pid":240},{"at":"2026-12-18T16:39:55.479Z","id":"3ea0cfdd-1256-446f-84b9-2023221aea2a","role":"planner","pid":240},{"at":"2026-12-18T16:39:55.532Z","id":"3ea0cfdd-1256-446f-84b9-2023221aea2a","role":"fixer","pid":240},{"at":"2026-12-18T16:39:55.565Z","id":"3ea0cfdd-1256-446f-84b9-2023221aea2a","role":"verifier","pid":240},{"at":"2026-12-18T16:40:05.917Z","id":"3ea0cfdd-1256-446f-84b9-2023221aea2a","role":"verifier","pid":258},{"at":"2026-12-18T16:40:15.900Z","id":"3ea0cfdd-1256-446f-84b9-2023221aea2a","role":"publisher","pid":258},{"at":"2026-12-18T16:40:15.928Z","id":"3ea0cfdd-1256-446f-84b9-2023221aea2a","role":"reporter","pid":258}]}
+✔ recovering a stale checkpoint cannot repeat a journaled fix or publication (180.416119ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59640.898073

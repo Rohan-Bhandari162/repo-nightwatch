@@ -10,7 +10,13 @@
     "check": "npm run lint && npm run typecheck && npm run build && npm test",
     "test:tirion": "node test/real-tirion.mjs",
     "test:recovery": "node --test --test-name-pattern=SIGKILL test/workflow.test.mjs",
-    "test:model": "node test/local-model.mjs"
+    "test:model": "node test/local-model.mjs",
+    "once": "node src/cli.ts once",
+    "start": "node src/cli.ts start",
+    "resume": "node src/cli.ts resume",
+    "report": "node src/cli.ts report",
+    "dashboard": "node src/cli.ts dashboard",
+    "test:live-recovery": "node test/live-recovery.mjs"
   },
   "license": "MIT",
   "type": "module",
