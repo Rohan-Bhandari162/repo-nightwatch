@@ -1,0 +1,188 @@
+{
+  "scope": "Local development only. No SonarQube analysis or unattended shift is implied.",
+  "cli": "tirion 0.5.0.983+a793bae22837",
+  "sessions": [
+    {
+      "id": "sess_0a784d44a307b9fe",
+      "started_at": "2026-12-17T18:11:52Z",
+      "ended_at": "2026-12-17T18:11:54Z",
+      "mode": "plan",
+      "provider": "llamacpp",
+      "model": "qwen3-4b",
+      "branch": "feat/nightwatch",
+      "session_state": "failed",
+      "outcome": {
+        "status": "failed"
+      },
+      "exit_code": 1,
+      "tools": {
+        "calls": 2,
+        "successes": 0,
+        "errors": 0,
+        "denials": 2
+      },
+      "permissions": {
+        "mode": "fail-on-ask",
+        "auto_approved": 0,
+        "denied": 0
+      },
+      "approval_bypass": false,
+      "sandbox_degraded": true,
+      "model_steps": 0,
+      "tokens": {
+        "input_tokens": null,
+        "output_tokens": null
+      },
+      "task": "plan",
+      "failure": "The model server and Tirion were initially in separate process environments. The local endpoint was unreachable.",
+      "edit_log": []
+    },
+    {
+      "id": "sess_40a8957a6ec4294a",
+      "started_at": "2026-12-17T18:12:35Z",
+      "ended_at": "2026-12-17T18:17:21Z",
+      "mode": "plan",
+      "provider": "llamacpp",
+      "model": "qwen3-4b",
+      "branch": "feat/nightwatch",
+      "session_state": "completed",
+      "outcome": {
+        "status": "completed"
+      },
+      "exit_code": 0,
+      "tools": {
+        "calls": 2,
+        "successes": 0,
+        "errors": 0,
+        "denials": 2
+      },
+      "permissions": {
+        "mode": "fail-on-ask",
+        "auto_approved": 0,
+        "denied": 0
+      },
+      "approval_bypass": false,
+      "sandbox_degraded": true,
+      "model_steps": 1,
+      "tokens": {
+        "input_tokens": 4579,
+        "output_tokens": 227
+      },
+      "task": "plan2",
+      "plan": "Objective: Plan RepoNightwatch for Night Shift with specified requirements.\n\nPrompt: Implement a new feature for Night Shift in RepoNightwatch.\n\nConstraints: Use Node 22.18+, TypeScript, SQLite, and @future-agi/omega-core 1.5.0 AgentWorkflowRunner. Follow the given workflow: Scout reads SonarQube Cloud, planner triages low-risk changes, fixer invokes Tirion in isolated worktree, verifier checks tests, gate on candidate revision, PRs without merging, reporter serves dashboard.\n\nSteps:\n1. Set up the project with Node 22.18+, TypeScript, and SQLite.\n2. Implement the Night Shift feature using @future-agi/omega-core 1.5.0.\n3. Run the Scout, planner, fixer, verifier, and reporter workflows.\n4. Ensure the implementation is idempotent, has crash recovery, and timestamped monitoring.\n\nAcceptance Criteria: The feature is implemented, workflows are executed, and the system meets the specified requirements.\n\nCarry out in: Build",
+      "edit_log": []
+    },
+    {
+      "id": "sess_b017f83767eae4e9",
+      "started_at": "2026-12-17T18:17:22Z",
+      "ended_at": "2026-12-17T18:35:20Z",
+      "mode": "build",
+      "provider": "llamacpp",
+      "model": "qwen3-4b",
+      "branch": "feat/nightwatch",
+      "session_state": "completed",
+      "outcome": {
+        "status": "incomplete",
+        "reason": "promised_action_not_performed"
+      },
+      "exit_code": 1,
+      "tools": {
+        "calls": 6,
+        "successes": 1,
+        "errors": 2,
+        "denials": 3
+      },
+      "permissions": {
+        "mode": "fail-on-ask",
+        "auto_approved": 0,
+        "denied": 0
+      },
+      "approval_bypass": false,
+      "sandbox_degraded": false,
+      "model_steps": 4,
+      "tokens": {
+        "input_tokens": 36345,
+        "output_tokens": 1001
+      },
+      "task": "engine",
+      "edit_log": [
+        "tool: write_file, src/workflow.ts",
+        "tool: apply_patch, src/workflow.ts",
+        "tool: apply_patch, src/workflow.ts, failed: invalid tool arguments: apply_patch: missing field `replace` at `operations[0]`"
+      ]
+    },
+    {
+      "id": "sess_921551c84a5934bd",
+      "started_at": "2026-12-17T18:35:20Z",
+      "ended_at": "2026-12-17T18:49:06Z",
+      "mode": "build",
+      "provider": "llamacpp",
+      "model": "qwen3-4b",
+      "branch": "feat/nightwatch",
+      "session_state": "completed",
+      "outcome": {
+        "status": "incomplete",
+        "reason": "step_limit"
+      },
+      "exit_code": 1,
+      "tools": {
+        "calls": 2,
+        "successes": 1,
+        "errors": 1,
+        "denials": 0
+      },
+      "permissions": {
+        "mode": "fail-on-ask",
+        "auto_approved": 0,
+        "denied": 0
+      },
+      "approval_bypass": false,
+      "sandbox_degraded": false,
+      "model_steps": 2,
+      "tokens": {
+        "input_tokens": 17724,
+        "output_tokens": 1012
+      },
+      "task": "worker",
+      "edit_log": [
+        "tool: write_file, src/worker.ts"
+      ]
+    },
+    {
+      "id": "sess_5c0ef1f0ba958081",
+      "started_at": "2026-12-17T18:49:07Z",
+      "ended_at": "2026-12-17T18:56:33Z",
+      "mode": "build",
+      "provider": "llamacpp",
+      "model": "qwen3-4b",
+      "branch": "feat/nightwatch",
+      "session_state": "completed",
+      "outcome": {
+        "status": "completed"
+      },
+      "exit_code": 0,
+      "tools": {
+        "calls": 1,
+        "successes": 1,
+        "errors": 0,
+        "denials": 0
+      },
+      "permissions": {
+        "mode": "fail-on-ask",
+        "auto_approved": 0,
+        "denied": 0
+      },
+      "approval_bypass": false,
+      "sandbox_degraded": false,
+      "model_steps": 2,
+      "tokens": {
+        "input_tokens": 16971,
+        "output_tokens": 537
+      },
+      "task": "agents",
+      "edit_log": [
+        "tool: write_file, src/agents.ts"
+      ]
+    }
+  ]
+}

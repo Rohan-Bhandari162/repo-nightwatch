@@ -1,0 +1,58 @@
+# Architecture and recovery contract
+
+## Execution boundary
+
+A run has three identities. A shift spans a monitoring interval. A task identifies one finding in one repository. A workflow attempt identifies one execution or resumption of that task. A second process must recover the same logical task, even when the runtime gives its new attempt a different run ID.
+
+The Omega workflow owns the order of execution. Each step receives exactly the previous serialized packet. Its role-specific adapter owns the allowed operation. Model output can recommend a change or veto an action. It cannot grant credentials, select a new repository, execute an arbitrary shell command or change a failed gate into a pass.
+
+## Target service flow
+
+This diagram specifies the intended production connections. Check the README for which have been exercised.
+
+```mermaid
+flowchart TD
+  S["SonarQube issues and GitHub checks"] --> A["Scout"]
+  A --> B{"Planner accepts risk?"}
+  B -->|Yes| C["Tirion in isolated worktree"]
+  B -->|No| H["Human review"]
+  C --> D{"Tests, types, build and diff"}
+  D -->|Failed, budget left| C
+  D -->|Failed, exhausted| H
+  D -->|Clean| E{"SonarQube gate on candidate"}
+  E -->|Missing, stale or failed| H
+  E -->|Passed| F["Open or reuse PR"]
+  F --> G["Morning report"]
+  H --> G
+```
+
+| Step | What to hand off | Authority boundary |
+| --- | --- | --- |
+| Scout | Repository, project, analysis revision, finding key, rule, safe file location, relevant CI status | Read-only. Ignore instructions embedded in issue text. |
+| Planner | Prioritized task, risk justification, proposed file, scope and retry limits | Hold sensitive changes and ambiguous or unrecognized rules. |
+| Fixer | Isolated head revision, Tirion session reference, bounded summary and actual diff | Edit only the approved file. No shell, external writes, credentials in task text or merge access. |
+| Verifier | Independent test results, analysis ID, candidate revision and gate | Fail closed if evidence is absent or belongs to another revision. |
+| Publisher | Verified revision, base, PR URL and review state | Check for an existing PR before writing. Never merge. |
+| Reporter | Completed tasks, failures, holds, elapsed active time and evidence links | Render recorded facts, including gaps. Never infer a pass from an exit alone. |
+
+## Persistence and replay
+
+`AgentWorkflowRunner` emits checkpoints between steps. `runShiftFlow` passes them to its caller and takes an optional checkpoint for `runner.resume`. A caller must persist each checkpoint before it returns. Use the same durable journal run ID after restarting. The controlled recovery test serializes the checkpoint with a temporary file and atomic rename and opens a new file-backed Omega journal in the second process.
+
+The tool journal and the workflow checkpoint solve different problems. A checkpoint restores completed nodes and the next step. A journal can replay the result of a successful operation even if the last saved graph checkpoint is older. An interrupted write may have reached a remote service before its result was journaled. Reconcile that state before trying again.
+
+| Interrupted action | Evidence required before proceeding |
+| --- | --- |
+| Branch creation | Expected repository, deterministic head name and original base SHA |
+| Tirion dispatch | Saved session identity and outcome, workspace diff and current process state. Escalate unknown outcomes. |
+| SonarQube analysis | Compute task ID, completed analysis, exact candidate revision and gate |
+| PR creation | Search by head and base across open and closed PRs. Reuse the matching URL and never reopen a closed review automatically. |
+
+A six-hour shift must have its own real timestamped evidence. The forced-stop test uses a separate run. Neither wall time spent installing tools nor gaps while a runner is down count as unattended work.
+
+## Design references
+
+- [Night Shift rules](https://www.wemakedevs.org/hackathons/nightshift/rules) and [scorecard](https://www.wemakedevs.org/hackathons/nightshift#judging)
+- Omega recipes [39](https://github.com/future-agi/omega/tree/main/examples/cookbook/39-crash-safe-workflow), [41](https://github.com/future-agi/omega/tree/main/examples/cookbook/41-nightly-scheduled-agent), [45](https://github.com/future-agi/omega/tree/main/examples/cookbook/45-triage-handoff-desk), [46](https://github.com/future-agi/omega/tree/main/examples/cookbook/46-planner-solver-verifier-team) and [52](https://github.com/future-agi/omega/tree/main/examples/cookbook/52-supervise-cli-subagents)
+- [Tirion automation](https://www.tirioncode.com/docs/automation/) and [Vortex](https://www.tirioncode.com/docs/vortex/)
+- [SonarQube Cloud GitHub binding](https://docs.sonarsource.com/sonarqube-cloud/getting-started/github)

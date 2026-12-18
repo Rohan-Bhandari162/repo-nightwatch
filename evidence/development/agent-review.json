@@ -1,0 +1,120 @@
+{
+  "scope": "Local inference and Omega handoffs only. No SonarQube finding, edits, gate check or PR in this review.",
+  "startedAt": "2026-12-18T11:34:50.375Z",
+  "id": "fcd7c119-e6ea-4909-8de1-99043e466b8a",
+  "facts": {
+    "task": "Readiness review only. Can this project submit yet? No changes are authorized in this review.",
+    "commit": "9cc6e26",
+    "remoteConfigured": false,
+    "vortexReady": false,
+    "issueEvidenceProvided": false,
+    "gateEvidenceProvided": false
+  },
+  "calls": [
+    {
+      "at": "2026-12-18T11:35:39.916Z",
+      "role": "scout",
+      "runId": "run_3dfd3180-5392-4cda-b8f4-51b65b63d7ed"
+    },
+    {
+      "at": "2026-12-18T11:37:01.867Z",
+      "role": "planner",
+      "runId": "run_aed4e5f4-0f75-42f5-ba7e-d608f8bb6b41"
+    },
+    {
+      "at": "2026-12-18T11:37:52.962Z",
+      "role": "fixer",
+      "runId": "run_b3d980f3-d8e3-452c-aa4c-e89c974740c8"
+    },
+    {
+      "at": "2026-12-18T11:38:36.384Z",
+      "role": "verifier",
+      "runId": "run_9b5d5d3e-acc2-42bc-ba5c-6ae4fdb027b9"
+    },
+    {
+      "at": "2026-12-18T11:39:08.810Z",
+      "role": "publisher",
+      "runId": "run_47eb8515-ae0c-4366-a157-8b195e4bb530"
+    },
+    {
+      "at": "2026-12-18T11:39:42.844Z",
+      "role": "reporter",
+      "runId": "run_09484346-8704-46db-a574-340bdb5f0f32"
+    }
+  ],
+  "checkpoints": [
+    {
+      "at": "2026-12-18T11:34:50.462Z",
+      "step": 0,
+      "phase": "after_superstep",
+      "next": [
+        "scout"
+      ]
+    },
+    {
+      "at": "2026-12-18T11:35:39.950Z",
+      "step": 1,
+      "phase": "after_superstep",
+      "next": [
+        "planner"
+      ]
+    },
+    {
+      "at": "2026-12-18T11:37:02.002Z",
+      "step": 2,
+      "phase": "after_superstep",
+      "next": [
+        "fixer"
+      ]
+    },
+    {
+      "at": "2026-12-18T11:37:52.973Z",
+      "step": 3,
+      "phase": "after_superstep",
+      "next": [
+        "verifier"
+      ]
+    },
+    {
+      "at": "2026-12-18T11:38:36.402Z",
+      "step": 4,
+      "phase": "after_superstep",
+      "next": [
+        "publisher"
+      ]
+    },
+    {
+      "at": "2026-12-18T11:39:08.823Z",
+      "step": 5,
+      "phase": "after_superstep",
+      "next": [
+        "reporter"
+      ]
+    },
+    {
+      "at": "2026-12-18T11:39:42.860Z",
+      "step": 6,
+      "phase": "after_superstep",
+      "next": [
+        "final"
+      ]
+    },
+    {
+      "at": "2026-12-18T11:39:42.862Z",
+      "step": 7,
+      "phase": "after_superstep",
+      "next": []
+    },
+    {
+      "at": "2026-12-18T11:39:42.862Z",
+      "step": 7,
+      "phase": "finished",
+      "next": []
+    }
+  ],
+  "finishedAt": "2026-12-18T11:39:42.865Z",
+  "status": "succeeded",
+  "model": "qwen3-4b",
+  "provider": "local llama.cpp",
+  "note": "Only role identities, call times and handoffs are evidence. The generated advice was not verified and is excluded. A false readiness flag means the probe could not establish that the service was available."
+}

@@ -1,0 +1,28 @@
+{
+  "scope": "Interrupted local Biome integration test. No SonarQube analysis or remote writes.",
+  "task": "f8f6bbbaa2a16fdf",
+  "session": "sess_3d8240aa827f8b94",
+  "toolErrors": [
+    {
+      "at": "2026-12-17T19:00:30.530000+00:00",
+      "tool": "apply_patch",
+      "error": "Invalid fields from and to. Missing replace."
+    },
+    {
+      "at": "2026-12-17T19:01:15.542000+00:00",
+      "tool": "apply_patch",
+      "error": "Invalid fields from and to. Missing replace."
+    },
+    {
+      "at": "2026-12-17T19:02:03.952000+00:00",
+      "tool": "apply_patch",
+      "error": "Invalid fields from and to. Missing replace."
+    }
+  ],
+  "lastSavedState": "running",
+  "inspectedAt": "2026-12-18T11:28:22.672596+00:00",
+  "revision": "929bfdd554233f2cc29befb03027d654b6a190fb",
+  "worktreeClean": true,
+  "verifiedFix": false,
+  "decision": "No completed CLI receipt. Hold this task for reconciliation. No elapsed downtime counts toward the shift."
+}

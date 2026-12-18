@@ -1,0 +1,9 @@
+{
+  "scope": "Tirion version via Omega CommandSubagentRunner only",
+  "id": "subagent_c13369d0-e538-4cef-9c3f-c2d628c0e6ca",
+  "status": "succeeded",
+  "exitCode": 0,
+  "startedAt": "2026-12-17T18:22:27.026Z",
+  "endedAt": "2026-12-17T18:22:27.109Z",
+  "stdout": "tirion 0.5.0.983+a793bae22837"
+}
