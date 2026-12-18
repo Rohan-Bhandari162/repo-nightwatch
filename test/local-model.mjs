@@ -5,7 +5,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, isAbsolute } from "node:path";
 import assert from "node:assert/strict";
 import {
 	ChatCompletionsCompatibleProvider,
@@ -16,16 +16,22 @@ import { consult } from "../src/agents.ts";
 
 const temp = mkdtempSync(join(tmpdir(), "rnw-local-model-"));
 const id = randomUUID();
+const git = process.env.NIGHTWATCH_GIT || "/usr/bin/git";
+const tirion = process.env.NIGHTWATCH_TIRION || "/usr/local/bin/tirion";
+assert.ok(
+	isAbsolute(git) && isAbsolute(tirion),
+	"Supply absolute executable paths",
+);
 const facts = {
 	task: "Readiness review only. Can this project submit yet? No changes are authorized in this review.",
-	commit: execFileSync("git", ["rev-parse", "--short", "HEAD"], {
+	commit: execFileSync(git, ["rev-parse", "--short", "HEAD"], {
 		encoding: "utf8",
 	}).trim(),
 	remoteConfigured: Boolean(
-		execFileSync("git", ["remote"], { encoding: "utf8" }).trim(),
+		execFileSync(git, ["remote"], { encoding: "utf8" }).trim(),
 	),
 	vortexReady:
-		spawnSync("tirion", ["vortex", "status"], { stdio: "ignore" }).status === 0,
+		spawnSync(tirion, ["vortex", "status"], { stdio: "ignore" }).status === 0,
 	issueEvidenceProvided: false,
 	gateEvidenceProvided: false,
 };

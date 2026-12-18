@@ -306,6 +306,36 @@ export async function supervise(opts: {
 							!(e instanceof ServiceError && e.status === 404)
 						)
 							throw e;
+						if (cfg.branch === "feat/nightwatch") {
+							const pr = await api.observePull(cfg.branch, r.head);
+							if (pr) {
+								r.gate = pr.gate;
+								note("pr_gate", pr.gate, {
+									number: pr.number,
+									revision: r.head,
+									date: pr.date,
+									url: pr.url,
+								});
+								if (pr.gate !== "OK")
+									note("quality_gate", "hold", {
+										reason: "Inspect the linked pull request analysis",
+										url: pr.url,
+									});
+								r.plans = gateDecision(r.ci, pr.findings, cfg, state.tasks);
+								note("findings", "read", {
+									total: pr.findings.length,
+									eligible: r.plans.length,
+									scope: "PR " + pr.number,
+								});
+								for (const issue of pr.findings.slice(0, 20))
+									note("finding", "review", {
+										rule: issue.rule,
+										severity: issue.severity,
+										url: api.issueUrl(issue.key) + "&pullRequest=" + pr.number,
+									});
+								return;
+							}
+						}
 						note("sonar", "blocked", {
 							reason: "No SonarQube analysis for " + cfg.branch,
 							branch: cfg.branch,

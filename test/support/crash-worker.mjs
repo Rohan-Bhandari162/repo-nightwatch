@@ -7,6 +7,7 @@ import {
 	existsSync,
 	renameSync,
 } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
@@ -14,7 +15,7 @@ import { randomUUID } from "node:crypto";
 import { FileOmegaDurableTaskJournalStore } from "@future-agi/omega-core";
 import { runShiftFlow } from "../../src/workflow.ts";
 
-const dir = process.argv[2];
+const dir = process.cwd();
 const cpPath = join(dir, "checkpoint.json");
 const cp = existsSync(cpPath)
 	? JSON.parse(readFileSync(cpPath, "utf8"))
@@ -41,7 +42,10 @@ const run = await runShiftFlow(
 			const compiler = spawn(
 				process.execPath,
 				["node_modules/typescript/bin/tsc", "--noEmit"],
-				{ stdio: "ignore" },
+				{
+					stdio: "ignore",
+					cwd: fileURLToPath(new URL("../../", import.meta.url)),
+				},
 			);
 			const done = once(compiler, "exit");
 			await once(compiler, "spawn");

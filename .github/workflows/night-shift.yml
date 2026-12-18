@@ -3,11 +3,7 @@ on:
   push:
     branches: ['shifts/observe-*']
   workflow_dispatch:
-permissions:
-  contents: read
-  checks: read
-  statuses: read
-  pull-requests: read
+permissions: {}
 concurrency:
   group: nightwatch-observe
   cancel-in-progress: false
@@ -22,6 +18,11 @@ env:
 jobs:
   begin:
     if: github.repository == 'Rohan-Bhandari162/repo-nightwatch' && github.event.repository.private == false
+    permissions:
+      contents: read
+      checks: read
+      statuses: read
+      pull-requests: read
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
@@ -49,6 +50,11 @@ jobs:
           retention-days: 14
   finish:
     needs: begin
+    permissions:
+      contents: read
+      checks: read
+      statuses: read
+      pull-requests: read
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:

@@ -20,3 +20,7 @@ This is a shot list. Record the real run and replace the evidence cues with obse
 - Capture a process listing first. On Linux target the exact runner PID with `kill -KILL <pid>`. In PowerShell use `Stop-Process -Id <pid> -Force`. Do not stop every Node process.
 - The recovery trial and six-hour soak are separate. Show labels and original timestamps when cutting between them. Never use the controlled unit-test adapters to represent live service results.
 - Keep the recording below 180 seconds. Check duration, audio, public access, legibility and redactions before submitting any link.
+
+## Live recovery capture
+
+Run `npm run test:live-recovery` on Linux in a separate terminal. Keep the SIGKILL line and the restored shift, task and checkpoint IDs visible. Compare the printed evidence directory with the matching lines in its runs/events.jsonl. Count one Scout repository read and one pass through planning and the edit policy. This demonstration uses live service reads. Show the separate compiler interruption with `npm run test:recovery` if time permits. Attribute the first PR's security corrections to the reviewer.

@@ -56,3 +56,13 @@ A six-hour shift must have its own real timestamped evidence. The forced-stop te
 - Omega recipes [39](https://github.com/future-agi/omega/tree/main/examples/cookbook/39-crash-safe-workflow), [41](https://github.com/future-agi/omega/tree/main/examples/cookbook/41-nightly-scheduled-agent), [45](https://github.com/future-agi/omega/tree/main/examples/cookbook/45-triage-handoff-desk), [46](https://github.com/future-agi/omega/tree/main/examples/cookbook/46-planner-solver-verifier-team) and [52](https://github.com/future-agi/omega/tree/main/examples/cookbook/52-supervise-cli-subagents)
 - [Tirion automation](https://www.tirioncode.com/docs/automation/) and [Vortex](https://www.tirioncode.com/docs/vortex/)
 - [SonarQube Cloud GitHub binding](https://docs.sonarsource.com/sonarqube-cloud/getting-started/github)
+
+## Service evidence and trust boundaries
+
+The supervisor serializes a shift ID, a round ID and a deterministic ID per finding. Each event includes the active duration. An atomic state file and Omega's journal let a replacement process reload a specific step. After a crash the next writer preserves a torn JSONL tail in a separate file before appending. A planned runner handoff happens between rounds. A forced interruption is tested separately.
+
+An observation on the development branch also reads main. When SonarQube has only pull request analysis for that branch, Scout matches the repository URL, base, head branch and SHA, fetches unresolved findings and checks the analysis date and SHA again. This lets reviewers see PR failures while main is still waiting for substantive code. The PR observation path is read-only.
+
+A repair uses the branch analysis ID to retrieve the gate and reads the revision again after paging through issues. The publishing path checks the tested content hash, parent commit, file count, CI, gate and branch heads before opening a review. Unknown writes remain on hold. The local policy excludes sensitive files and all security findings. A reviewer handles changes to that policy, workflow permissions and security controls.
+
+The first [implementation PR](https://github.com/Rohan-Bhandari162/repo-nightwatch/pull/1) triggered [11 findings](evidence/development/sonar-before.json). The reviewer scoped Actions permissions to jobs, constrained download redirects to HTTPS, pinned the static recovery page's CSS by hash, and changed test helpers to use explicit executable paths and a parent-selected working directory.

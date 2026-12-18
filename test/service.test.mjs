@@ -309,3 +309,37 @@ test("an interrupted publish reconciles only the exact existing verified candida
 		/Untested/,
 	);
 });
+
+test("PR monitoring pins the repository, revision and scan date and cannot enable repairs", async () => {
+	const entry = {
+		key: "1",
+		url: "https://github.com/" + repository + "/pull/1",
+		branch: "feat/nightwatch",
+		base: "main",
+		commit: { sha: candidate },
+		analysisDate: "2026-12-18T16:42:24Z",
+		status: { qualityGateStatus: "ERROR" },
+	};
+	let drift = false;
+	const request = async (url) => {
+		if (url.pathname.endsWith("issues/search")) {
+			assert.equal(url.searchParams.get("pullRequest"), "1");
+			assert.equal(url.searchParams.has("branch"), false);
+			if (drift) entry.analysisDate = "changed";
+			return response({ issues: [], paging: { total: 0 } });
+		}
+		return response({ pullRequests: [entry] });
+	};
+	const api = client(cfg, request, {});
+	assert.equal(await api.observePull(entry.branch, base), undefined);
+	assert.equal((await api.observePull(entry.branch, candidate)).gate, "ERROR");
+	drift = true;
+	await assert.rejects(api.observePull(entry.branch, candidate), /changed/);
+	await assert.rejects(
+		client({ ...cfg, mode: "repair" }, request, {}).observePull(
+			entry.branch,
+			candidate,
+		),
+		/Invalid PR/,
+	);
+});

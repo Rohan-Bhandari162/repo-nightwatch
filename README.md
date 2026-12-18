@@ -59,7 +59,7 @@ npm run test:tirion
 
 This opt-in POSIX test can consume local compute and create a branch and worktree. It targets a specific real Biome diagnostic on the workflow line. If that diagnostic has already been fixed, it stops without introducing another one. A successful run requires a completed Tirion result and an exact, one-expression change. The test refuses to repeat a recorded dispatch. Inspect the ignored `runs/local-integration/` and `.worktrees/` directories before intervening. This test deliberately blocks remote publication. A Biome diagnostic cannot count as a SonarQube finding.
 
-The separate `npm run test:model` probe runs the six advisory agents on a local OpenAI-compatible model at `http://127.0.0.1:9931/v1`. It uses the alias `qwen3-4b` unless you set `NIGHTWATCH_LOCAL_MODEL`. It reads Git and Vortex readiness and supplies each role with the preceding answer. These model responses confer no write permissions and cannot establish service availability. Both optional probes require a Git checkout.
+The separate `npm run test:model` probe runs the six advisory agents on a local OpenAI-compatible model at `http://127.0.0.1:9931/v1`. It uses the alias `qwen3-4b` unless you set `NIGHTWATCH_LOCAL_MODEL`. Set NIGHTWATCH_GIT and NIGHTWATCH_TIRION to the absolute paths of the trusted executables if installed outside /usr/bin/git and /usr/local/bin/tirion. It reads Git and Vortex readiness and supplies each role with the preceding answer. These model responses confer no write permissions and cannot establish service availability. Both optional probes require a Git checkout.
 
 ## Monitor the live repository
 

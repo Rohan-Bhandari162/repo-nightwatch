@@ -84,7 +84,10 @@ test("a new process resumes after SIGKILL without repeating a finished fix", {
 	const root = sandbox(t);
 	const worker = new URL("./support/crash-worker.mjs", import.meta.url);
 	const launch = () =>
-		fork(worker, [root], { stdio: ["ignore", "inherit", "inherit", "ipc"] });
+		fork(worker, [], {
+			cwd: root,
+			stdio: ["ignore", "inherit", "inherit", "ipc"],
+		});
 	const first = launch();
 	t.after(() => {
 		if (first.exitCode === null && !first.signalCode) first.kill("SIGKILL");

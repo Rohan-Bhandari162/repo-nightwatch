@@ -175,6 +175,7 @@ export function report(rows: EventRow[], live = false) {
 	const count = s.issues?.evidence.total ?? "—";
 	const facts = [
 		["Main gate", s.gate],
+		["Last PR gate", s.latest("pr_gate")?.result ?? "unavailable"],
 		[
 			"Last candidate gate",
 			s.latest("candidate_gate")?.result ?? "unavailable",
@@ -270,6 +271,8 @@ export function report(rows: EventRow[], live = false) {
 					"pull_request",
 					"tests",
 					"main_gate",
+					"pr_gate",
+					"finding",
 				].includes(e.operation),
 			),
 		),

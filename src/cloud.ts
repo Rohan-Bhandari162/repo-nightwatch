@@ -232,14 +232,14 @@ export function client(
 		);
 		return r.analyses[0];
 	}
-	async function issues(branch: string) {
+	async function issues(scope: Query) {
 		const list: Finding[] = [];
 		for (let page = 1; page <= 10; page++) {
 			const r = await sq<{ issues: unknown; paging: { total: number } }>(
 				"/issues/search",
 				{
 					componentKeys: config.project,
-					branch,
+					...scope,
 					resolved: "false",
 					p: String(page),
 					ps: "100",
@@ -258,7 +258,7 @@ export function client(
 			"/qualitygates/project_status",
 			{ analysisId: a.key },
 		);
-		const findings = await issues(branch);
+		const findings = await issues({ branch });
 		const final = await analysis(branch);
 		requireFact(
 			final?.key === a.key && final.revision === sha,
@@ -273,6 +273,57 @@ export function client(
 			revision: sha,
 			gate: gate.projectStatus.status,
 			findings,
+		};
+	}
+	// A pull-request snapshot is informational and never authorizes publication.
+	async function observePull(branch: string, sha: string) {
+		requireFact(
+			config.mode === "observe" && branch === "feat/nightwatch",
+			"Invalid PR observation",
+		);
+		type Entry = {
+			key: string;
+			branch: string;
+			base: string;
+			url: string;
+			commit?: { sha: string };
+			analysisDate?: string;
+			status?: { qualityGateStatus?: string };
+		};
+		async function snapshot() {
+			const data = await sq<{ pullRequests: Entry[] }>(
+				"/project_pull_requests/list",
+				{ project: config.project },
+			);
+			return data.pullRequests.find(
+				(entry) =>
+					entry.branch === branch &&
+					entry.base === "main" &&
+					entry.commit?.sha === sha &&
+					/^\d+$/.test(entry.key) &&
+					entry.url === repoUrl + "/pull/" + entry.key,
+			);
+		}
+		const before = await snapshot();
+		if (!before?.analysisDate || !before.status?.qualityGateStatus) return;
+		const findings = await issues({ pullRequest: before.key });
+		const after = await snapshot();
+		requireFact(
+			before.key === after?.key &&
+				before.analysisDate === after.analysisDate &&
+				before.status.qualityGateStatus === after.status?.qualityGateStatus,
+			"PR analysis changed during scan",
+		);
+		const url =
+			sonar +
+			"/dashboard?" +
+			new URLSearchParams({ id: config.project, pullRequest: before.key });
+		return {
+			number: before.key,
+			date: before.analysisDate,
+			gate: before.status.qualityGateStatus,
+			findings,
+			url,
 		};
 	}
 	const dashboard = (branch: string) =>
@@ -297,6 +348,16 @@ export function client(
 			)
 			.map((p) => p.number);
 	}
-	return { git, head, checks, scan, analysis, dashboard, issueUrl, reviews };
+	return {
+		git,
+		head,
+		checks,
+		scan,
+		analysis,
+		dashboard,
+		issueUrl,
+		reviews,
+		observePull,
+	};
 }
 export type Cloud = ReturnType<typeof client>;
