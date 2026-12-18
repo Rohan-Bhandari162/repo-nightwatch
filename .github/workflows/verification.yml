@@ -1,0 +1,51 @@
+name: RepoNightwatch verification
+on:
+  push:
+    branches: [main, feat/nightwatch, 'nightwatch/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check
+  sonar:
+    needs: verify
+    if: github.event_name != 'pull_request' && vars.NIGHTWATCH_SONAR_CI == 'true' && github.repository == 'Rohan-Bhandari162/repo-nightwatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate project identifiers
+        env:
+          PROJECT: ${{ vars.SONAR_PROJECT_KEY }}
+          ORG: ${{ vars.SONAR_ORGANIZATION }}
+        run: |
+          [[ "$PROJECT" =~ ^[a-zA-Z0-9._:-]+$ ]]
+          [[ "$ORG" =~ ^[a-zA-Z0-9._-]+$ ]]
+      - uses: SonarSource/sonarqube-scan-action@c7ee0f9df90b7aa20e8dcf9695dcfe2e7da5b4f2
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          skipSignatureVerification: 'false'
+          args: >
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
+            -Dsonar.organization=${{ vars.SONAR_ORGANIZATION }}
+            -Dsonar.sources=src
+            -Dsonar.tests=test
+            -Dsonar.qualitygate.wait=true
