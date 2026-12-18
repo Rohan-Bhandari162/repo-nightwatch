@@ -1,0 +1,87 @@
+name: Night Shift observation
+on:
+  push:
+    branches: ['shifts/observe-*']
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: nightwatch-observe
+  cancel-in-progress: false
+env:
+  WATCH_MODE: observe
+  WATCH_BRANCH: feat/nightwatch
+  SCAN_SECONDS: '600'
+  SHIFT_HOURS: '6'
+  MAX_DISPATCHES: '0'
+  SONAR_PROJECT_KEY: Rohan-Bhandari162_repo-nightwatch
+  SONAR_ORGANIZATION: rohan-bhandari162
+jobs:
+  begin:
+    if: github.repository == 'Rohan-Bhandari162/repo-nightwatch' && github.event.repository.private == false
+    permissions:
+      contents: read
+      checks: read
+      statuses: read
+      pull-requests: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Watch the repository for three active hours
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          WATCH_SLICE_MINUTES: '180'
+        run: bash ops/observe.sh start
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: nightwatch-midpoint
+          path: |
+            runs/
+            reports/
+          if-no-files-found: error
+          retention-days: 14
+  finish:
+    needs: begin
+    permissions:
+      contents: read
+      checks: read
+      statuses: read
+      pull-requests: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: nightwatch-midpoint
+          path: .
+      - run: node ops/verify-shift.mjs start
+      - name: Restore the journal and finish six active hours
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          WATCH_SLICE_MINUTES: '0'
+        run: bash ops/observe.sh resume
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: nightwatch-evidence
+          path: |
+            runs/
+            reports/
+          if-no-files-found: error
+          retention-days: 14

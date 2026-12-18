@@ -1,0 +1,88 @@
+Local development checks only. Node.js 24.24.0 on Linux.
+The following lines are selected from npm run check. The lint step reported one informational useTemplate suggestion.
+
+During the first environment session
+✔ six distinct Omega agents receive narrow handoffs without command authority (372.525497ms)
+✔ oversized untrusted input cannot reach the model (3.117456ms)
+✔ worker sends the job through stdin and restricts the allowed operations (227.002722ms)
+✔ rejects session names outside the per-task allocation (1.988211ms)
+✔ worker rejects denied results (122.700179ms)
+✔ worker rejects inner-failure results (193.795187ms)
+✔ worker rejects bypass results (92.972191ms)
+✔ worker rejects missing-id results (73.236947ms)
+✔ worker rejects failed results (83.269585ms)
+✔ worker rejects malformed results (217.403296ms)
+✔ worker rejects degraded results (86.749142ms)
+✔ worker rejects unsafe results (69.137222ms)
+✔ rejects leaked supervisor variables and empty or oversized repair briefs (1.337326ms)
+✔ Omega passes each tool only the preceding serialized handoff (352.763142ms)
+✔ a failed verification stops publication (75.620214ms)
+✔ a new process resumes after SIGKILL without repeating a finished fix (13032.097038ms)
+ℹ {"kind":"controlled recovery test","signal":"SIGKILL","checkpoint":"workflow_checkpoint_73fb4141-fadc-439e-973e-b072498e997b","events":[{"at":"2026-12-17T18:57:22.638Z","id":"6ad9264c-c0dc-403e-b174-f5003677244b","role":"scout","pid":260},{"at":"2026-12-17T18:57:22.667Z","id":"6ad9264c-c0dc-403e-b174-f5003677244b","role":"planner","pid":260},{"at":"2026-12-17T18:57:22.685Z","id":"6ad9264c-c0dc-403e-b174-f5003677244b","role":"fixer","pid":260},{"at":"2026-12-17T18:57:22.694Z","id":"6ad9264c-c0dc-403e-b174-f5003677244b","role":"verifier","pid":260},{"at":"2026-12-17T18:57:26.480Z","id":"6ad9264c-c0dc-403e-b174-f5003677244b","role":"verifier","pid":278},{"at":"2026-12-17T18:57:31.005Z","id":"6ad9264c-c0dc-403e-b174-f5003677244b","role":"publisher","pid":278},{"at":"2026-12-17T18:57:31.021Z","id":"6ad9264c-c0dc-403e-b174-f5003677244b","role":"reporter","pid":278}]}
+✔ recovering a stale checkpoint cannot repeat a journaled fix or publication (91.324718ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27149.303149
+
+During restoration with simultaneous local inference
+✔ six distinct Omega agents receive narrow handoffs without command authority (1187.247244ms)
+✔ oversized untrusted input cannot reach the model (2.497345ms)
+✔ worker sends the job through stdin and restricts the allowed operations (649.68752ms)
+✔ rejects session names outside the per-task allocation (3.438465ms)
+✔ worker rejects denied results (344.2709ms)
+✔ worker rejects inner-failure results (282.051632ms)
+✔ worker rejects bypass results (232.236386ms)
+✔ worker rejects missing-id results (252.900241ms)
+✔ worker rejects failed results (246.491096ms)
+✔ worker rejects malformed results (300.696465ms)
+✔ worker rejects degraded results (586.019292ms)
+✔ worker rejects unsafe results (311.609322ms)
+✔ rejects leaked supervisor variables and empty or oversized repair briefs (1.028504ms)
+✔ Omega passes each tool only the preceding serialized handoff (1629.859765ms)
+✔ a failed verification stops publication (322.178419ms)
+✖ a new process resumes after SIGKILL without repeating a finished fix (101385.014786ms)
+✔ recovering a stale checkpoint cannot repeat a journaled fix or publication (20020.863518ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 1
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 165205.490328
+✖ failing tests:
+✖ a new process resumes after SIGKILL without repeating a finished fix (101385.014786ms)
+  'test timed out after 100000ms'
+
+Isolated rerun with the same timeout and assertions
+✔ six distinct Omega agents receive narrow handoffs without command authority (678.108376ms)
+✔ oversized untrusted input cannot reach the model (2.33212ms)
+✔ worker sends the job through stdin and restricts the allowed operations (329.993063ms)
+✔ rejects session names outside the per-task allocation (1.202554ms)
+✔ worker rejects denied results (228.523914ms)
+✔ worker rejects inner-failure results (134.65822ms)
+✔ worker rejects bypass results (220.978322ms)
+✔ worker rejects missing-id results (185.839915ms)
+✔ worker rejects failed results (121.861357ms)
+✔ worker rejects malformed results (176.412951ms)
+✔ worker rejects degraded results (180.15024ms)
+✔ worker rejects unsafe results (112.104192ms)
+✔ rejects leaked supervisor variables and empty or oversized repair briefs (3.647937ms)
+✔ Omega passes each tool only the preceding serialized handoff (341.877846ms)
+✔ a failed verification stops publication (150.897264ms)
+✔ a new process resumes after SIGKILL without repeating a finished fix (29075.569308ms)
+ℹ {"kind":"controlled recovery test","signal":"SIGKILL","checkpoint":"workflow_checkpoint_69d8ee48-b76c-45a5-ab99-0ec0ceb990c8","events":[{"at":"2026-12-18T11:33:57.335Z","id":"6286003b-d8d2-48e7-bb33-41dcc855f784","role":"scout","pid":219},{"at":"2026-12-18T11:33:57.386Z","id":"6286003b-d8d2-48e7-bb33-41dcc855f784","role":"planner","pid":219},{"at":"2026-12-18T11:33:57.527Z","id":"6286003b-d8d2-48e7-bb33-41dcc855f784","role":"fixer","pid":219},{"at":"2026-12-18T11:33:57.618Z","id":"6286003b-d8d2-48e7-bb33-41dcc855f784","role":"verifier","pid":219},{"at":"2026-12-18T11:34:06.158Z","id":"6286003b-d8d2-48e7-bb33-41dcc855f784","role":"verifier","pid":237},{"at":"2026-12-18T11:34:16.645Z","id":"6286003b-d8d2-48e7-bb33-41dcc855f784","role":"publisher","pid":237},{"at":"2026-12-18T11:34:16.679Z","id":"6286003b-d8d2-48e7-bb33-41dcc855f784","role":"reporter","pid":237}]}
+✔ recovering a stale checkpoint cannot repeat a journaled fix or publication (1038.493128ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53005.310874

@@ -1,0 +1,13 @@
+✔ Omega passes each tool only the preceding serialized handoff (300.573669ms)
+✔ a failed verification stops publication (264.427312ms)
+✔ a new process resumes after SIGKILL without repeating a finished fix (18751.690794ms)
+ℹ {"kind":"controlled recovery test","signal":"SIGKILL","checkpoint":"workflow_checkpoint_6905b698-ef04-4157-b742-b3f5e663c384","events":[{"at":"2026-12-17T18:35:52.920Z","id":"8a8c6763-761e-4eaa-a91c-d8d7c70519e0","role":"scout","pid":63},{"at":"2026-12-17T18:35:52.944Z","id":"8a8c6763-761e-4eaa-a91c-d8d7c70519e0","role":"planner","pid":63},{"at":"2026-12-17T18:35:52.954Z","id":"8a8c6763-761e-4eaa-a91c-d8d7c70519e0","role":"fixer","pid":63},{"at":"2026-12-17T18:35:52.996Z","id":"8a8c6763-761e-4eaa-a91c-d8d7c70519e0","role":"verifier","pid":63},{"at":"2026-12-17T18:35:58.977Z","id":"8a8c6763-761e-4eaa-a91c-d8d7c70519e0","role":"verifier","pid":81},{"at":"2026-12-17T18:36:05.107Z","id":"8a8c6763-761e-4eaa-a91c-d8d7c70519e0","role":"publisher","pid":81},{"at":"2026-12-17T18:36:05.117Z","id":"8a8c6763-761e-4eaa-a91c-d8d7c70519e0","role":"reporter","pid":81}]}
+✔ recovering a stale checkpoint cannot repeat a journaled fix or publication (52.146929ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23107.458857

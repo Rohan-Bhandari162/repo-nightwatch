@@ -1,0 +1,33 @@
+{
+  "scope": "Local inference and Omega handoffs only. No SonarQube finding, edits, gate check or PR in this review.",
+  "startedAt": "2026-12-18T11:29:11.612Z",
+  "id": "99e5485d-4c43-4a57-b6a8-cc16487f4cce",
+  "facts": {
+    "task": "Readiness review only. Can this project submit yet? No changes are authorized in this review.",
+    "commit": "e9366bd",
+    "remoteConfigured": false,
+    "vortexReady": false,
+    "issueEvidenceProvided": false,
+    "gateEvidenceProvided": false
+  },
+  "calls": [],
+  "checkpoints": [
+    {
+      "at": "2026-12-18T11:29:11.710Z",
+      "step": 0,
+      "phase": "after_superstep",
+      "next": [
+        "scout"
+      ]
+    },
+    {
+      "at": "2026-12-18T11:32:13.237Z",
+      "step": 1,
+      "phase": "failed",
+      "next": []
+    }
+  ],
+  "finishedAt": "2026-12-18T11:32:13.254Z",
+  "status": "failed",
+  "note": "The local model did not return a Scout response within the configured timeout. No remote service check is established by this run."
+}

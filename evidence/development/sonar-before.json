@@ -1,0 +1,106 @@
+{
+  "scope": "PR 1, initial analysis. Human-review policy, fixes by Codex.",
+  "revision": "0adb259261a90a252b98f09a95af0de151b43f03",
+  "dashboard": "https://sonarcloud.io/dashboard?id=Rohan-Bhandari162_repo-nightwatch&pullRequest=1",
+  "issues": [
+    {
+      "key": "AaKKCP7cKEsU7_AK5TEJ",
+      "rule": "githubactions:S8264",
+      "component": "Rohan-Bhandari162_repo-nightwatch:.github/workflows/night-shift.yml",
+      "line": 8,
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "creationDate": "2026-12-18T16:41:18+0000"
+    },
+    {
+      "key": "AaKKCP7cKEsU7_AK5TEK",
+      "rule": "githubactions:S8264",
+      "component": "Rohan-Bhandari162_repo-nightwatch:.github/workflows/night-shift.yml",
+      "line": 9,
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "creationDate": "2026-12-18T16:41:18+0000"
+    },
+    {
+      "key": "AaKKCP7cKEsU7_AK5TEL",
+      "rule": "githubactions:S8264",
+      "component": "Rohan-Bhandari162_repo-nightwatch:.github/workflows/night-shift.yml",
+      "line": 10,
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "creationDate": "2026-12-18T16:41:18+0000"
+    },
+    {
+      "key": "AaKKCP7YKEsU7_AK5TEG",
+      "rule": "shell:S6506",
+      "component": "Rohan-Bhandari162_repo-nightwatch:ops/observe.sh",
+      "line": 14,
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "creationDate": "2026-12-18T16:41:18+0000"
+    },
+    {
+      "key": "AaKKCP7YKEsU7_AK5TEH",
+      "rule": "shell:S6506",
+      "component": "Rohan-Bhandari162_repo-nightwatch:ops/observe.sh",
+      "line": 18,
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "creationDate": "2026-12-18T16:41:18+0000"
+    },
+    {
+      "key": "AaKKCP7bKEsU7_AK5TEI",
+      "rule": "Web:S7039",
+      "component": "Rohan-Bhandari162_repo-nightwatch:evidence/development/Recovery-check.html",
+      "line": 1,
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "creationDate": "2026-12-18T13:21:21+0000"
+    },
+    {
+      "key": "AaKKCP6EKEsU7_AK5TEB",
+      "rule": "javascript:S4036",
+      "component": "Rohan-Bhandari162_repo-nightwatch:test/local-model.mjs",
+      "line": 21,
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "creationDate": "2026-12-18T13:21:21+0000"
+    },
+    {
+      "key": "AaKKCP6EKEsU7_AK5TEC",
+      "rule": "javascript:S4036",
+      "component": "Rohan-Bhandari162_repo-nightwatch:test/local-model.mjs",
+      "line": 25,
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "creationDate": "2026-12-18T13:21:21+0000"
+    },
+    {
+      "key": "AaKKCP6EKEsU7_AK5TED",
+      "rule": "javascript:S4036",
+      "component": "Rohan-Bhandari162_repo-nightwatch:test/local-model.mjs",
+      "line": 28,
+      "severity": "MINOR",
+      "type": "VULNERABILITY",
+      "creationDate": "2026-12-18T13:21:21+0000"
+    },
+    {
+      "key": "AaKKCP7WKEsU7_AK5TEE",
+      "rule": "jssecurity:S8707",
+      "component": "Rohan-Bhandari162_repo-nightwatch:test/support/crash-worker.mjs",
+      "line": 20,
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "creationDate": "2026-12-18T13:21:21+0000"
+    },
+    {
+      "key": "AaKKCP7WKEsU7_AK5TEF",
+      "rule": "jssecurity:S8707",
+      "component": "Rohan-Bhandari162_repo-nightwatch:test/support/crash-worker.mjs",
+      "line": 59,
+      "severity": "MAJOR",
+      "type": "VULNERABILITY",
+      "creationDate": "2026-12-18T13:21:21+0000"
+    }
+  ]
+}
