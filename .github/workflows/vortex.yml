@@ -45,15 +45,59 @@ jobs:
           fi
           export TIRION_HOME="$RUNNER_TEMP/tirion-home"
           mkdir -m 700 "$TIRION_HOME"
-          # Keep the CLI response private. Only publish fixed diagnostics and tool counts.
+          # Only log fixed classifications. Neither the token nor raw responses are printed.
+          python3 -I - <<'PY'
+          import http.client, json, os, sys
+          token = os.environ["TIRION_VORTEX_TOKEN"]
+          if any(c.isspace() for c in token) or not token.isascii():
+              sys.exit("::error::The Actions secret contains whitespace or non-ASCII characters.")
+          def get(path):
+              connection = http.client.HTTPSConnection("sonarcloud.io", timeout=20)
+              try:
+                  connection.request("GET", path, headers={"Authorization": "Bearer " + token})
+                  response = connection.getresponse()
+                  if response.status != 200:
+                      sys.exit(f"::error::SonarQube check returned HTTP {response.status}")
+                  return json.loads(response.read(65536))
+              except Exception:
+                  sys.exit("::error::Cannot read SonarQube Cloud response.")
+              finally:
+                  connection.close()
+          if get("/api/authentication/validate").get("valid") is not True:
+              sys.exit("::error::SonarQube rejected this credential.")
+          print("SonarQube credential accepted.")
+          project = os.environ["TIRION_VORTEX_PROJECT"]
+          component = get("/api/components/show?component=" + project).get("component", {})
+          if component.get("key") != project or component.get("organization") != os.environ["TIRION_VORTEX_ORGANIZATION"]:
+              sys.exit("::error::Project or organization mismatch.")
+          print("Project and organization matched.")
+          PY
           result="$(timeout 120 "$RUNNER_TEMP/tirion" vortex status --json 2>/dev/null)" || {
+            code=$?
             unset TIRION_VORTEX_TOKEN
-            case "$result" in
-              *"not available"*|*"does not offer"*|*"not entitled"*|*"subscription"*) echo '::error::Check Vortex availability for this SonarQube organization.' ;;
-              *"unauthorized"*|*"invalid token"*|*"expired"*|*"401"*) echo '::error::Check the SonarQube credential and its expiry.' ;;
-              *"403"*|*"forbidden"*|*"permission"*) echo '::error::Check SonarQube project access and Vortex permissions.' ;;
-              *) echo '::error::Tirion could not confirm readiness. Check the project connection in Tirion.' ;;
-            esac
+            echo "Tirion exit code $code"
+            python3 -I -c '
+          import json,sys,re
+          try:
+              data=json.load(sys.stdin).get("data", {})
+              message=str(data.get("message","")).lower()
+              phase=str(data.get("phase","")).lower()
+          except Exception:
+              sys.exit("::error::Tirion supplied no structured status.")
+          phases={"disabled","unconfigured","unavailable","failed","error","blocked","unsupported","disconnected","not_ready","unauthorized","invalid_token","not_entitled","not_available","not_supported","missing_token","not_configured","forbidden","connection_failed","access_denied","not_enabled","not_provisioned","not_connected","authentication_failed"}
+          print("CLI phase",phase if phase in phases else "other")
+          if re.search(r"does not offer|not (yet )?(available|enabled|included|supported|entitled)|no access to vortex|not have access to vortex|subscription|entitlement|upgrade|unavailable|unsupported",message) or phase in {"not_available","not_entitled","unsupported"}:
+              sys.exit("::error::Vortex unavailable for this organization or plan.")
+          if re.search(r"permission|forbidden|access denied|403|member|administrator",message):
+              sys.exit("::error::Vortex organization or project permissions missing.")
+          if re.search(r"authentication|token|unauthorized|401|sign in",message):
+              sys.exit("::error::Vortex needs an authorized SonarQube user credential.")
+          if re.search(r"network|connect|tls|timed out|request|server|timeout",message):
+              sys.exit("::error::Vortex service connection failed.")
+          if "project" in message:
+              sys.exit("::error::Vortex could not resolve the bound project.")
+          sys.exit("::error::Check Vortex availability in the organization settings.")
+          ' <<<"$result"
             exit 1
           }
           unset TIRION_VORTEX_TOKEN
