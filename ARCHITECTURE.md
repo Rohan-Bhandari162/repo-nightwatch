@@ -17,9 +17,11 @@ flowchart TD
   B -->|Yes| C["Tirion in isolated worktree"]
   B -->|No| H["Human review"]
   C --> D{"Tests, types, build and diff"}
-  D -->|Failed, budget left| C
+  D -->|First unexpected edit only| C
   D -->|Failed, exhausted| H
-  D -->|Clean| E{"SonarQube gate on candidate"}
+  D -->|Clean| I{"Human approved this patch?"}
+  I -->|No| H
+  I -->|Yes, revalidate and publish candidate| E{"SonarQube gate on candidate"}
   E -->|Missing, stale or failed| H
   E -->|Passed| F["Open or reuse PR"]
   F --> G["Morning report"]
@@ -66,3 +68,13 @@ An observation on the development branch also reads main. When SonarQube has onl
 A repair uses the branch analysis ID to retrieve the gate and reads the revision again after paging through issues. The publishing path checks the tested content hash, parent commit, file count, CI, gate and branch heads before opening a review. Unknown writes remain on hold. The local policy excludes sensitive files and all security findings. A reviewer handles changes to that policy, workflow permissions and security controls.
 
 The first [implementation PR](https://github.com/Rohan-Bhandari162/repo-nightwatch/pull/1) triggered [11 findings](evidence/development/sonar-before.json). The reviewer scoped Actions permissions to jobs, constrained download redirects to HTTPS, pinned the static recovery page's CSS by hash, and changed test helpers to use explicit executable paths and a parent-selected working directory.
+
+## Checkpoint and approval changes
+
+A scan now has a round ID distinct from a long-lived repair task. The supervisor saves its incremented counter, next due time and pending receipt together, then appends the result and clears the pending record. Recovery checks for one matching record by shift and round. A missing receipt is appended once. Duplicate or conflicting receipts stop recovery. No full journal search occurs during ordinary settlement.
+
+The supervisor atomically replaces a SHA-256 checked state file. New sessions reject earlier unsealed state. Keep earlier logs in a separate data directory and use replay to inspect them. The checksum detects accidental changes. Anyone who can rewrite state can recompute it. The JSONL ledger is canonical. A torn final row is quarantined. A missing text suffix can be derived during resume. Conflicting text requires reconciliation.
+
+A controlled lab drives the same Omega workflow, triage and proposal logic in temporary repositories. Its fixture adapter performs the mechanical edit. The optional Tirion command scans both tracked fixture files. It never invokes the live repair client or writes to a shared ref. Review files are emitted after successful restoration. TAP output, candidate diff and step journals remain inspectable.
+
+A loopback HTTP server serves the dashboard. Offline HTML uses native disclosure controls and records CI, eligibility, revision, calls and alert counts by scan. Reading an entire shift remains linear in the log size for each render. For multi-day retention use separate run directories. The supplied replay checks a bounded historical artifact.

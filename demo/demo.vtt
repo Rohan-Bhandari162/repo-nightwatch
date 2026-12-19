@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.250 --> 00:00:03.822
+Imagine waking up to a warning that your main
+branch failed.
+
+2
+00:00:03.822 --> 00:00:05.445
+Do you need to act?
+
+3
+00:00:05.445 --> 00:00:09.991
+Repo Nightwatch shows exactly what changed
+overnight and which decisions still need a human.
+
+4
+00:00:11.250 --> 00:00:16.898
+We used Tirion to draft the workflow, the worker,
+and the six specialist agents.
+
+5
+00:00:16.898 --> 00:00:19.319
+Two early editing sessions ended incomplete.
+
+6
+00:00:19.319 --> 00:00:22.547
+Codex assisted with review, service integration,
+and testing.
+
+7
+00:00:24.250 --> 00:00:28.788
+Omega passes a task through six roles, saving
+progress at every step.
+
+8
+00:00:28.788 --> 00:00:30.301
+The scout collects evidence.
+
+9
+00:00:30.301 --> 00:00:31.814
+The planner filters risks.
+
+10
+00:00:31.814 --> 00:00:34.083
+The fixer and verifier handle changes.
+
+11
+00:00:34.083 --> 00:00:36.731
+The publisher and reporter prepare the handover.
+
+12
+00:00:38.250 --> 00:00:39.623
+Watch the process IDs.
+
+13
+00:00:39.623 --> 00:00:43.056
+This test kills a real worker while TypeScript is
+running.
+
+14
+00:00:43.056 --> 00:00:46.489
+A new process loads the checkpoint and resumes at
+verification.
+
+15
+00:00:46.489 --> 00:00:48.205
+The fixer runs just once.
+
+16
+00:00:48.205 --> 00:00:50.951
+The external services in this test are
+controlled.
+
+17
+00:00:57.250 --> 00:01:00.935
+We repeated the interruption against live GitHub
+and SonarQube data.
+
+18
+00:01:00.935 --> 00:01:03.515
+The same task resumed at the verifier.
+
+19
+00:01:03.515 --> 00:01:08.674
+It checked the source revision again, found no
+reviews waiting, and completed one scan.
+
+20
+00:01:10.250 --> 00:01:12.457
+Here is the actual overnight journal.
+
+21
+00:01:12.457 --> 00:01:17.973
+The two GitHub jobs recorded six active hours,
+with a planned handoff at three hours.
+
+22
+00:01:17.973 --> 00:01:19.444
+Both journal hashes match.
+
+23
+00:01:19.444 --> 00:01:23.857
+Thirty six unique scans finished, and all thirty
+six model consultations succeeded.
+
+24
+00:01:25.250 --> 00:01:27.307
+These amber scans explain the warning.
+
+25
+00:01:27.307 --> 00:01:30.050
+The previous main revision had no passing gate.
+
+26
+00:01:30.050 --> 00:01:33.135
+After the merge, the next thirty four checks
+passed.
+
+27
+00:01:33.135 --> 00:01:36.906
+Our updated report preserves the history and
+clears the outdated alert.
+
+28
+00:01:38.250 --> 00:01:41.466
+We checked the pull request and main branch
+separately.
+
+29
+00:01:41.466 --> 00:01:42.181
+Both passed.
+
+30
+00:01:42.181 --> 00:01:46.111
+The monitor saw no eligible issues, so it made
+zero edits.
+
+31
+00:01:46.111 --> 00:01:48.255
+The original pending status is preserved.
+
+32
+00:01:48.255 --> 00:01:51.114
+Future observations distinguish the monitor from
+other checks.
+
+33
+00:01:52.150 --> 00:01:59.870
+Here is a separate, controlled test. In a disposable
+repository, the scout reproduced a missing Node import
+prefix.
+
+34
+00:02:00.150 --> 00:02:07.870
+Omega applied a deterministic rule. Both tests passed.
+Tirion scanned the files offline. It did not write this
+patch.
+
+35
+00:02:08.150 --> 00:02:15.870
+A second fixture still broke file names. A third changed
+extra code. Both were rejected, and the originals were
+restored.
+
+36
+00:02:16.150 --> 00:02:23.870
+The public gate covers a different revision. The private
+build stays on hold. A human decides what gets published.

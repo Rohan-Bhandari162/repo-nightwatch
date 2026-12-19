@@ -1,0 +1,401 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> repo-nightwatch@0.1.0 check
+> npm run lint && npm run typecheck && npm run build && npm test
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> repo-nightwatch@0.1.0 lint
+> biome lint src test
+
+src/cloud.ts:333:20 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    331 │ 					entry.commit?.sha === sha &&
+    332 │ 					/^\d+$/.test(entry.key) &&
+  > 333 │ 					entry.url === repoUrl + "/pull/" + entry.key,
+        │ 					              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    334 │ 			);
+    335 │ 		}
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+    331 331 │             entry.commit?.sha === sha &&
+    332 332 │             /^\d+$/.test(entry.key) &&
+    333     │ - → → → → → entry.url·===·repoUrl·+·"/pull/"·+·entry.key,
+        333 │ + → → → → → entry.url·===·`${repoUrl}/pull/${entry.key}`,
+    334 334 │         );
+    335 335 │       }
+  
+
+src/ledger.ts:83:35 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    81 │ 	mkdirSync(dir, { recursive: true, mode: 0o700 });
+    82 │ 	const append = (file: string, line: string) =>
+  > 83 │ 		appendFileSync(join(dir, file), line + "\n", { mode: 0o600, flush: true });
+       │ 		                                ^^^^^^^^^^^
+    84 │ 	append("events.jsonl", JSON.stringify(row));
+    85 │ 	const line = [
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+    81 81 │     mkdirSync(dir, { recursive: true, mode: 0o700 });
+    82 82 │     const append = (file: string, line: string) =>
+    83    │ - → → appendFileSync(join(dir,·file),·line·+·"\n",·{·mode:·0o600,·flush:·true·});
+       83 │ + → → appendFileSync(join(dir,·file),·`${line}\n`,·{·mode:·0o600,·flush:·true·});
+    84 84 │     append("events.jsonl", JSON.stringify(row));
+    85 85 │     const line = [
+  
+
+src/shift.ts:328:17 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    326 │ 									total: pr.findings.length,
+    327 │ 									eligible: r.plans.length,
+  > 328 │ 									scope: "PR " + pr.number,
+        │ 									       ^^^^^^^^^^^^^^^^^
+    329 │ 								});
+    330 │ 								for (const issue of pr.findings.slice(0, 20))
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+    326 326 │                     total: pr.findings.length,
+    327 327 │                     eligible: r.plans.length,
+    328     │ - → → → → → → → → → scope:·"PR·"·+·pr.number,
+        328 │ + → → → → → → → → → scope:·`PR·${pr.number}`,
+    329 329 │                   });
+    330 330 │                   for (const issue of pr.findings.slice(0, 20))
+  
+
+src/shift.ts:334:16 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    332 │ 										rule: issue.rule,
+    333 │ 										severity: issue.severity,
+  > 334 │ 										url: api.issueUrl(issue.key) + "&pullRequest=" + pr.number,
+        │ 										     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    335 │ 									});
+    336 │ 								return;
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+    332 332 │                       rule: issue.rule,
+    333 333 │                       severity: issue.severity,
+    334     │ - → → → → → → → → → → url:·api.issueUrl(issue.key)·+·"&pullRequest="·+·pr.number,
+        334 │ + → → → → → → → → → → url:·`${api.issueUrl(issue.key)}&pullRequest=${pr.number}`,
+    335 335 │                     });
+    336 336 │                   return;
+  
+
+src/shift.ts:340:16 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    338 │ 						}
+    339 │ 						note("sonar", "blocked", {
+  > 340 │ 							reason: "No SonarQube analysis for " + cfg.branch,
+        │ 							        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    341 │ 							branch: cfg.branch,
+    342 │ 						});
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+    338 338 │               }
+    339 339 │               note("sonar", "blocked", {
+    340     │ - → → → → → → → reason:·"No·SonarQube·analysis·for·"·+·cfg.branch,
+        340 │ + → → → → → → → reason:·`No·SonarQube·analysis·for·${cfg.branch}`,
+    341 341 │                 branch: cfg.branch,
+    342 342 │               });
+  
+
+src/triage.ts:23:17 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    21 │ export function triage(issues: Finding[], project: string, seen: Set<string>) {
+    22 │ 	const used = new Set(seen);
+  > 23 │ 	const prefix = project + ":";
+       │ 	               ^^^^^^^^^^^^^
+    24 │ 	const selected = [];
+    25 │ 	for (const { key, rule, component, line, severity, type, status } of issues) {
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+    21 21 │   export function triage(issues: Finding[], project: string, seen: Set<string>) {
+    22 22 │     const used = new Set(seen);
+    23    │ - → const·prefix·=·project·+·":";
+       23 │ + → const·prefix·=·`${project}:`;
+    24 24 │     const selected = [];
+    25 25 │     for (const { key, rule, component, line, severity, type, status } of issues) {
+  
+
+src/workflow.ts:69:9 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    67 │ 					index === 0
+    68 │ 						? "{{input}}"
+  > 69 │ 						: "{{nodes." + roles[index - 1] + ".content.packet}}";
+       │ 						  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    70 │ 				return toolStep(role, role, { arguments: { packet: previous } });
+    71 │ 			}),
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+    67 67 │             index === 0
+    68 68 │               ? "{{input}}"
+    69    │ - → → → → → → :·"{{nodes."·+·roles[index·-·1]·+·".content.packet}}";
+       69 │ + → → → → → → :·`{{nodes.${roles[index·-·1]}.content.packet}}`;
+    70 70 │           return toolStep(role, role, { arguments: { packet: previous } });
+    71 71 │         }),
+  
+
+test/handover.test.mjs:13:15 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    11 │ 	status: "in_progress",
+    12 │ 	conclusion: null,
+  > 13 │ 	details_url: repoUrl + "/actions/runs/123/job/55",
+       │ 	             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    14 │ };
+    15 │ const success = { status: "completed", conclusion: "success" };
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+     11  11 │     status: "in_progress",
+     12  12 │     conclusion: null,
+     13     │ - → details_url:·repoUrl·+·"/actions/runs/123/job/55",
+         13 │ + → details_url:·`${repoUrl}/actions/runs/123/job/55`,
+     14  14 │   };
+     15  15 │   const success = { status: "completed", conclusion: "success" };
+  
+
+test/handover.test.mjs:63:18 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    61 │ 	for (const override of [
+    62 │ 		{ app: { slug: "other" } },
+  > 63 │ 		{ details_url: watcher.details_url + "1" },
+       │ 		               ^^^^^^^^^^^^^^^^^^^^^^^^^
+    64 │ 		{ head_sha: "b".repeat(40) },
+    65 │ 		{ name: "finish" },
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+     61  61 │     for (const override of [
+     62  62 │       { app: { slug: "other" } },
+     63     │ - → → {·details_url:·watcher.details_url·+·"1"·},
+         63 │ + → → {·details_url:·`${watcher.details_url}1`·},
+     64  64 │       { head_sha: "b".repeat(40) },
+     65  65 │       { name: "finish" },
+  
+
+test/handover.test.mjs:109:38 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    107 │ 	for (const rows of [
+    108 │ 		[ok, hold],
+  > 109 │ 		[hold, row("pr_gate", "OK", { url: main + "&pullRequest=1" })],
+        │ 		                                   ^^^^^^^^^^^^^^^^^^^^^^^
+    110 │ 		[hold, row("main_gate", "NONE", { url: main })],
+    111 │ 		[hold, row("main_gate", "OK")],
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+    107 107 │     for (const rows of [
+    108 108 │       [ok, hold],
+    109     │ - → → [hold,·row("pr_gate",·"OK",·{·url:·main·+·"&pullRequest=1"·})],
+        109 │ + → → [hold,·row("pr_gate",·"OK",·{·url:·`${main}&pullRequest=1`·})],
+    110 110 │       [hold, row("main_gate", "NONE", { url: main })],
+    111 111 │       [hold, row("main_gate", "OK")],
+  
+
+test/handover.test.mjs:186:48 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    184 │ test("a successful gate cannot clear a failed operation or unrelated URL", () => {
+    185 │ 	const failed = { ...hold, result: "failed" };
+  > 186 │ 	const unrelated = { ...hold, evidence: { url: main + "2" } };
+        │ 	                                              ^^^^^^^^^^
+    187 │ 	const missing = { ...hold, evidence: {} };
+    188 │ 	assert.deepEqual(
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+    184 184 │   test("a successful gate cannot clear a failed operation or unrelated URL", () => {
+    185 185 │     const failed = { ...hold, result: "failed" };
+    186     │ - → const·unrelated·=·{·...hold,·evidence:·{·url:·main·+·"2"·}·};
+        186 │ + → const·unrelated·=·{·...hold,·evidence:·{·url:·`${main}2`·}·};
+    187 187 │     const missing = { ...hold, evidence: {} };
+    188 188 │     assert.deepEqual(
+  
+
+test/live-recovery.mjs:9:30 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+     7 │ import assert from "node:assert/strict";
+     8 │ 
+   > 9 │ const root = resolve("runs", "recovery-" + (process.argv[2] || Date.now()));
+       │                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    10 │ const readState = (folder) =>
+    11 │ 	JSON.parse(readFileSync(join(folder, "runs/checkpoints/state.json"), "utf8"));
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+      7   7 │   import assert from "node:assert/strict";
+      8   8 │   
+      9     │ - const·root·=·resolve("runs",·"recovery-"·+·(process.argv[2]·||·Date.now()));
+          9 │ + const·root·=·resolve("runs",·`recovery-${process.argv[2]·||·Date.now()}`);
+     10  10 │   const readState = (folder) =>
+     11  11 │   	JSON.parse(readFileSync(join(folder, "runs/checkpoints/state.json"), "utf8"));
+  
+
+test/live-recovery.mjs:55:33 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    53 │ } else {
+    54 │ 	const stamp = String(Date.now());
+  > 55 │ 	const folder = resolve("runs", "recovery-" + stamp);
+       │ 	                               ^^^^^^^^^^^^^^^^^^^
+    56 │ 	mkdirSync(folder, { recursive: true });
+    57 │ 	async function execute(phase) {
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+     53  53 │   } else {
+     54  54 │     const stamp = String(Date.now());
+     55     │ - → const·folder·=·resolve("runs",·"recovery-"·+·stamp);
+         55 │ + → const·folder·=·resolve("runs",·`recovery-${stamp}`);
+     56  56 │     mkdirSync(folder, { recursive: true });
+     57  57 │     async function execute(phase) {
+  
+
+test/service.test.mjs:316:8 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  i Template literals are preferred over string concatenation.
+  
+    314 │ 	const entry = {
+    315 │ 		key: "1",
+  > 316 │ 		url: "https://github.com/" + repository + "/pull/1",
+        │ 		     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    317 │ 		branch: "feat/nightwatch",
+    318 │ 		base: "main",
+  
+  i Template literals are easier to read than a chain of + operators and quotes, and they avoid mistakes with spaces and escaped quotes.
+  
+  i Unsafe fix: Use a template literal.
+  
+    314 314 │     const entry = {
+    315 315 │       key: "1",
+    316     │ - → → url:·"https://github.com/"·+·repository·+·"/pull/1",
+        316 │ + → → url:·`https://github.com/${repository}/pull/1`,
+    317 317 │       branch: "feat/nightwatch",
+    318 318 │       base: "main",
+  
+
+Checked 21 files in 18ms. No fixes applied.
+Found 14 infos.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> repo-nightwatch@0.1.0 typecheck
+> tsc --noEmit
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> repo-nightwatch@0.1.0 build
+> tsc -p tsconfig.json
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> repo-nightwatch@0.1.0 test
+> node --test --test-concurrency=1 test/*.test.mjs
+
+✔ six distinct Omega agents receive narrow handoffs without command authority (155.415924ms)
+✔ oversized untrusted input cannot reach the model (0.600811ms)
+✔ observer never supplies its own success or masks another running check (8.040152ms)
+✔ observe mode keeps failures, foreign checks and ambiguous identities (1.441173ms)
+✔ resolved gate holds stay in history and leave active attention (3.153025ms)
+✔ resolution is scoped, chronological and conservative (0.262375ms)
+✔ coverage counts distinct scans, reports repeats, and separates calls from scans (0.657934ms)
+✔ scan history ties calls and alerts to completed tasks and escapes labels (0.649353ms)
+✔ only a separate, later, verified CI read of the same SHA may annotate pending CI (2.788295ms)
+✔ a successful gate cannot clear a failed operation or unrelated URL (0.970612ms)
+✔ configuration excludes other repositories and limits unsafe operation (1.435945ms)
+✔ GET requests segregate credentials and strip untrusted finding messages (5.761714ms)
+✔ a changing analysis cannot authorize a different revision (1.733252ms)
+✔ API throttling yields a retry delay without exposing service response bodies (1.193078ms)
+✔ only one unambiguous built-in import is eligible (1.089504ms)
+✔ a gate must describe this revision, pass, and return no unresolved findings (0.74106ms)
+✔ one review is created and a replay returns the existing PR without a second write (0.753078ms)
+✔ unknown remote effects, CI errors, stale heads and moved gates block writes (0.442559ms)
+✔ an interrupted publish reconciles only the exact existing verified candidate (0.579939ms)
+✔ PR monitoring pins the repository, revision and scan date and cannot enable repairs (1.417156ms)
+✔ triage discards risky, previously seen, duplicate and out-of-scope findings (2.488772ms)
+✔ ledger appends timestamped evidence, refuses credential fields and records recovery separately (3.832224ms)
+✔ one observation runs Omega, updates the checkpoint and generates both reports without publishing (80.674271ms)
+✔ no Sonar credentials means missing coverage stays visible (41.529052ms)
+✔ a failed dependency retains failure receipts and does not reach the publisher (25.805213ms)
+✔ a second supervisor cannot steal an active lock (1.023533ms)
+✔ report isolates shifts, escapes untrusted values and never turns an absent gate into a pass (0.793167ms)
+✔ interrupted ledger append preserves committed rows and the next event (0.896565ms)
+✔ worker sends the job through stdin and restricts the allowed operations (87.408172ms)
+✔ rejects session names outside the per-task allocation (1.00915ms)
+✔ worker rejects denied results (54.920073ms)
+✔ worker rejects inner-failure results (62.287036ms)
+✔ worker rejects bypass results (81.089047ms)
+✔ worker rejects missing-id results (47.064744ms)
+✔ worker rejects failed results (45.261072ms)
+✔ worker rejects malformed results (48.489335ms)
+✔ worker rejects degraded results (43.263664ms)
+✔ worker rejects unsafe results (54.662177ms)
+✔ rejects leaked supervisor variables and empty or oversized repair briefs (0.704911ms)
+✔ Omega passes each tool only the preceding serialized handoff (80.54956ms)
+✔ a failed verification stops publication (46.478899ms)
+✔ a new process resumes after SIGKILL without repeating a finished fix (7154.870003ms)
+ℹ {"kind":"controlled recovery test","signal":"SIGKILL","checkpoint":"workflow_checkpoint_3fbc39dc-3516-490b-a121-e926780e1d63","events":[{"at":"2026-12-19T05:46:00.029Z","id":"9d55b4d1-6bc8-4ff4-ab1d-e0c57cb59207","role":"scout","pid":257},{"at":"2026-12-19T05:46:00.037Z","id":"9d55b4d1-6bc8-4ff4-ab1d-e0c57cb59207","role":"planner","pid":257},{"at":"2026-12-19T05:46:00.050Z","id":"9d55b4d1-6bc8-4ff4-ab1d-e0c57cb59207","role":"fixer","pid":257},{"at":"2026-12-19T05:46:00.059Z","id":"9d55b4d1-6bc8-4ff4-ab1d-e0c57cb59207","role":"verifier","pid":257},{"at":"2026-12-19T05:46:02.341Z","id":"9d55b4d1-6bc8-4ff4-ab1d-e0c57cb59207","role":"verifier","pid":275},{"at":"2026-12-19T05:46:05.009Z","id":"9d55b4d1-6bc8-4ff4-ab1d-e0c57cb59207","role":"publisher","pid":275},{"at":"2026-12-19T05:46:05.017Z","id":"9d55b4d1-6bc8-4ff4-ab1d-e0c57cb59207","role":"reporter","pid":275}]}
+✔ recovering a stale checkpoint cannot repeat a journaled fix or publication (70.543289ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20431.132856

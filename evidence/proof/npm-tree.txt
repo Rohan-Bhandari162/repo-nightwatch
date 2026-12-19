@@ -1,0 +1,24 @@
+repo-nightwatch@0.1.0 [workspace]/app
+├─┬ @biomejs/biome@2.6.11
+│ ├── UNMET OPTIONAL DEPENDENCY @biomejs/cli-android-arm64@2.6.11
+│ ├── UNMET OPTIONAL DEPENDENCY @biomejs/cli-android-x64@2.6.11
+│ ├── UNMET OPTIONAL DEPENDENCY @biomejs/cli-darwin-arm64@2.6.11
+│ ├── UNMET OPTIONAL DEPENDENCY @biomejs/cli-darwin-x64@2.6.11
+│ ├── UNMET OPTIONAL DEPENDENCY @biomejs/cli-linux-arm64-musl@2.6.11
+│ ├── UNMET OPTIONAL DEPENDENCY @biomejs/cli-linux-arm64@2.6.11
+│ ├── UNMET OPTIONAL DEPENDENCY @biomejs/cli-linux-x64-musl@2.6.11
+│ ├── @biomejs/cli-linux-x64@2.6.11
+│ ├── UNMET OPTIONAL DEPENDENCY @biomejs/cli-win32-arm64@2.6.11
+│ └── UNMET OPTIONAL DEPENDENCY @biomejs/cli-win32-x64@2.6.11
+├─┬ @future-agi/omega-core@1.5.0
+│ └── @future-agi/omega-memory@1.5.0 deduped
+├── @future-agi/omega-memory@1.5.0
+├─┬ @future-agi/omega-sdk@1.5.0
+│ ├── @future-agi/omega-core@1.5.0 deduped
+│ ├─┬ @future-agi/omega-studio-protocol@1.5.0
+│ │ └── @future-agi/omega-core@1.5.0 deduped
+│ └── UNMET OPTIONAL DEPENDENCY react@>=18
+├─┬ @types/node@22.20.8
+│ └── undici-types@6.21.0
+└── typescript@5.9.3
+

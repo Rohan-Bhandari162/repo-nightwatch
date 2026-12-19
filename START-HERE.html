@@ -1,0 +1,486 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RepoNightwatch • Run evidence</title>
+<style>
+*{box-sizing:border-box}body{background:#080f18;color:#eaf2fc;margin:0;font:16px/1.55 system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:24px 4vw}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}strong{font-size:23px;letter-spacing:-.8px}header b{color:#ffd69f;font:600 12px monospace;letter-spacing:1px;border:1px solid #624932;padding:5px 10px;border-radius:6px}.row{color:#aabbd0;font-size:14px;margin:12px 0 20px}nav{gap:6px;border-bottom:1px solid #263648;padding-bottom:12px}nav a{padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;color:#c0d2e9}nav a[aria-current],nav a:hover{background:#8ce1c9;color:#072522}.desc{font-size:15px;color:#b8cbde}.desc a{white-space:nowrap;margin-left:4px}a{color:#88dfca;text-underline-offset:3px}iframe,video{width:100%;border:1px solid #25394f;border-radius:14px;display:block;background:#0b1422}iframe{height:80vh}video{max-height:72vh}article{margin:20px auto;max-width:1100px;background:#101d2c;border:1px solid #26394e;border-radius:16px;padding:clamp(14px,3vw,42px);overflow-wrap:anywhere;color:#c9dcf0}h1,h2,h3{color:white;line-height:1.25}h1{font-size:28px}h2{font-size:21px;margin-top:30px}article strong{font:inherit;font-weight:bold;letter-spacing:normal}pre{padding:18px;overflow:auto;color:#b5f4d9;background:#07111a;border-radius:10px}li{margin-bottom:8px}.table{overflow:auto}table{min-width:660px;border-collapse:collapse;font-size:14px}td,th{padding:12px;text-align:left;border-bottom:1px solid #314258;vertical-align:top}th{color:#8ce1c9}hr{border:0;border-bottom:1px solid #435468;margin:32px 0}.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:8px}.links a{padding:12px;background:#16283c;border-radius:7px;font-size:14px}a:focus-visible{outline:2px solid white} @media(max-width:650px){main{padding:15px 10px}nav a{font-size:13px;padding:7px 9px}.row{gap:6px;font-size:12px}.desc{font-size:13px}strong{font-size:20px}header b{font-size:10px}h1{font-size:22px}}
+</style><main><header><strong>RepoNightwatch</strong><b>RUN 50341735446</b></header>
+<div class="row"><span>18–19 Dec 2026</span>·<span>6 active hours</span>·<span>36 scans</span>·<span>36 consultations</span>·<span>0 overnight edits</span></div><nav aria-label="Review sections"><a href="#replay">Dashboard</a><a href="#report">Original report</a><a href="#demo">Demo</a><a href="#score">Scorecard</a><a href="#tirion">Tirion task</a><a href="#files">Files & evidence</a></nav><section data-page="replay" ><p class="desc">The first two warnings cleared. CI passed in a later check on the same revision. <a href="evidence/replay/morning-report.html" target="_blank" rel="noreferrer">Open full page ↗</a></p><iframe sandbox="allow-popups allow-popups-to-escape-sandbox" title="Updated replay" src="evidence/replay/morning-report.html"></iframe></section><section data-page="report" hidden><p class="desc">Unmodified report from the shift. Its final warning reflects an earlier main revision. <a href="evidence/original/morning-report-50341735446.html" target="_blank" rel="noreferrer">Open full page ↗</a></p><iframe sandbox="allow-popups allow-popups-to-escape-sandbox" title="Original morning report" src="evidence/original/morning-report-50341735446.html"></iframe></section><section data-page="demo" hidden><p class="desc">Pre-publication review cut · 2 min 24 sec · Synthetic narration · Controlled repair test shown separately. <a href="https://github.com/Rohan-Bhandari162/repo-nightwatch/raw/e22b23ce9c25a2fecbc5dc17a944f75c7f5ecfa3/media/RepoNightwatch-review.mp4">Open video ↗</a></p><video controls playsinline preload="none" src="https://github.com/Rohan-Bhandari162/repo-nightwatch/raw/e22b23ce9c25a2fecbc5dc17a944f75c7f5ecfa3/media/RepoNightwatch-review.mp4"><track label="English" kind="subtitles" srclang="en" src="demo/demo.vtt"></video><article><h1 id="review-cut--2-minutes-24-seconds">Review cut • 2 minutes 24
+seconds</h1>
+<p><a
+target="_blank" rel="noreferrer" href="https://github.com/Rohan-Bhandari162/repo-nightwatch/blob/e22b23ce9c25a2fecbc5dc17a944f75c7f5ecfa3/media/RepoNightwatch-review.mp4">This
+review cut</a> uses synthetic narration. It reuses the earlier real
+recovery capture and historical result summaries through 01:52. The last
+four panels are derived from the new test outputs. They are labeled as
+test results. They are not a recording of Tirion editing code. Keep the
+full original logs private.</p>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Show</th>
+<th>What the viewer should learn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>00:00–00:11</td>
+<td>Morning decision</td>
+<td>Two old warnings can outlive their cause.</td>
+</tr>
+<tr class="even">
+<td>00:11–00:24</td>
+<td>Earlier development receipts</td>
+<td>Name Tirion’s drafts, incomplete turns and Codex contributions
+accurately. Replace or supplement this with real coding footage.</td>
+</tr>
+<tr class="odd">
+<td>00:24–00:38</td>
+<td>Six roles</td>
+<td>Follow one advisory round and the handoffs.</td>
+</tr>
+<tr class="even">
+<td>00:38–00:57</td>
+<td>Captured forced restart</td>
+<td>Watch the worker exit during compilation and resume at the verifier.
+One fixer call. Remote services controlled.</td>
+</tr>
+<tr class="odd">
+<td>00:57–01:10</td>
+<td>Separate live-service check</td>
+<td>Distinguish read-only recovery from the planned handoff.</td>
+</tr>
+<tr class="even">
+<td>01:10–01:25</td>
+<td>Workflow and digest checks</td>
+<td>Six active hours. Six rounds. Thirty-six unique scans.</td>
+</tr>
+<tr class="odd">
+<td>01:25–01:52</td>
+<td>History and gates</td>
+<td>Explain NONE on the old main revision, the later OK checks, PR
+status and zero repairs overnight.</td>
+</tr>
+<tr class="even">
+<td>01:52–02:00</td>
+<td>Separate controlled lab</td>
+<td>Show the actual local contract failure.</td>
+</tr>
+<tr class="odd">
+<td>02:00–02:08</td>
+<td>Verified patch</td>
+<td>The rule produced the diff. Tirion scanned the result.</td>
+</tr>
+<tr class="even">
+<td>02:08–02:16</td>
+<td>Rejections</td>
+<td>The second fixture already contained a filename defect. A third
+candidate violated edit scope.</td>
+</tr>
+<tr class="odd">
+<td>02:16–02:24</td>
+<td>Release decision</td>
+<td>The green public gate does not cover the private tree. Human
+approval remains required.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="before-judging">Before judging</h2>
+<p>Reserve up to 30 extra seconds for the participant's genuine Tirion
+editing clip. Use the task in TIRION_TASK.md. Show a real test before
+and after and readable contribution labels. Do not reconstruct a
+session, invent output or claim that the lab ran overnight. The official
+rules prohibit staged demos. If uncertain, keep the fixture exercise in
+the private QA package and demonstrate the live monitoring path instead.
+Keep the finished duration under three minutes. Review the final frames
+for private information. Verify every link after approved
+publication.</p>
+<p>To reproduce the technical scenes use TESTING.md. Take all IDs for a
+restart from one recording. Later reruns have different IDs. See <a
+href="demo/demo.srt">captions</a> and the <a
+href="EVIDENCE_INDEX.md">evidence map</a>.</p>
+</article></section><section data-page="score" hidden><article><h1 id="reponightwatch--night-shift-scorecard">RepoNightwatch • Night
+Shift scorecard</h1>
+<p><strong>19 December 2026 · Historical assessment before
+publication</strong></p>
+<p><a
+target="_blank" rel="noreferrer" href="https://www.wemakedevs.org/hackathons/nightshift#judging">Official
+rubric and FAQ</a> · <a
+target="_blank" rel="noreferrer" href="https://www.wemakedevs.org/hackathons/nightshift/rules">Rules</a>
+· <a
+target="_blank" rel="noreferrer" href="https://github.com/Rohan-Bhandari162/repo-nightwatch">Repository</a>
+· <a
+target="_blank" rel="noreferrer" href="https://sonarcloud.io/dashboard?id=Rohan-Bhandari162_repo-nightwatch&amp;branch=main">Main
+gate</a></p>
+<p>Only finalists receive marks. The categories and maxima below are
+official. Readiness judgments are independent. Integration breaks ties.
+The combined evidence does not establish a 90+ result. A project that
+misses eligibility can receive no judging opportunity, regardless of
+engineering quality.</p>
+<h2 id="a--criterion-review">A · Criterion review</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Official criterion</th>
+<th style="text-align: right;">Max</th>
+<th>Verified evidence</th>
+<th>Gap and improvement</th>
+<th>Owner and verification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>How well you used Tirion and SonarQube</td>
+<td style="text-align: right;">25</td>
+<td>Earlier development writes in three modules, 11 historical findings,
+passing PR and public main. Real offline CLI scan in the new lab.</td>
+<td>Primary use is uncertain. Two original editing turns were
+incomplete. Public analysis cannot cover the private changes.</td>
+<td>Participant records genuine new work and reconciles contributions.
+Confirm primary use with organizers if unclear. Compare the final SHA
+with analysis revision and event gate. See CONTRIBUTIONS.md,
+evidence/proof/main.json and evidence/proof/branch=main.json.</td>
+</tr>
+<tr class="even">
+<td>How well you used Omega</td>
+<td style="text-align: right;">25</td>
+<td>Six roles, 36 successful consultations in six rounds, 36 distinct
+scans, 21,600,035 active milliseconds. Midpoint and final hashes match.
+Forced termination recovered in both controlled and live read-only
+checks.</td>
+<td>Six hours cover observation on an earlier revision. No independent
+proof of participant inactivity.</td>
+<td>Automated verification completed. Participant confirms an untouched
+run and provides reviewed access. See evidence/proof/replay.txt,
+evidence/proof/live-recovery.txt and evidence/proof/check.txt.</td>
+</tr>
+<tr class="odd">
+<td>How well the two tools work together</td>
+<td style="text-align: right;">20</td>
+<td>Omega consumes Sonar results and calls Tirion's actual offline
+scanner. A real deterministic edit passed fixture contracts. Two
+proposals were rejected.</td>
+<td>No successful Tirion-generated, candidate-gated cloud repair. The
+integration test double proves the local contract only.</td>
+<td>Automated fixture complete. A separately authorized eligible issue,
+Tirion edit, test receipt, candidate CI and exact gate would strengthen
+this category. See evidence/proof/lab and
+evidence/proof/release.txt.</td>
+</tr>
+<tr class="even">
+<td>Would a real team leave this running?</td>
+<td style="text-align: right;">20</td>
+<td>Read-only default, approval interlock, state checksums, receipt
+recovery, duplicate checks, gated retries, tested keyboard dashboard and
+auditable patch.</td>
+<td>No multi-host lock, trusted checkout required, current vulnerability
+advisory assessment missing. Real publication path remains
+untested.</td>
+<td>Code and tests completed. Operator verifies access, approved
+advisory scan and residual risks before enabling any writes. See
+SECURITY.md and evidence/proof/browser.json.</td>
+</tr>
+<tr class="odd">
+<td>Demo video</td>
+<td style="text-align: right;">10</td>
+<td>Private narrated draft shows agent roles, recorded crash, overnight
+replay, separate controlled lab evidence and limits.</td>
+<td>Direct Tirion coding footage and final judge-access link are
+missing. Historical shot summaries alone are insufficient.</td>
+<td>Participant supplies an authentic coding clip and reviews the final
+cut at 180 seconds or less. See DEMO_SCRIPT.md and
+evidence/proof/video.txt.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="b--qualification-and-release-checklist">B · Qualification and
+release checklist</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>State</th>
+<th>Requirement</th>
+<th>Evidence or action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Confirm</td>
+<td>Solo or one team of up to four. Every member registered. Personal
+code and data.</td>
+<td>Participant attestation and registration. Respect the event code of
+conduct.</td>
+</tr>
+<tr class="even">
+<td>Partial</td>
+<td>Work created from 17 December 00:01 through 23 December 23:59
+IST.</td>
+<td>Initial GitHub commit dated 18 December and two dated public
+analyses. Verify project creation and ownership independently.</td>
+</tr>
+<tr class="odd">
+<td>Partial</td>
+<td>New public repository, open license, README and no exposed
+credentials.</td>
+<td>MIT and README present. Changes were private at the time of this
+assessment. Confirm history and review every public export.</td>
+</tr>
+<tr class="even">
+<td>At risk</td>
+<td>Tirion was primary. Other assistants disclosed.</td>
+<td>README identifies Codex. Do not imply a new session retroactively
+satisfies the rule.</td>
+</tr>
+<tr class="odd">
+<td>Verified for public main</td>
+<td>Event SonarQube gate passes on substantive code.</td>
+<td>PR 1 at 43d533a and main at ac4ab4d each report OK. Gate assignment
+and historical settings were not independently proven. Recheck after
+changes.</td>
+</tr>
+<tr class="even">
+<td>Verified duration</td>
+<td>Unattended Omega evidence and restart.</td>
+<td>Original archive and logs preserved. Participant must confirm no
+responses or interventions. Provide reviewed log access.</td>
+</tr>
+<tr class="odd">
+<td>Pending</td>
+<td>Demo, feedback and submission.</td>
+<td>Record true development work. Do not portray a fixture as a real
+production incident. Keep it in QA only if organizers question its
+inclusion. Finalists should expect an independent restart test.</td>
+</tr>
+<tr class="even">
+<td>Pending</td>
+<td>Judge access and final CI.</td>
+<td>Only after owner approval. Run checks on the exact shared revision.
+Test links as a judge. The GitHub artifact is temporary and may require
+sign-in.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="c--next-decisions">C · Next decisions</h2>
+<ol type="1">
+<li>Start with the Tirion task in TIRION_TASK.md. Preserve both
+successful and unsuccessful records.</li>
+<li>Confirm registration, event eligibility, creation dates, attribution
+and actual non-intervention. If Tirion was secondary, explain the facts
+to organizers before asserting qualification.</li>
+<li>Review the draft. Use the genuine six-hour footage and actual
+restart. Do not misrepresent controlled tests. The morning report bonus
+is separate. Social posts and the star draw are optional.</li>
+<li>Approve a minimal source and evidence release only when ready. Keep
+the checkpoint archive and full session exports private. Check CI, main
+SHA and Sonar again after any change.</li>
+<li>Complete the mandatory feedback and submission at the official site
+by <strong>23 December 2026, 11:59 PM IST</strong>. No form has been
+submitted.</li>
+</ol>
+</article></section><section data-page="tirion" hidden><article><h1 id="the-participants-tirion-session">The participant’s Tirion
+session</h1>
+<h2 id="1-prepare-a-clean-local-copy">1. Prepare a clean local copy</h2>
+<p>Use a personal machine. Open a fresh clone in VS Code. Use Node 24 or
+Node 22.18+, Git and a trusted Tirion installation. These PowerShell
+commands create a local review branch.</p>
+<pre class="powershell"><code>git switch -c private/tirion-review-pages
+npm.cmd ci --ignore-scripts --no-audit --no-fund
+npm.cmd run check
+$env:DO_NOT_TRACK = &quot;1&quot;
+$env:TIRION_DISABLE_TELEMETRY = &quot;1&quot;
+$env:SONAR_TELEMETRY_DISABLED = &quot;true&quot;
+$env:TIRION_OFFLINE = &quot;1&quot;
+tirion --version
+tirion</code></pre>
+<p>Use the terminal with an already configured free local model. Check
+that usage and trace sharing are disabled before starting. Close any
+existing Tirion background service first if its privacy settings differ.
+Do not connect a hosted provider for this task. If no local model is
+configured, follow the <a
+target="_blank" rel="noreferrer" href="https://www.tirioncode.com/docs/">official setup</a> on your own
+device. Keep credentials, browser tabs and personal folders off
+screen.</p>
+<h2 id="2-record-a-substantive-edit">2. Record a substantive edit</h2>
+<p>The current client deliberately stops if GitHub returns a full page
+of 100 reviews. This prevents an incorrect all-clear but blocks larger
+projects. Record the initial behavior, your real prompt, Tirion editing,
+the resulting diff and the tests. Paste this task into the real Tirion
+session.</p>
+<blockquote>
+<p>Plan and implement bounded pagination in reviews() in src/cloud.ts.
+Preserve the existing repository, base, state and branch restrictions.
+Use GET only. Request up to ten 100-item pages. Return each matching
+positive PR number once. Refuse malformed data, repeated pages, an
+interrupted page, or ten full pages without a proven end. Never return a
+partial clean result. Add tests in test/service.test.mjs and update the
+conservative single-page assertion in test/integrity.test.mjs to
+preserve its protection against incomplete data. Cover a match only on
+page two, exactly 100 then an empty page, repeated pages, changed page
+contents, unrelated repositories, timeout and cap exhaustion. Propose
+how to guard against changing results and explain the API limits. No
+real requests, publishing, model credentials, or changes to quality
+gates. Show the plan and diff for my review.</p>
+</blockquote>
+<p>Run after the edit, with the same dependencies as before.</p>
+<pre class="powershell"><code>git diff --check
+git diff --stat
+node --test test/service.test.mjs test/integrity.test.mjs
+npm.cmd run check
+npm.cmd run coverage
+npm.cmd run repair:lab
+git diff --output=../tirion-review.patch</code></pre>
+<p>Use Linux or WSL for the POSIX interruption and executable tests. If
+the tests fail, keep the failing output and ask Tirion to correct the
+cause. Do not claim completion based on a CLI exit code alone.</p>
+<h2 id="3-keep-a-truthful-record">3. Keep a truthful record</h2>
+<p>Use the <a target="_blank" rel="noreferrer" href="https://www.tirioncode.com/docs/sessions/">session
+export</a> command /export if available. Store the original outside the
+repository. Save the CLI version, real time, provider, session ID,
+actual outcome, reviewed diff and test results. Check the export for
+prompts, tokens or personal data before sharing any excerpts. Review
+changes yourself and add a dated attribution entry. Label the starting
+snapshot as Codex work. State exactly what Tirion edited, what you
+changed and which tests ran. No automatic public upload is needed.</p>
+<p>If Tirion was not the main development tool, obtain an eligibility
+decision. A later recording only documents that later session.</p>
+</article></section><section data-page="files" hidden><article><h1 id="inspect-the-run">Inspect the run</h1>
+<p><a
+target="_blank" rel="noreferrer" href="https://github.com/Rohan-Bhandari162/repo-nightwatch/actions/runs/50341735446">Workflow
+50341735446</a> · <a
+target="_blank" rel="noreferrer" href="https://github.com/Rohan-Bhandari162/repo-nightwatch/blob/e22b23ce9c25a2fecbc5dc17a944f75c7f5ecfa3/media/RepoNightwatch-review.mp4">Demo
+film</a> · <a
+target="_blank" rel="noreferrer" href="https://github.com/Rohan-Bhandari162/repo-nightwatch/raw/e22b23ce9c25a2fecbc5dc17a944f75c7f5ecfa3/media/nightwatch-evidence-50341735446.zip">Run
+archive</a> · <a href="evidence/SHA256SUMS.txt">Checksums</a></p>
+<h2 id="observation-on-1819-december-2026">Observation on 18–19 December
+2026</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Evidence</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="evidence/original/actions-begin-50341735446.log">First
+job</a> and <a
+href="evidence/original/actions-finish-50341735446.log">second
+job</a></td>
+<td>18 scans at 10,800,013 active milliseconds and 36 at 21,600,035. One
+planned handoff and one resume.</td>
+</tr>
+<tr class="even">
+<td><a href="evidence/overnight/night-shift.log">Readable run log</a>
+and <a href="evidence/overnight/events.jsonl">event ledger</a></td>
+<td>36 unique completed scans, 36 specialist calls over six rounds, zero
+consultation failures, zero dispatches. The clock did not count the
+handoff gap.</td>
+</tr>
+<tr class="odd">
+<td><a href="evidence/original/morning-report-50341735446.html">Original
+report</a> and <a href="evidence/replay/morning-report.html">later
+replay</a></td>
+<td>Download and open locally. Two early main gate holds were followed
+by 34 passes. CI remained pending overnight and passed in a separate
+same-revision check.</td>
+</tr>
+<tr class="even">
+<td><a href="evidence/proof/verify-shift.txt">Verifier</a> and <a
+href="evidence/proof/replay.txt">replay</a></td>
+<td>Reproduce both hashes and log comparisons with <a
+href="REPLAY.md">these instructions</a>.</td>
+</tr>
+<tr class="odd">
+<td><a href="evidence/proof/pullRequest=1.json">PR 1</a> and <a
+href="evidence/proof/branch=main.json">main</a></td>
+<td>Separate historical gate snapshots. <a
+target="_blank" rel="noreferrer" href="https://sonarcloud.io/dashboard?id=Rohan-Bhandari162_repo-nightwatch&amp;branch=main">Current
+gate</a> may refer to a newer revision.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="engineering-checks">Engineering checks</h2>
+<ul>
+<li><a href="evidence/proof/pre-merge-tests.txt">Tests</a> and <a
+href="evidence/proof/coverage.txt">coverage</a>. The controlled restart
+kills a real process. The <a
+href="evidence/proof/live-recovery.txt">live-service check</a>
+separately exercises read-only recovery.</li>
+<li><a href="evidence/proof/repair.txt">Repair exercise</a>. The
+deterministic <a href="evidence/proof/lab/success/review.patch">accepted
+patch</a> passed <a href="evidence/proof/lab/success/after.tap">two
+tests</a> and an offline Tirion scan. A separate <a
+href="evidence/proof/lab/regression/after.tap">filename failure</a> and
+<a href="evidence/proof/lab/extra-edit/events.jsonl">extra edit</a> were
+rejected. These are fixtures. The monitored repository received no
+overnight edit.</li>
+<li><a href="CONTRIBUTIONS.md">Contributions</a>, <a
+href="evidence/proof/tirion-edit.json">earlier failed CLI attempts</a>
+and <a href="evidence/proof/release.txt">release check before
+publication</a>. The historical HOLD belongs to the private tree shown
+in the video.</li>
+<li><a href="JUDGING.md">Scorecard</a> · <a
+href="TIRION_TASK.md">Development task</a> · <a
+href="SUBMISSION.md">Draft submission</a>. No competition submission is
+implied.</li>
+</ul>
+<p>The original report, job logs, overnight ledger and original artifact
+are byte-preserved. Some supplementary development logs replace local
+paths and session identifiers with labels. Example source in the lab
+evidence has a .txt suffix to keep it separate from executable tests.
+The binary assets reside on a dedicated <a
+target="_blank" rel="noreferrer" href="https://github.com/Rohan-Bhandari162/repo-nightwatch/tree/e22b23ce9c25a2fecbc5dc17a944f75c7f5ecfa3/media">media
+branch</a> with <a href="demo/media-sha256.txt">their own checksums</a>.
+Media and session artifacts for other runs need separate review.</p>
+<h1 id="reponightwatch--submission-draft">RepoNightwatch • submission
+draft</h1>
+<h2 id="a-morning-handover-maintainers-can-check">A morning handover
+maintainers can check</h2>
+<p>A stale alert can send a maintainer back through hours of logs.
+RepoNightwatch groups GitHub and SonarQube results by scan, identifies
+the affected revision and keeps earlier warnings visible after
+resolution. Six Omega roles hand off each task. The monitor defaults to
+observation. An interrupted worker can reload its saved step, and a
+person controls publication.</p>
+<p>On <a
+target="_blank" rel="noreferrer" href="https://github.com/Rohan-Bhandari162/repo-nightwatch/actions/runs/50341735446">run
+50341735446</a> the team recorded 36 distinct scans over six active
+hours. Six advisory rounds produced 36 successful consultations. The
+first two observations saw no passing main gate. The next 34 passed. The
+run produced zero repairs and zero PRs. We verified CI separately after
+the shift.</p>
+<p>A separate local test deliberately breaks an import convention. Omega
+runs a deterministic correction, verifies the diff, executes both
+contracts and invokes Tirion's offline scanner. It blocks a remaining
+failure and an unauthorized change. This QA exercise did not find or fix
+an issue in the public project. A connected Tirion-generated candidate
+has yet to pass the complete remote workflow.</p>
+<h2 id="project-references">Project references</h2>
+<ul>
+<li><a
+target="_blank" rel="noreferrer" href="https://github.com/Rohan-Bhandari162/repo-nightwatch">Public
+source</a> and <a
+target="_blank" rel="noreferrer" href="https://sonarcloud.io/dashboard?id=Rohan-Bhandari162_repo-nightwatch&amp;branch=main">main
+analysis</a></li>
+<li><a
+target="_blank" rel="noreferrer" href="https://github.com/Rohan-Bhandari162/repo-nightwatch/pull/1">PR
+1</a> and <a
+target="_blank" rel="noreferrer" href="https://sonarcloud.io/dashboard?id=Rohan-Bhandari162_repo-nightwatch&amp;pullRequest=1">PR
+analysis</a></li>
+<li><a
+target="_blank" rel="noreferrer" href="https://github.com/Rohan-Bhandari162/repo-nightwatch/actions/runs/50341735446/artifacts/17275255305">Run
+evidence</a>. Temporary and potentially sign-in restricted. <a
+target="_blank" rel="noreferrer" href="https://github.com/Rohan-Bhandari162/repo-nightwatch/raw/e22b23ce9c25a2fecbc5dc17a944f75c7f5ecfa3/media/nightwatch-evidence-50341735446.zip">Download
+the reviewed copy</a>.</li>
+</ul>
+<h2 id="feedback-notes-for-participant-review">Feedback notes for
+participant review</h2>
+<p>Tirion provided reviewable drafts and an offline scanner with
+machine-readable results. Some editing turns ended incomplete, and
+malformed operations were rejected. A preview that validates patch
+arguments against the current tool schema would help. Omega preserved
+task identity and resumed the verifier. A built-in timeline connecting
+run IDs, tool receipts and checkpoint positions would simplify the
+audit.</p>
+<p>Only use feedback that reflects your experience. Complete the form
+yourself. Verify eligibility, attribution, demo access and release
+checks before using any submission language. See JUDGING.md and
+TIRION_TASK.md.</p>
+</article></section></main><script>function show(){const panels=[...document.querySelectorAll("section[data-page]")];const active=panels.find(p=>p.dataset.page===location.hash.slice(1))||panels[0];for(const p of panels)p.hidden=p!==active;for(const a of document.querySelectorAll("nav a")){if(a.hash==="#"+active.dataset.page)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}if(active.dataset.page!=="demo")document.querySelector("video").pause();window.scrollTo(0,0)}addEventListener("hashchange",show);show()</script></html>

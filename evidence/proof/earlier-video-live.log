@@ -1,0 +1,3 @@
+2026-12-19T05:11:48.087Z SIGKILL during verifier 13
+Restoring 871857f5-434b-4701-a61a-4f6bb653a864 28e95a21-66a0-4ce2-af84-342d6c32ec95 workflow_checkpoint_29472763-8b41-4200-8bc3-5288b03bce07
+Recovered once. Evidence [workspace]/capture/runs/recovery-1797657089572

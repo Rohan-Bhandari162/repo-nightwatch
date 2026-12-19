@@ -1,0 +1,44 @@
+TAP version 13
+# Subtest: built-ins use the node protocol
+ok 1 - built-ins use the node protocol
+  ---
+  duration_ms: 0.860138
+  type: 'test'
+  ...
+# Subtest: report labels preserve the filename
+not ok 2 - report labels preserve the filename
+  ---
+  duration_ms: 1.320729
+  type: 'test'
+  location: '/tmp/nightwatch-lab-ENxzj2/contract.test.mjs:8:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'SCAN-36.JSON'
+    - 'scan-36.json'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'scan-36.json'
+  actual: 'SCAN-36.JSON'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/nightwatch-lab-ENxzj2/contract.test.mjs:9:10)
+    Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+    Test.run (node:internal/test_runner/test:1432:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+    Test.postRun (node:internal/test_runner/test:1572:19)
+    Test.run (node:internal/test_runner/test:1497:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 141.151212

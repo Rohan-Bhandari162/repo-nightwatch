@@ -1,3 +1,4 @@
+import { unresolvedHolds } from "./alerts.ts";
 import { mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { EventRow } from "./ledger.ts";
@@ -90,13 +91,28 @@ export function summarize(all: EventRow[]) {
 					: current
 						? "Running"
 						: "Recorded";
-	const attention = holds.length
-		? String(holds.at(-1)?.evidence.reason ?? holds.at(-1)?.operation)
-		: prs.length
-			? "Review the linked pull requests."
-			: scanned
-				? "Check the latest gate and scan coverage."
-				: "Start a shift to collect evidence.";
+	const unresolved = unresolvedHolds(events);
+	const lastHold = unresolved.at(-1);
+	const scans = find("scan", "completed");
+	const completed = new Set(scans.map((e) => e.evidence.round ?? e.task)).size;
+	const repeats = scans.length - completed;
+	const pendingCount = Number(latest("pending_reviews")?.evidence.count ?? 0);
+	function nextStep() {
+		if (lastHold) return String(lastHold.evidence.reason ?? lastHold.operation);
+		if (repeats) return "Repeated scan IDs found. Inspect the journal.";
+		if (pendingCount || prs.some((p) => p.result === "open"))
+			return "Review the open pull requests.";
+		if (latest("ci")?.result === "pending")
+			return "CI was pending at the last scan. Check the watched revision before acting.";
+		if (!scanned) return "Start a shift to collect evidence.";
+		if (gate !== "OK") return "Confirm the main quality gate.";
+		if (latest("ci")?.result !== "passed")
+			return "Confirm CI coverage for the watched revision.";
+		if (Number(issues?.evidence.total) > 0) return "Review remaining findings.";
+		return "No open holds. Review the scan history for coverage.";
+	}
+	const attention = nextStep();
+
 	return {
 		id,
 		events,
@@ -105,6 +121,9 @@ export function summarize(all: EventRow[]) {
 		runtime,
 		prs,
 		holds,
+		unresolved,
+		completed,
+		repeats,
 		verified,
 		scanned,
 		gate,
@@ -118,8 +137,61 @@ function link(value: unknown) {
 	const s = String(value),
 		url = safeUrl(s);
 	return url
-		? `<a href="${esc(url)}" rel="noreferrer">${url.includes("/pull/") ? `Review PR #${esc(url.split("/").pop())}` : "Open evidence"} ↗</a>`
+		? `<a href="${esc(url)}" rel="noreferrer">${url.includes("/pull/") ? `Review PR #${esc(url.split("/").pop())}` : "Open evidence"}</a>`
 		: esc(s);
+}
+// A tile represents a completed task, never a timer or an inferred poll.
+function scanHistory(rows: EventRow[]) {
+	const tasks = new Map<
+		string,
+		{
+			main?: string;
+			pr?: string;
+			calls: number;
+			alerts: number;
+			ci?: string;
+			revision?: string;
+			eligible?: number;
+		}
+	>();
+	const tiles: string[] = [];
+	for (const row of rows) {
+		const t = tasks.get(row.task) ?? { calls: 0, alerts: 0 };
+		tasks.set(row.task, t);
+		if (row.operation === "ci") t.ci = row.result;
+		if (row.operation === "repository")
+			t.revision = String(row.evidence.revision ?? "").slice(0, 12);
+		if (
+			row.operation === "findings" &&
+			typeof row.evidence.eligible === "number"
+		)
+			t.eligible = row.evidence.eligible;
+		if (row.operation === "main_gate") t.main = row.result;
+		if (row.operation === "pr_gate") t.pr = row.result;
+		if (row.operation === "consult" && row.result === "completed") t.calls++;
+		if (["hold", "blocked", "failed", "interrupted"].includes(row.result))
+			t.alerts++;
+		if (row.operation !== "scan" || row.result !== "completed") continue;
+		const detail = [
+			`${time(row.at)} UTC`,
+			`Main ${t.main ?? "unknown"}`,
+			`PR ${t.pr ?? "unknown"}`,
+			`CI ${t.ci ?? "unknown"}`,
+			`Eligible ${t.eligible ?? "unknown"}`,
+			`Revision ${t.revision ?? "unknown"}`,
+			`${t.calls} call${t.calls === 1 ? "" : "s"}`,
+			`${t.alerts} alert${t.alerts === 1 ? "" : "s"}`,
+			row.task,
+		].join(" · ");
+		tasks.delete(row.task);
+		const state = t.alerts ? "alert" : t.main === "OK" ? "clear" : "unknown";
+		tiles.push(
+			`<details class="scan ${state}"><summary title="${esc(detail)}" aria-label="Scan ${tiles.length + 1}">${String(tiles.length + 1).padStart(2, "0")}${t.calls ? " •" : ""}</summary><div>${esc(detail)}</div></details>`,
+		);
+	}
+	return tiles.length
+		? `<section id="coverage"><div class="split"><h2>Completed scans</h2><small>Oldest first · Select a number for details</small></div><div class="strip">${tiles.join("")}</div><div class="key"><span>Green · main passed</span><span>Amber · alert recorded</span><span>Grey · main unconfirmed</span><span>• Omega consulted</span></div></section>`
+		: "";
 }
 const css = `
 :root{color-scheme:dark;--line:#253142;--base:#0a101a;--card:#101a28;--muted:#9cacc1;--mint:#76e6bf;--amber:#ffcb88}
@@ -138,7 +210,9 @@ article,section{background:var(--card);border-radius:14px;border:1px solid var(-
 .event{display:grid;grid-template-columns:70px 1fr;gap:8px;border-top:1px solid var(--line);padding:15px 0}.event:last-child{padding-bottom:0}.event div{min-width:0}.event b{font-size:14px}.event small{margin-top:6px}.event time{color:var(--muted);white-space:nowrap}
 .fact{padding:10px 0;border-top:1px solid var(--line)}.fact span{color:var(--muted)}.note{margin:16px 0;border-left:3px solid var(--amber);padding:10px 14px;background:#24222a;border-radius:0 8px 8px 0}
 footer{padding-top:24px;color:var(--muted);font-size:12px}summary{cursor:pointer;color:var(--mint);font-size:13px;margin-top:15px}ol{padding-left:18px}li{margin:8px 0}
-@media(max-width:840px){.columns{grid-template-columns:1fr}.row,.crew{grid-template-columns:repeat(2,1fr)}.banner:after{opacity:.28}.banner p{max-width:100%}}@media(max-width:480px){main{padding:16px 12px}.crew{grid-template-columns:1fr}section,article,.banner{padding:14px}.event{grid-template-columns:1fr}.num{font-size:21px}nav{gap:12px}.row{gap:7px}.label{font-size:10px}.pill{font-size:11px}}
+.strip{display:grid;grid-template-columns:repeat(18,1fr);gap:5px}.scan summary{display:block;margin:0;color:#c3cddd;background:#202f3f;text-align:center;padding:9px 0;font:13px/1.4 monospace;border-radius:6px;white-space:nowrap}.scan.clear summary{background:#113933;color:#92f1cc}.scan.alert summary{background:#53381c;color:#ffd68b}.key{display:flex;gap:6px 23px;flex-wrap:wrap;color:#b5c4d8;font-size:13px;margin-top:14px}.scan[open]{grid-column:1/-1;display:block;background:#18273b;border-radius:8px;padding:10px}.scan[open] summary{text-align:left;padding:6px 12px}.scan[open] div{padding:8px 10px;font-size:14px}
+@media(max-width:900px){.strip{grid-template-columns:repeat(9,1fr)}}@media(max-width:540px){.strip{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:840px){.columns{grid-template-columns:1fr}.row,.crew{grid-template-columns:repeat(2,1fr)}.banner:after{opacity:.28}.banner p{max-width:100%}}@media(max-width:480px){.banner:after{display:none}.strip{margin-top:12px}main{padding:16px 12px}.crew{grid-template-columns:1fr}section,article,.banner{padding:14px}.event{grid-template-columns:1fr}.num{font-size:21px}nav{gap:12px}.row{gap:7px}.label{font-size:10px}.pill{font-size:11px}}
 `;
 function badge(s: string) {
 	const style = [
@@ -164,16 +238,43 @@ function badge(s: string) {
 			: "";
 	return `<span class="pill ${style}">${esc(pretty(s))}</span>`;
 }
-export function report(rows: EventRow[], live = false) {
+export function report(rows: EventRow[], live = false, followup?: EventRow) {
 	const s = summarize(rows);
 	const start = s.events[0];
-	const title = live ? "Shift overview" : "Morning report";
+	const title = live
+		? "Shift overview"
+		: followup
+			? "Morning report · Replay"
+			: "Morning report";
+	const checked =
+		followup?.operation === "head_recheck" &&
+		followup.result === "verified" &&
+		followup.evidence.ci === "passed" &&
+		followup.evidence.revision &&
+		followup.evidence.revision === s.latest("repository")?.evidence.revision &&
+		Date.parse(followup.at) > Date.parse(s.last?.at ?? "");
+	const attention =
+		checked &&
+		s.latest("ci")?.result === "pending" &&
+		s.unresolved.length === 0 &&
+		!s.repeats &&
+		!s.prs.length &&
+		s.latest("pending_reviews")?.evidence.count === 0 &&
+		s.issues?.evidence.total === 0 &&
+		s.gate === "OK"
+			? "No open reviews or holds. CI was pending during the shift and passed on the same revision in a separate check."
+			: s.attention;
+	const laterCheck = checked
+		? `CI rechecked at ${followup.at} · ${String(followup.evidence.revision).slice(0, 12)} · passed`
+		: "";
 	const checks = s.find("tests", "passed").length;
-	const resume = s.find("resume").length;
+	const resume = s.find("resume", "recovered").length;
 	const checkpoint = s.latest("checkpoint");
 	const mode = start?.evidence.mode ?? "No shift";
 	const count = s.issues?.evidence.total ?? "—";
 	const facts = [
+		["Unique completed scans", s.completed],
+		["Repeated scan IDs", s.repeats],
 		["Main gate", s.gate],
 		["Last PR gate", s.latest("pr_gate")?.result ?? "unavailable"],
 		[
@@ -184,8 +285,11 @@ export function report(rows: EventRow[], live = false) {
 		["Passed test suites", checks],
 		["Checkpoint saves", s.find("checkpoint").length],
 		["Resumptions", resume],
-		["Omega model calls", s.find("consult", "completed").length],
-		["CI checks", s.latest("ci")?.result ?? "unavailable"],
+		["Successful consultations", s.find("consult", "completed").length],
+		["Failed consultations", s.find("consult", "failed").length],
+		["Scheduled handoffs", s.find("pause", "handoff").length],
+		["Unresolved alerts", s.unresolved.length],
+		["CI at last scan", s.latest("ci")?.result ?? "unavailable"],
 		[
 			"Reviews awaiting humans",
 			s.latest("pending_reviews")?.evidence.count ?? "—",
@@ -193,7 +297,7 @@ export function report(rows: EventRow[], live = false) {
 		["Review links", s.prs.length],
 		["Holds and failures", s.holds.length],
 	];
-	const summary = `${s.scanned} repository reads · ${s.verified.length} gate-verified candidates · ${s.prs.length} pull requests recorded`;
+	const summary = `${s.completed} unique scans · ${s.scanned} repository reads · ${s.verified.length} gate-verified candidates · ${s.prs.length} pull requests recorded`;
 	const stamp = `${start?.at ?? "No start recorded"} → ${s.last?.at ?? "Awaiting events"}`;
 	const items = [...s.events]
 		.reverse()
@@ -207,9 +311,32 @@ export function report(rows: EventRow[], live = false) {
 	const cards = [
 		["Active time", duration(s.runtime), "Recorded uptime"],
 		["Open findings", count, "Latest SonarQube scan"],
-		["Verified fixes", s.verified.length, "On candidate branches"],
-		["Pull requests", s.prs.length, "Human review only"],
+		...(mode === "observe"
+			? [
+					["Unique scans", s.completed, "Completed task IDs"],
+					[
+						"Consultations",
+						s.find("consult", "completed").length,
+						"Successful Omega calls",
+					],
+				]
+			: [
+					["Verified fixes", s.verified.length, "On candidate branches"],
+					["Pull requests", s.prs.length, "Human review only"],
+				]),
 	];
+	const gates = s.events.filter((e) => e.operation === "main_gate");
+	const lastGate = gates.at(-1);
+	const firstOk = gates.find((e) => e.result === "OK");
+	const firstGate = gates[0];
+	const gateTrail =
+		firstGate && lastGate
+			? `<section><h2>Main branch history</h2><div class="fact split">First check ${badge(firstGate.result)}</div>
+ ${firstOk ? `<div class="fact split">First pass <code>${time(firstOk.at)} UTC</code></div>` : ""}
+ <div class="fact split">Latest check ${badge(lastGate.result)}</div>
+ <div class="fact split">Passing checks <code>${gates.filter((e) => e.result === "OK").length} / ${gates.length}</code></div>
+ <small>Latest revision · ${esc(String(lastGate.evidence.revision ?? "unknown").slice(0, 12))}</small></section>`
+			: "";
 	const next = s.prs
 		.map(
 			(e) =>
@@ -217,17 +344,17 @@ export function report(rows: EventRow[], live = false) {
 		)
 		.join("");
 	const html = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${live ? '<meta http-equiv="refresh" content="15">' : ""}<title>${title} · RepoNightwatch</title><style>${css}</style>
- <main><header><div class="brand"><i class="logo"></i>RepoNightwatch</div><nav><a href="#team">Team</a><a href="#timeline">Timeline</a>${live ? '<a href="/morning-report.html">Morning report ↗</a>' : ""}<a href="${repoUrl}">GitHub ↗</a></nav></header>
- <div class="banner"><span class="label ok">${esc(mode)} / ${esc(start?.evidence.branch ?? "—")} / ${esc(s.status)}</span><h1>${title}</h1><p>${summary}</p><small>${esc(stamp)}</small></div>
+ <main><header><div class="brand"><i class="logo"></i>RepoNightwatch</div><nav><a href="#team">Team</a><a href="#timeline">Timeline</a>${live ? '<a href="/morning-report.html">Morning report</a>' : ""}<a href="${repoUrl}">GitHub</a></nav></header>
+ <div class="banner"><span class="label ok">${esc(mode)} / ${esc(start?.evidence.branch ?? "—")} / ${esc(s.status)}</span><h1>${title}</h1><p>${summary}</p><small>${esc(stamp.replaceAll(/(\d)T(\d)/g, "$1 $2").replaceAll(/\.\d{3}Z/g, " UTC"))}</small></div>
  <div class="row">${cards.map(([label, value, detail]) => `<article><div class="label">${label}</div><div class="num">${esc(value)}</div><small>${detail}</small></article>`).join("")}</div>
- <div class="columns"><div><section id="team"><h2>Agent team</h2><div class="crew">${roles
+ ${scanHistory(s.events)}<div class="columns"><div><section id="team"><h2>Agent team</h2><div class="crew">${roles
 		.map((role, i) => {
 			const e = s.events.findLast((r) => r.agent === role);
 			return `<article>${badge(e?.result ?? "waiting")}<strong>${titles[i]}</strong><small>${details[i]}</small><small>${e ? `${time(e.at)} UTC` : "No activity"}</small></article>`;
 		})
 		.join("")}</div></section>
- <section id="timeline"><div class="split"><h2>Activity timeline</h2><small>UTC · latest first</small></div>${items.slice(0, 12).map(activity).join("") || "<p>No recorded activity.</p>"}${items.length > 12 ? `<details><summary>${items.length - 12} earlier events</summary>${items.slice(12).map(activity).join("")}</details>` : ""}</section></div>
- <aside><section><h2>Human attention</h2><div class="note">${esc(s.attention)}</div>${next || "<p>No pull requests recorded.</p>"}<details><summary>Holds and failures (${s.holds.length})</summary>${s.holds.map(activity).join("")}</details></section>
+ ${gateTrail}<section id="timeline"><div class="split"><h2>Activity timeline</h2><small>UTC · latest first</small></div>${items.slice(0, 12).map(activity).join("") || "<p>No recorded activity.</p>"}${items.length > 12 ? `<details><summary>${items.length - 12} earlier events</summary>${items.slice(12).map(activity).join("")}</details>` : ""}</section></div>
+ <aside><section><h2>Human attention</h2><small>${s.unresolved.length} unresolved · ${s.holds.length - s.unresolved.length} superseded</small><div class="note">${esc(attention)}</div><small>${esc(laterCheck)}</small>${next || "<p>No pull requests recorded.</p>"}<details><summary>Alert history (${s.holds.length})</summary>${s.holds.map(activity).join("")}</details></section>
  <section><h2>Verification &amp; recovery</h2>${facts.map(([k, v]) => `<div class="fact split"><span>${k}</span>${badge(String(v))}</div>`).join("")}<small>Last checkpoint · ${esc(checkpoint?.at ?? "none")}</small></section>
  <section><h2>Latest task</h2><code>${esc(items.find((e) => e.agent !== "omega")?.task ?? "—")}</code><p>${esc(items.find((e) => e.agent !== "omega")?.operation ?? "No events")}</p><small>Shift · ${esc(s.id ?? "—")}</small></section></aside></div>
  <footer>RepoNightwatch / UTC · ${live ? "Refreshes every 15 seconds" : "Snapshot from the event ledger"} · Missing checks never count as passes. Verified fixes still require review.</footer></main></html>`;
@@ -286,13 +413,18 @@ export function report(rows: EventRow[], live = false) {
 			),
 		),
 		"## Next step",
-		md(s.attention),
+		md(attention),
+		md(laterCheck),
 		"Only a human can merge a candidate. All times are UTC.",
 	].join("\n\n")}\n`;
 	return { html, markdown };
 }
-export function writeReport(dir: string, rows: EventRow[]) {
-	const { html, markdown } = report(rows);
+export function writeReport(
+	dir: string,
+	rows: EventRow[],
+	followup?: EventRow,
+) {
+	const { html, markdown } = report(rows, false, followup);
 	mkdirSync(dir, { recursive: true });
 	for (const [file, body] of [
 		["morning-report.html", html],

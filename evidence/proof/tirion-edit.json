@@ -1,0 +1,63 @@
+{
+  "description": "Selected local CLI receipt fields. Only the event journals establish workflow outcomes.",
+  "initial_connection": "One preliminary development turn could not reach the offline endpoint. The worker and local model were then started together.",
+  "biome": {
+    "session_id": "[local session]",
+    "model": "qwen3-4b",
+    "provider": "llamacpp",
+    "mode": "build",
+    "status": "completed",
+    "started_at_ms": 1797656870877,
+    "ended_at_ms": 1797657680648,
+    "tools": [
+      {
+        "tool": "apply_patch",
+        "path": "src/workflow.ts",
+        "at": "2026-12-19T05:15:36.136000+00:00",
+        "diagnostic": "error: invalid tool arguments: apply_patch: unknown field `to` (only a `move_file` operation takes it), expected one of `path`, `search`, `replace`, `expected_sha256`, `allow_"
+      },
+      {
+        "tool": "apply_patch",
+        "path": "src/workflow.ts",
+        "at": "2026-12-19T05:17:15.116000+00:00",
+        "diagnostic": "error: invalid tool arguments: apply_patch: unknown fields `from` (only a `move_file` operation takes it), `to` (only a `move_file` operation takes it), expected one of `path`"
+      },
+      {
+        "tool": "apply_patch",
+        "path": "src/workflow.ts",
+        "at": "2026-12-19T05:18:33.343000+00:00",
+        "diagnostic": "error: invalid tool arguments: apply_patch: unknown field `to` (only a `move_file` operation takes it), expected one of `path`, `search`, `replace`, `expected_sha256`, `allow_"
+      },
+      {
+        "tool": "apply_patch",
+        "path": "src/workflow.ts",
+        "at": "2026-12-19T05:19:47.798000+00:00",
+        "diagnostic": "error: invalid tool arguments: apply_patch: unknown field `to` (only a `move_file` operation takes it), expected one of `path`, `search`, `replace`, `expected_sha256`, `allow_"
+      },
+      {
+        "tool": "apply_patch",
+        "path": "src/workflow.ts",
+        "at": "2026-12-19T05:21:20.407000+00:00",
+        "diagnostic": "error: invalid tool arguments: apply_patch: unknown field `to` (only a `move_file` operation takes it), expected one of `path`, `search`, `replace`, `expected_sha256`, `allow_"
+      }
+    ]
+  },
+  "alerts": {
+    "session_id": "[local session]",
+    "model": "qwen3-4b",
+    "provider": "llamacpp",
+    "mode": "build",
+    "status": "running",
+    "started_at_ms": 1797657684806,
+    "ended_at_ms": null,
+    "tools": [
+      {
+        "tool": "write_file",
+        "path": "src/alerts.ts",
+        "at": "2026-12-19T05:27:36.128000+00:00",
+        "diagnostic": "Stale. write_file required read_slice or expected_sha256. Parent checkout detected."
+      }
+    ],
+    "resolution": "Interrupted by operator after stale write refusal. No change accepted."
+  }
+}

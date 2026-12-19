@@ -1,0 +1,8 @@
+{"at":"2026-12-19T10:16:29.987Z","id":"c7fd28b6-331c-4467-8ccf-d1c8175b4042","role":"scout","result":"compared","local":"a3aa17569c396826610f77dcaf5e805d301be0a4","remote":"1276bb4afba911bd1d8743ea1d3b22c0852bc3e8","main":"ac4ab4d56025c0bd51e252ddcf0c18b26d9b354d"}
+{"at":"2026-12-19T10:16:30.005Z","id":"c7fd28b6-331c-4467-8ccf-d1c8175b4042","role":"planner","result":"different tree"}
+{"at":"2026-12-19T10:16:30.015Z","id":"c7fd28b6-331c-4467-8ccf-d1c8175b4042","role":"fixer","result":"edits disabled"}
+{"at":"2026-12-19T10:16:30.186Z","id":"c7fd28b6-331c-4467-8ccf-d1c8175b4042","role":"verifier","result":"Tirion clean","scanned":65}
+{"at":"2026-12-19T10:16:38.610Z","id":"c7fd28b6-331c-4467-8ccf-d1c8175b4042","role":"verifier","result":"public main only","gate":"OK","ci":"passed","analysis":"d63b23bd-1a6c-4a82-8d48-08276092687c","open":0}
+{"at":"2026-12-19T10:16:39.187Z","id":"c7fd28b6-331c-4467-8ccf-d1c8175b4042","role":"publisher","result":"publication disabled","stable":true}
+{"at":"2026-12-19T10:16:39.197Z","id":"c7fd28b6-331c-4467-8ccf-d1c8175b4042","role":"reporter","result":"HOLD","sameTree":false,"publicGate":"OK","localTirionClean":true}
+exit=2

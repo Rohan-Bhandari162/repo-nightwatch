@@ -1,0 +1,31 @@
+CONTROLLED FIXTURES   |   Omega + deterministic edit   |   zero remote writes
+Evidence [workspace]/app/runs/repair-lab/8c7dd57a-c3d0-4348-8254-757573cf1947
+
+SUCCESS  /  f7b15181-0917-41ff-ab54-d1002cb3e08c
+scout      FAIL  src/label.ts:1  /  explicit Node built-in imports
+planner    MINOR  /  one import only
+fixer      path  ->  node:path
+verifier   PASS  /  2 of 2 contracts
+verifier   PASS  /  Tirion offline scan
+publisher  LOCAL PATCH  /  human review required
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'failed'
+- 'succeeded'
+
+    at trial (file://[workspace]/app/ops/repair-lab.mjs:129:10)
+    at async file://[workspace]/app/ops/repair-lab.mjs:134:58 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'failed',
+  expected: 'succeeded',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

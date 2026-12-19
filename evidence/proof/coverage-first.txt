@@ -1,0 +1,93 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> repo-nightwatch@0.1.0 coverage
+> node --experimental-test-coverage --test-coverage-include=src/*.ts --test --test-concurrency=1 test/*.test.mjs
+
+✔ six distinct Omega agents receive narrow handoffs without command authority (176.404345ms)
+✔ oversized untrusted input cannot reach the model (0.766708ms)
+✔ observer never supplies its own success or masks another running check (9.728307ms)
+✔ observe mode keeps failures, foreign checks and ambiguous identities (1.444045ms)
+✔ resolved gate holds stay in history and leave active attention (4.291535ms)
+✔ resolution is scoped, chronological and conservative (0.226815ms)
+✔ coverage counts distinct scans, reports repeats, and separates calls from scans (0.606654ms)
+✔ scan history ties calls and alerts to completed tasks and escapes labels (0.642757ms)
+✔ only a separate, later, verified CI read of the same SHA may annotate pending CI (2.724114ms)
+✔ a successful gate cannot clear a failed operation or unrelated URL (1.124452ms)
+✔ corrupt checkpoint is refused before any new observation (98.057304ms)
+✔ scan receipt recovery across append boundary, already written = false (55.328062ms)
+✔ scan receipt recovery across append boundary, already written = true (67.185729ms)
+✔ derived log restores a torn suffix and refuses conflicting history (42.818725ms)
+✔ dashboard separates waiting task from successive scan identities (43.329788ms)
+✔ policy ignores comments, template strings, high severity and missing CI (8.738325ms)
+✔ planner rejects conflicting advice and missing permission (0.344443ms)
+✔ approval binds repository plan, tested bytes and exact base (0.526312ms)
+✔ unapproved writes and unrelated routes never reach transport (0.848798ms)
+✔ writes never retry after a timeout, using local transport only (5.87072ms)
+✔ transient GET timeout and 503 retry before succeeding (13.662756ms)
+✔ permanent GET failure stops at three attempts (4.333138ms)
+✔ duplicate, empty or changing pages cannot establish issue coverage (3.199327ms)
+✔ a full review page cannot imply zero outstanding work (0.45503ms)
+✔ end-to-end repair lab exports only one patch (5087.871425ms)
+✔ closed or moved finding and stale CI invalidate earlier approval (1.948683ms)
+✔ approval holds clear only for the same task and reviewed digest (1.19276ms)
+✔ configuration excludes other repositories and limits unsafe operation (3.040248ms)
+✔ GET requests segregate credentials and strip untrusted finding messages (10.136714ms)
+✔ a changing analysis cannot authorize a different revision (1.468032ms)
+✔ API throttling yields a retry delay without exposing service response bodies (1.522937ms)
+✔ only one unambiguous built-in import is eligible (8.488904ms)
+✔ a gate must describe this revision, pass, and return no unresolved findings (0.545192ms)
+✔ one review is created and a replay returns the existing PR without a second write (1.253772ms)
+✔ unknown remote effects, CI errors, stale heads and moved gates block writes (0.454195ms)
+✔ an interrupted publish reconciles only the exact existing verified candidate (0.749712ms)
+✔ PR monitoring pins the repository, revision and scan date and cannot enable repairs (1.477962ms)
+✔ triage discards risky, previously seen, duplicate and out-of-scope findings (2.615438ms)
+✔ ledger appends timestamped evidence, refuses credential fields and records recovery separately (2.817056ms)
+✔ one observation runs Omega, updates the checkpoint and generates both reports without publishing (97.190943ms)
+✔ no Sonar credentials means missing coverage stays visible (40.675167ms)
+✔ a failed dependency retains failure receipts and does not reach the publisher (32.51865ms)
+✔ a second supervisor cannot steal an active lock (0.742474ms)
+✔ report isolates shifts, escapes untrusted values and never turns an absent gate into a pass (1.730091ms)
+✔ interrupted ledger append preserves committed rows and the next event (2.916632ms)
+✔ worker sends the job through stdin and restricts the allowed operations (90.239046ms)
+✔ rejects session names outside the per-task allocation (0.898207ms)
+✔ worker rejects denied results (55.745466ms)
+✔ worker rejects inner-failure results (59.312828ms)
+✔ worker rejects bypass results (53.704822ms)
+✔ worker rejects missing-id results (64.676828ms)
+✔ worker rejects failed results (74.882735ms)
+✔ worker rejects malformed results (60.280319ms)
+✔ worker rejects degraded results (54.065616ms)
+✔ worker rejects unsafe results (52.662296ms)
+✔ rejects leaked supervisor variables and empty or oversized repair briefs (0.595258ms)
+✔ Omega passes each tool only the preceding serialized handoff (98.404519ms)
+✔ a failed verification stops publication (42.763386ms)
+✔ a new process resumes after SIGKILL without repeating a finished fix (21611.096672ms)
+ℹ {"kind":"controlled recovery test","signal":"SIGKILL","checkpoint":"workflow_checkpoint_1a42a7a9-7b27-43ae-b6ae-0cbc35813caa","events":[{"at":"2026-12-19T10:11:12.691Z","id":"f2bd79db-7bd9-451b-a61f-f3beab04c79a","role":"scout","pid":320},{"at":"2026-12-19T10:11:12.699Z","id":"f2bd79db-7bd9-451b-a61f-f3beab04c79a","role":"planner","pid":320},{"at":"2026-12-19T10:11:12.706Z","id":"f2bd79db-7bd9-451b-a61f-f3beab04c79a","role":"fixer","pid":320},{"at":"2026-12-19T10:11:12.712Z","id":"f2bd79db-7bd9-451b-a61f-f3beab04c79a","role":"verifier","pid":320},{"at":"2026-12-19T10:11:15.130Z","id":"f2bd79db-7bd9-451b-a61f-f3beab04c79a","role":"verifier","pid":340},{"at":"2026-12-19T10:11:31.356Z","id":"f2bd79db-7bd9-451b-a61f-f3beab04c79a","role":"publisher","pid":340},{"at":"2026-12-19T10:11:31.500Z","id":"f2bd79db-7bd9-451b-a61f-f3beab04c79a","role":"reporter","pid":340}]}
+✔ recovering a stale checkpoint cannot repeat a journaled fix or publication (233.404456ms)
+ℹ tests 60
+ℹ suites 0
+ℹ pass 60
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49164.175334
+ℹ start of coverage report
+ℹ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ file         | line % | branch % | funcs % | uncovered lines
+ℹ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ src          |        |          |         | 
+ℹ  agents.ts   |  91.67 |    81.82 |  100.00 | 40-41 44-45
+ℹ  alerts.ts   | 100.00 |   100.00 |  100.00 | 
+ℹ  cloud.ts    |  98.85 |    95.38 |   86.67 | 320 400-401 416-417
+ℹ  ledger.ts   | 100.00 |    96.97 |  100.00 | 
+ℹ  repair.ts   |  55.94 |    93.44 |   75.00 | 223-265 267-340 342-406 446-447 449-465 467-495
+ℹ  report.ts   | 100.00 |    92.43 |   90.91 | 
+ℹ  shift.ts    |  65.79 |    77.02 |   78.13 | 92-93 242-247 298-300 320-325 344-346 354-375 385-420 424-426 442-452 461 510-599 602-612 623-658 661-696 736-737 773-775 778-780
+ℹ  triage.ts   | 100.00 |    90.48 |  100.00 | 
+ℹ  worker.ts   |  98.29 |    92.31 |  100.00 | 84-85
+ℹ  workflow.ts | 100.00 |   100.00 |  100.00 | 
+ℹ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ all files    |  80.62 |    89.74 |   86.99 | 
+ℹ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ℹ end of coverage report

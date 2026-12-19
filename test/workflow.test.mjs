@@ -88,14 +88,21 @@ test("a new process resumes after SIGKILL without repeating a finished fix", {
 			cwd: root,
 			stdio: ["ignore", "inherit", "inherit", "ipc"],
 		});
+	const trace = (message) => {
+		if (process.env.NIGHTWATCH_TRACE === "1")
+			console.log(new Date().toISOString(), message);
+	};
 	const first = launch();
+	trace(`Started Omega runner   PID ${first.pid}`);
 	t.after(() => {
 		if (first.exitCode === null && !first.signalCode) first.kill("SIGKILL");
 	});
 	let killed = false;
 	first.on("message", (message) => {
-		if (message === "typecheck-started" && !killed)
+		if (message === "typecheck-started" && !killed) {
+			trace("Verifier started TypeScript compiler. Sending SIGKILL.");
 			killed = first.kill("SIGKILL");
+		}
 	});
 	const [code, signal] = await once(first, "exit");
 	assert.ok(killed);
@@ -106,7 +113,11 @@ test("a new process resumes after SIGKILL without repeating a finished fix", {
 	const saved = JSON.parse(readFileSync(join(root, "checkpoint.json"), "utf8"));
 	assert.ok(saved.completedNodeIds.includes("fixer"));
 	assert.deepEqual(saved.nextNodeIds, ["verifier"]);
+	trace(`Process exited   ${signal ?? code}`);
+	trace(`Checkpoint   ${saved.id}`);
+	trace(`Already done   ${saved.completedNodeIds.join(" > ")}`);
 	const second = launch();
+	trace(`Resume at ${saved.nextNodeIds[0]}   PID ${second.pid}`);
 	t.after(() => {
 		if (second.exitCode === null && !second.signalCode) second.kill("SIGKILL");
 	});
@@ -126,6 +137,10 @@ test("a new process resumes after SIGKILL without repeating a finished fix", {
 	assert.equal(result.id, events[0].id);
 	assert.deepEqual(result.history, route);
 	assert.equal(new Set(events.map((e) => e.id)).size, 1);
+	trace(`Task   ${result.id}`);
+	trace(
+		`Fixer calls   ${events.filter((e) => e.role === "fixer").length}    |    Verified all six roles once in output`,
+	);
 	t.diagnostic(
 		JSON.stringify({
 			kind: "controlled recovery test",

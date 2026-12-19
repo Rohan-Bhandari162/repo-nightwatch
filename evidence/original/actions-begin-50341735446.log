@@ -1,0 +1,265 @@
+﻿2026-12-18T16:46:27.9771929Z Current runner version: '2.338.2'
+2026-12-18T16:46:27.9796269Z ##[group]Runner Image Provisioner
+2026-12-18T16:46:27.9797172Z Hosted Compute Agent
+2026-12-18T16:46:27.9797769Z Version: 20261207.648
+2026-12-18T16:46:27.9798470Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-18T16:46:27.9799209Z Build Date: 2026-12-07T12:11:09Z
+2026-12-18T16:46:27.9799844Z Worker ID: {511f5120-afa5-494b-a438-89f819c56970}
+2026-12-18T16:46:27.9800562Z Region: centralus
+2026-12-18T16:46:27.9801123Z Cloud: Azure
+2026-12-18T16:46:27.9801648Z ##[endgroup]
+2026-12-18T16:46:27.9802987Z ##[group]Operating System
+2026-12-18T16:46:27.9803594Z Ubuntu
+2026-12-18T16:46:27.9804131Z 26.04.1
+2026-12-18T16:46:27.9804645Z LTS
+2026-12-18T16:46:27.9805134Z ##[endgroup]
+2026-12-18T16:46:27.9805871Z ##[group]Runner Image
+2026-12-18T16:46:27.9806481Z Image: ubuntu-26.04
+2026-12-18T16:46:27.9807108Z Version: 20261214.36.1
+2026-12-18T16:46:27.9808339Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T16:46:27.9809787Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-18T16:46:27.9810699Z ##[endgroup]
+2026-12-18T16:46:27.9812474Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T16:46:27.9814893Z Checks: read
+2026-12-18T16:46:27.9815479Z Contents: read
+2026-12-18T16:46:27.9816298Z Metadata: read
+2026-12-18T16:46:27.9816854Z PullRequests: read
+2026-12-18T16:46:27.9817434Z Statuses: read
+2026-12-18T16:46:27.9817954Z ##[endgroup]
+2026-12-18T16:46:27.9820033Z Secret source: Actions
+2026-12-18T16:46:27.9820911Z Cache mode: write
+2026-12-18T16:46:27.9821575Z Prepare workflow directory
+2026-12-18T16:46:28.0245999Z Prepare all required actions
+2026-12-18T16:46:28.0339516Z Getting action download info
+2026-12-18T16:46:28.4981443Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-18T16:46:28.6034584Z Download action repository 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+2026-12-18T16:46:29.0335102Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-18T16:46:29.2169403Z Complete job name: begin
+2026-12-18T16:46:29.2951770Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-18T16:46:29.2952827Z with:
+2026-12-18T16:46:29.2953359Z   persist-credentials: false
+2026-12-18T16:46:29.2954008Z   repository: Rohan-Bhandari162/repo-nightwatch
+2026-12-18T16:46:29.2958844Z   token: ***
+2026-12-18T16:46:29.2959377Z   ssh-strict: true
+2026-12-18T16:46:29.2959909Z   ssh-user: git
+2026-12-18T16:46:29.2960424Z   clean: true
+2026-12-18T16:46:29.2961194Z   sparse-checkout-cone-mode: true
+2026-12-18T16:46:29.2961878Z   fetch-depth: 1
+2026-12-18T16:46:29.2962391Z   fetch-tags: false
+2026-12-18T16:46:29.2962932Z   show-progress: true
+2026-12-18T16:46:29.2963463Z   lfs: false
+2026-12-18T16:46:29.2963982Z   submodules: false
+2026-12-18T16:46:29.2964549Z   set-safe-directory: true
+2026-12-18T16:46:29.2965129Z   allow-unsafe-pr-checkout: false
+2026-12-18T16:46:29.2966140Z env:
+2026-12-18T16:46:29.2966680Z   WATCH_MODE: observe
+2026-12-18T16:46:29.2967638Z   WATCH_BRANCH: feat/nightwatch
+2026-12-18T16:46:29.2968395Z   SCAN_SECONDS: 600
+2026-12-18T16:46:29.2968906Z   SHIFT_HOURS: 6
+2026-12-18T16:46:29.2969416Z   MAX_DISPATCHES: 0
+2026-12-18T16:46:29.2970058Z   SONAR_PROJECT_KEY: Rohan-Bhandari162_repo-nightwatch
+2026-12-18T16:46:29.2970752Z   SONAR_ORGANIZATION: rohan-bhandari162
+2026-12-18T16:46:29.2971420Z ##[endgroup]
+2026-12-18T16:46:29.3999043Z Syncing repository: Rohan-Bhandari162/repo-nightwatch
+2026-12-18T16:46:29.4002335Z ##[group]Getting Git version info
+2026-12-18T16:46:29.4003888Z Working directory is '/home/runner/work/repo-nightwatch/repo-nightwatch'
+2026-12-18T16:46:29.4005895Z [command]/usr/bin/git version
+2026-12-18T16:46:29.4006825Z git version 2.56.1
+2026-12-18T16:46:29.4009933Z ##[endgroup]
+2026-12-18T16:46:29.4017290Z Temporarily overriding HOME='/home/runner/work/_temp/c72ed2ed-5e2c-4d4d-8900-7e4dd4b293c0' before making global git config changes
+2026-12-18T16:46:29.4019335Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T16:46:29.4021123Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/repo-nightwatch/repo-nightwatch
+2026-12-18T16:46:29.4056157Z Deleting the contents of '/home/runner/work/repo-nightwatch/repo-nightwatch'
+2026-12-18T16:46:29.4058957Z ##[group]Determining repository object format
+2026-12-18T16:46:29.4060827Z ##[endgroup]
+2026-12-18T16:46:29.4062208Z ##[group]Initializing the repository
+2026-12-18T16:46:29.4064509Z [command]/usr/bin/git init /home/runner/work/repo-nightwatch/repo-nightwatch
+2026-12-18T16:46:29.4164732Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-18T16:46:29.4166394Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-18T16:46:29.4168456Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-18T16:46:29.4169604Z hint: call:
+2026-12-18T16:46:29.4170223Z hint:
+2026-12-18T16:46:29.4171097Z hint: 	git config --global init.defaultBranch <name>
+2026-12-18T16:46:29.4172031Z hint:
+2026-12-18T16:46:29.4172925Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-18T16:46:29.4174334Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-18T16:46:29.4175419Z hint:
+2026-12-18T16:46:29.4176311Z hint: 	git branch -m <name>
+2026-12-18T16:46:29.4177050Z hint:
+2026-12-18T16:46:29.4178029Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-18T16:46:29.4179687Z Initialized empty Git repository in /home/runner/work/repo-nightwatch/repo-nightwatch/.git/
+2026-12-18T16:46:29.4193407Z [command]/usr/bin/git remote add origin https://github.com/Rohan-Bhandari162/repo-nightwatch
+2026-12-18T16:46:29.4256081Z ##[endgroup]
+2026-12-18T16:46:29.4257018Z ##[group]Disabling automatic garbage collection
+2026-12-18T16:46:29.4261994Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-18T16:46:29.4323022Z ##[endgroup]
+2026-12-18T16:46:29.4324215Z ##[group]Setting up auth
+2026-12-18T16:46:29.4325488Z Removing SSH command configuration
+2026-12-18T16:46:29.4331393Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T16:46:29.4387253Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T16:46:29.4818730Z Removing HTTP extra header
+2026-12-18T16:46:29.4820216Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T16:46:29.4842129Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T16:46:29.5069902Z Removing includeIf entries pointing to credentials config files
+2026-12-18T16:46:29.5075951Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T16:46:29.5106298Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T16:46:29.5329971Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-51f966eb-508a-41e4-b048-1e39fec36c08.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-18T16:46:29.5365590Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/repo-nightwatch/repo-nightwatch/.git.path /home/runner/work/_temp/git-credentials-51f966eb-508a-41e4-b048-1e39fec36c08.config
+2026-12-18T16:46:29.5412209Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/repo-nightwatch/repo-nightwatch/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-51f966eb-508a-41e4-b048-1e39fec36c08.config
+2026-12-18T16:46:29.5436641Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-51f966eb-508a-41e4-b048-1e39fec36c08.config
+2026-12-18T16:46:29.5476246Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-51f966eb-508a-41e4-b048-1e39fec36c08.config
+2026-12-18T16:46:29.5535896Z ##[endgroup]
+2026-12-18T16:46:29.5538155Z ##[group]Fetching the repository
+2026-12-18T16:46:29.5543571Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +43d533a6cb67480dc1b1de0b132677628faa7ed0:refs/remotes/origin/shifts/observe-20261218
+2026-12-18T16:46:29.9229264Z From https://github.com/Rohan-Bhandari162/repo-nightwatch
+2026-12-18T16:46:29.9232222Z  * [new ref]         43d533a6cb67480dc1b1de0b132677628faa7ed0 -> origin/shifts/observe-20261218
+2026-12-18T16:46:29.9241864Z [command]/usr/bin/git branch --list --remote origin/shifts/observe-20261218
+2026-12-18T16:46:29.9265012Z   origin/shifts/observe-20261218
+2026-12-18T16:46:29.9273654Z [command]/usr/bin/git rev-parse refs/remotes/origin/shifts/observe-20261218
+2026-12-18T16:46:29.9293739Z 43d533a6cb67480dc1b1de0b132677628faa7ed0
+2026-12-18T16:46:29.9299276Z ##[endgroup]
+2026-12-18T16:46:29.9301763Z ##[group]Determining the checkout info
+2026-12-18T16:46:29.9304647Z ##[endgroup]
+2026-12-18T16:46:29.9306552Z [command]/usr/bin/git sparse-checkout disable
+2026-12-18T16:46:29.9358071Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-18T16:46:29.9386580Z ##[group]Checking out the ref
+2026-12-18T16:46:29.9389713Z [command]/usr/bin/git checkout --progress --force -B shifts/observe-20261218 refs/remotes/origin/shifts/observe-20261218
+2026-12-18T16:46:29.9469550Z Switched to a new branch 'shifts/observe-20261218'
+2026-12-18T16:46:29.9476449Z branch 'shifts/observe-20261218' set up to track 'origin/shifts/observe-20261218'.
+2026-12-18T16:46:29.9483681Z ##[endgroup]
+2026-12-18T16:46:29.9519820Z [command]/usr/bin/git log -1 --format=%H
+2026-12-18T16:46:29.9542150Z 43d533a6cb67480dc1b1de0b132677628faa7ed0
+2026-12-18T16:46:29.9553185Z ##[group]Removing auth
+2026-12-18T16:46:29.9556004Z Removing SSH command configuration
+2026-12-18T16:46:29.9559600Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T16:46:29.9589841Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T16:46:29.9814939Z Removing HTTP extra header
+2026-12-18T16:46:29.9818768Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T16:46:29.9851358Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T16:46:30.0078894Z Removing includeIf entries pointing to credentials config files
+2026-12-18T16:46:30.0081454Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T16:46:30.0107624Z includeif.gitdir:/home/runner/work/repo-nightwatch/repo-nightwatch/.git.path
+2026-12-18T16:46:30.0112199Z includeif.gitdir:/home/runner/work/repo-nightwatch/repo-nightwatch/.git/worktrees/*.path
+2026-12-18T16:46:30.0116553Z includeif.gitdir:/github/workspace/.git.path
+2026-12-18T16:46:30.0119651Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T16:46:30.0127174Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/repo-nightwatch/repo-nightwatch/.git.path
+2026-12-18T16:46:30.0137284Z /home/runner/work/_temp/git-credentials-51f966eb-508a-41e4-b048-1e39fec36c08.config
+2026-12-18T16:46:30.0149168Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/repo-nightwatch/repo-nightwatch/.git.path /home/runner/work/_temp/git-credentials-51f966eb-508a-41e4-b048-1e39fec36c08.config
+2026-12-18T16:46:30.0185043Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/repo-nightwatch/repo-nightwatch/.git/worktrees/*.path
+2026-12-18T16:46:30.0220981Z /home/runner/work/_temp/git-credentials-51f966eb-508a-41e4-b048-1e39fec36c08.config
+2026-12-18T16:46:30.0234024Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/repo-nightwatch/repo-nightwatch/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-51f966eb-508a-41e4-b048-1e39fec36c08.config
+2026-12-18T16:46:30.0261876Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-18T16:46:30.0288409Z /github/runner_temp/git-credentials-51f966eb-508a-41e4-b048-1e39fec36c08.config
+2026-12-18T16:46:30.0297465Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-51f966eb-508a-41e4-b048-1e39fec36c08.config
+2026-12-18T16:46:30.0331722Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T16:46:30.0352103Z /github/runner_temp/git-credentials-51f966eb-508a-41e4-b048-1e39fec36c08.config
+2026-12-18T16:46:30.0361224Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-51f966eb-508a-41e4-b048-1e39fec36c08.config
+2026-12-18T16:46:30.0402959Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T16:46:30.0644440Z Removing credentials config '/home/runner/work/_temp/git-credentials-51f966eb-508a-41e4-b048-1e39fec36c08.config'
+2026-12-18T16:46:30.0654960Z ##[endgroup]
+2026-12-18T16:46:30.1006537Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-18T16:46:30.1008246Z with:
+2026-12-18T16:46:30.1009235Z   node-version: 24
+2026-12-18T16:46:30.1010278Z   package-manager-cache: false
+2026-12-18T16:46:30.1011435Z   check-latest: false
+2026-12-18T16:46:30.1012502Z   allow-alpha: false
+2026-12-18T16:46:30.1022032Z   token: ***
+2026-12-18T16:46:30.1022965Z env:
+2026-12-18T16:46:30.1023860Z   WATCH_MODE: observe
+2026-12-18T16:46:30.1024949Z   WATCH_BRANCH: feat/nightwatch
+2026-12-18T16:46:30.1026235Z   SCAN_SECONDS: 600
+2026-12-18T16:46:30.1027240Z   SHIFT_HOURS: 6
+2026-12-18T16:46:30.1028200Z   MAX_DISPATCHES: 0
+2026-12-18T16:46:30.1029367Z   SONAR_PROJECT_KEY: Rohan-Bhandari162_repo-nightwatch
+2026-12-18T16:46:30.1030862Z   SONAR_ORGANIZATION: rohan-bhandari162
+2026-12-18T16:46:30.1032103Z ##[endgroup]
+2026-12-18T16:46:30.2371611Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+2026-12-18T16:46:30.3090777Z ##[group]Environment details
+2026-12-18T16:46:30.6661960Z node: v24.24.0
+2026-12-18T16:46:30.6663247Z npm: 11.21.3
+2026-12-18T16:46:30.6664246Z yarn: 1.22.22
+2026-12-18T16:46:30.6666392Z ##[endgroup]
+2026-12-18T16:46:30.6819590Z ##[group]Run npm ci --ignore-scripts --no-audit --no-fund
+2026-12-18T16:46:30.6821337Z [36;1mnpm ci --ignore-scripts --no-audit --no-fund[0m
+2026-12-18T16:46:30.6863586Z shell: /usr/bin/bash -e {0}
+2026-12-18T16:46:30.6864783Z env:
+2026-12-18T16:46:30.6865902Z   WATCH_MODE: observe
+2026-12-18T16:46:30.6867283Z   WATCH_BRANCH: feat/nightwatch
+2026-12-18T16:46:30.6868431Z   SCAN_SECONDS: 600
+2026-12-18T16:46:30.6869381Z   SHIFT_HOURS: 6
+2026-12-18T16:46:30.6870290Z   MAX_DISPATCHES: 0
+2026-12-18T16:46:30.6871441Z   SONAR_PROJECT_KEY: Rohan-Bhandari162_repo-nightwatch
+2026-12-18T16:46:30.6872834Z   SONAR_ORGANIZATION: rohan-bhandari162
+2026-12-18T16:46:30.6874340Z ##[endgroup]
+2026-12-18T16:46:33.4048796Z 
+2026-12-18T16:46:33.4056773Z added 9 packages in 3s
+2026-12-18T16:46:33.4353625Z ##[group]Run bash ops/observe.sh start
+2026-12-18T16:46:33.4354081Z [36;1mbash ops/observe.sh start[0m
+2026-12-18T16:46:33.4379408Z shell: /usr/bin/bash -e {0}
+2026-12-18T16:46:33.4380158Z env:
+2026-12-18T16:46:33.4380460Z   WATCH_MODE: observe
+2026-12-18T16:46:33.4380842Z   WATCH_BRANCH: feat/nightwatch
+2026-12-18T16:46:33.4381176Z   SCAN_SECONDS: 600
+2026-12-18T16:46:33.4381459Z   SHIFT_HOURS: 6
+2026-12-18T16:46:33.4381784Z   MAX_DISPATCHES: 0
+2026-12-18T16:46:33.4382148Z   SONAR_PROJECT_KEY: Rohan-Bhandari162_repo-nightwatch
+2026-12-18T16:46:33.4382590Z   SONAR_ORGANIZATION: rohan-bhandari162
+2026-12-18T16:46:33.4385477Z   GITHUB_TOKEN: ***
+2026-12-18T16:46:33.4385907Z   WATCH_SLICE_MINUTES: 180
+2026-12-18T16:46:33.4386301Z ##[endgroup]
+2026-12-18T16:46:34.0993348Z /tmp/tmp.aNbEXknutF/server.tgz: OK
+2026-12-18T16:47:01.5427614Z /tmp/tmp.aNbEXknutF/qwen.gguf: OK
+2026-12-18T19:47:08.1913422Z 9cb6d073-66bf-4e6e-abc0-45c1a7f48659 paused 18 scans. See reports/morning-report.html
+2026-12-18T19:47:09.5938086Z {"shift":"9cb6d073-66bf-4e6e-abc0-45c1a7f48659","activeMs":10800013,"completed":18,"held":0,"modelReviews":18,"modelFailures":0,"sha256":"e7b607e70cba76ac3b444dc61a3910767bd4f6e6544d3425ef53a6a58c34613b"}
+2026-12-18T19:47:09.6303965Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-18T19:47:09.6304368Z with:
+2026-12-18T19:47:09.6304586Z   name: nightwatch-midpoint
+2026-12-18T19:47:09.6304850Z   path: runs/
+reports/
+
+2026-12-18T19:47:09.6305089Z   if-no-files-found: error
+2026-12-18T19:47:09.6305323Z   retention-days: 14
+2026-12-18T19:47:09.6305541Z   compression-level: 6
+2026-12-18T19:47:09.6305939Z   overwrite: false
+2026-12-18T19:47:09.6306163Z   include-hidden-files: false
+2026-12-18T19:47:09.6306441Z   archive: true
+2026-12-18T19:47:09.6306654Z env:
+2026-12-18T19:47:09.6306875Z   WATCH_MODE: observe
+2026-12-18T19:47:09.6307101Z   WATCH_BRANCH: feat/nightwatch
+2026-12-18T19:47:09.6307355Z   SCAN_SECONDS: 600
+2026-12-18T19:47:09.6307557Z   SHIFT_HOURS: 6
+2026-12-18T19:47:09.6307769Z   MAX_DISPATCHES: 0
+2026-12-18T19:47:09.6308021Z   SONAR_PROJECT_KEY: Rohan-Bhandari162_repo-nightwatch
+2026-12-18T19:47:09.6308327Z   SONAR_ORGANIZATION: rohan-bhandari162
+2026-12-18T19:47:09.6308629Z ##[endgroup]
+2026-12-18T19:47:09.7807976Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-18T19:47:09.7809705Z The least common ancestor is /home/runner/work/repo-nightwatch/repo-nightwatch. This will be the root directory of the artifact
+2026-12-18T19:47:09.7810716Z With the provided path, there will be 7 files uploaded
+2026-12-18T19:47:09.7827016Z Artifact name is valid!
+2026-12-18T19:47:09.7836537Z Root directory input is valid!
+2026-12-18T19:47:10.1319181Z Uploading artifact: nightwatch-midpoint.zip
+2026-12-18T19:47:10.1358515Z Beginning upload of artifact content to blob storage
+2026-12-18T19:47:10.3889068Z Uploaded bytes 78241
+2026-12-18T19:47:10.4290966Z Finished uploading artifact content to blob storage!
+2026-12-18T19:47:10.4292658Z SHA256 digest of uploaded artifact is 0c8cb17d65fc8643e79760125bfe201b38cd02d2adbb260640a0f37755bbb7b5
+2026-12-18T19:47:10.4293564Z Finalizing artifact upload
+2026-12-18T19:47:10.8613474Z Artifact nightwatch-midpoint successfully finalized. Artifact ID 17261092893
+2026-12-18T19:47:10.8614390Z Artifact nightwatch-midpoint has been successfully uploaded! Final size is 78241 bytes. Artifact ID is 17261092893
+2026-12-18T19:47:10.8617502Z Artifact download URL: https://github.com/Rohan-Bhandari162/repo-nightwatch/actions/runs/50341735446/artifacts/17261092893
+2026-12-18T19:47:10.8768554Z Post job cleanup.
+2026-12-18T19:47:11.0000300Z Post job cleanup.
+2026-12-18T19:47:11.1027251Z [command]/usr/bin/git version
+2026-12-18T19:47:11.1088506Z git version 2.56.1
+2026-12-18T19:47:11.1149740Z Temporarily overriding HOME='/home/runner/work/_temp/c9e46bb2-ff5b-4d94-b09c-50176e2a1ebc' before making global git config changes
+2026-12-18T19:47:11.1151279Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T19:47:11.1152603Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/repo-nightwatch/repo-nightwatch
+2026-12-18T19:47:11.1178570Z Removing SSH command configuration
+2026-12-18T19:47:11.1186635Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T19:47:11.1228764Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T19:47:11.1525609Z Removing HTTP extra header
+2026-12-18T19:47:11.1540671Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T19:47:11.1592269Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T19:47:11.1920733Z Removing includeIf entries pointing to credentials config files
+2026-12-18T19:47:11.1930010Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T19:47:11.1981223Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T19:47:11.2399255Z Cleaning up orphan processes

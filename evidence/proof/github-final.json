@@ -1,0 +1,22 @@
+{
+  "repository": "Rohan-Bhandari162/repo-nightwatch",
+  "visibility": "public",
+  "main": "ac4ab4d56025c0bd51e252ddcf0c18b26d9b354d",
+  "pr1": {
+    "merged": true,
+    "merge": "ac4ab4d56025c0bd51e252ddcf0c18b26d9b354d",
+    "head": "43d533a6cb67480dc1b1de0b132677628faa7ed0"
+  },
+  "mainJobs": [
+    {
+      "id": 155305142159,
+      "name": "verify",
+      "result": "success"
+    },
+    {
+      "id": 155305485061,
+      "name": "sonar",
+      "result": "skipped"
+    }
+  ]
+}
