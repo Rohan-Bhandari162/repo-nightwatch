@@ -67,6 +67,40 @@ export function recoverLedger(dir: string) {
 	truncateSync(file, end);
 }
 
+function lineFor(row: EventRow) {
+	return [
+		row.at,
+		row.shift,
+		row.task,
+		row.agent,
+		row.operation,
+		row.result,
+		JSON.stringify(row.evidence),
+	].join(" ");
+}
+// JSONL is canonical. Repair only a missing suffix, never rewrite conflicting history.
+export function restoreTextLogs(dir: string) {
+	const rows = readEvents(dir);
+	for (const name of ["night-shift.log", "recovery.log"]) {
+		const expected = Buffer.from(
+			rows
+				.filter(
+					(row) => name === "night-shift.log" || row.operation === "resume",
+				)
+				.map((row) => lineFor(row) + "\n")
+				.join(""),
+		);
+		const file = join(dir, name);
+		const actual = existsSync(file) ? readFileSync(file) : Buffer.alloc(0);
+		if (!expected.subarray(0, actual.length).equals(actual))
+			throw new Error("Conflicting text log");
+		if (expected.length > actual.length)
+			appendFileSync(file, expected.subarray(actual.length), {
+				mode: 0o600,
+				flush: true,
+			});
+	}
+}
 export function record(dir: string, input: Omit<EventRow, "at">): EventRow {
 	const { shift, task, agent, operation, result, evidence } = input;
 	const row = validate({
@@ -82,15 +116,7 @@ export function record(dir: string, input: Omit<EventRow, "at">): EventRow {
 	const append = (file: string, line: string) =>
 		appendFileSync(join(dir, file), line + "\n", { mode: 0o600, flush: true });
 	append("events.jsonl", JSON.stringify(row));
-	const line = [
-		row.at,
-		shift,
-		task,
-		agent,
-		operation,
-		result,
-		JSON.stringify(evidence),
-	].join(" ");
+	const line = lineFor(row);
 	append("night-shift.log", line);
 	if (operation === "resume") append("recovery.log", line);
 	return row;

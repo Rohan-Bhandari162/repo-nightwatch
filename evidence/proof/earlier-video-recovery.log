@@ -1,0 +1,23 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> repo-nightwatch@0.1.0 test:recovery
+> node --test --test-name-pattern=SIGKILL test/workflow.test.mjs
+
+2026-12-19T05:10:42.655Z Started Omega runner   PID 129
+2026-12-19T05:10:46.274Z Verifier started TypeScript compiler. Sending SIGKILL.
+2026-12-19T05:10:46.312Z Process exited   SIGKILL
+2026-12-19T05:10:46.312Z Checkpoint   workflow_checkpoint_5c01eecd-c8f8-4400-bea0-690c854f3dde
+2026-12-19T05:10:46.313Z Already done   input > scout > planner > fixer
+2026-12-19T05:10:46.318Z Resume at verifier   PID 148
+2026-12-19T05:10:53.869Z Task   a731f618-b79d-4459-921d-4d4ee25b7740
+2026-12-19T05:10:53.869Z Fixer calls   1    |    Verified all six roles once in output
+✔ a new process resumes after SIGKILL without repeating a finished fix (11233.663033ms)
+ℹ {"kind":"controlled recovery test","signal":"SIGKILL","checkpoint":"workflow_checkpoint_5c01eecd-c8f8-4400-bea0-690c854f3dde","events":[{"at":"2026-12-19T05:10:46.243Z","id":"a731f618-b79d-4459-921d-4d4ee25b7740","role":"scout","pid":129},{"at":"2026-12-19T05:10:46.251Z","id":"a731f618-b79d-4459-921d-4d4ee25b7740","role":"planner","pid":129},{"at":"2026-12-19T05:10:46.260Z","id":"a731f618-b79d-4459-921d-4d4ee25b7740","role":"fixer","pid":129},{"at":"2026-12-19T05:10:46.267Z","id":"a731f618-b79d-4459-921d-4d4ee25b7740","role":"verifier","pid":129},{"at":"2026-12-19T05:10:49.783Z","id":"a731f618-b79d-4459-921d-4d4ee25b7740","role":"verifier","pid":148},{"at":"2026-12-19T05:10:53.661Z","id":"a731f618-b79d-4459-921d-4d4ee25b7740","role":"publisher","pid":148},{"at":"2026-12-19T05:10:53.669Z","id":"a731f618-b79d-4459-921d-4d4ee25b7740","role":"reporter","pid":148}]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15209.374149

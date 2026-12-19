@@ -1,0 +1,9 @@
+diff --git a/src/label.ts b/src/label.ts
+index 3c7f970..952e5b0 100644
+--- a/src/label.ts
++++ b/src/label.ts
+@@ -1,2 +1,2 @@
+-import { basename } from "path";
+-export function label(path: string) { return basename(path); }
++import { basename } from "node:path";
++export function label(path: string) { return "wrong"; }

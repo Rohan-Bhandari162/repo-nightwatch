@@ -1,0 +1,19 @@
+node_modules/@biomejs/biome 2.6.11 sha512 / registry / no install hook declared
+node_modules/@biomejs/cli-android-arm64 2.6.11 sha512 / registry / no install hook declared
+node_modules/@biomejs/cli-android-x64 2.6.11 sha512 / registry / no install hook declared
+node_modules/@biomejs/cli-darwin-arm64 2.6.11 sha512 / registry / no install hook declared
+node_modules/@biomejs/cli-darwin-x64 2.6.11 sha512 / registry / no install hook declared
+node_modules/@biomejs/cli-linux-arm64 2.6.11 sha512 / registry / no install hook declared
+node_modules/@biomejs/cli-linux-arm64-musl 2.6.11 sha512 / registry / no install hook declared
+node_modules/@biomejs/cli-linux-x64 2.6.11 sha512 / registry / no install hook declared
+node_modules/@biomejs/cli-linux-x64-musl 2.6.11 sha512 / registry / no install hook declared
+node_modules/@biomejs/cli-win32-arm64 2.6.11 sha512 / registry / no install hook declared
+node_modules/@biomejs/cli-win32-x64 2.6.11 sha512 / registry / no install hook declared
+node_modules/@future-agi/omega-core 1.5.0 sha512 / registry / no install hook declared
+node_modules/@future-agi/omega-memory 1.5.0 sha512 / registry / no install hook declared
+node_modules/@future-agi/omega-sdk 1.5.0 sha512 / registry / no install hook declared
+node_modules/@future-agi/omega-studio-protocol 1.5.0 sha512 / registry / no install hook declared
+node_modules/@types/node 22.20.8 sha512 / registry / no install hook declared
+node_modules/typescript 5.9.3 sha512 / registry / no install hook declared
+node_modules/undici-types 6.21.0 sha512 / registry / no install hook declared
+Lock entries: 18 . Advisory status not established.

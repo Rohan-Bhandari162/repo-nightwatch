@@ -1,0 +1,10 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { label } from "./src/label.ts";
+test("built-ins use the node protocol", () => {
+  assert.match(readFileSync("src/label.ts","utf8"), /from "node:path"/);
+});
+test("report labels preserve the filename", () => {
+  assert.equal(label("runs/scan-36.json"), "scan-36.json");
+});

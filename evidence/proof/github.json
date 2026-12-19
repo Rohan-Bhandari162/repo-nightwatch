@@ -1,0 +1,214 @@
+{
+  "sha": "ac4ab4d56025c0bd51e252ddcf0c18b26d9b354d",
+  "jobs": [
+    {
+      "id": 155295791681,
+      "name": "begin",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50341735446,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Watch the repository for three active hours",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 155411544299,
+      "name": "finish",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 50341735446,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run npm ci --ignore-scripts --no-audit --no-fund",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run node ops/verify-shift.mjs start",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Restore the journal and finish six active hours",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17275255305,
+      "name": "nightwatch-evidence",
+      "size_in_bytes": 147900,
+      "url": "https://api.github.com/repos/Rohan-Bhandari162/repo-nightwatch/actions/artifacts/17275255305",
+      "archive_download_url": "https://api.github.com/repos/Rohan-Bhandari162/repo-nightwatch/actions/artifacts/17275255305/zip",
+      "expired": false,
+      "created_at": "2026-12-18T22:47:50Z",
+      "expires_at": "2027-01-01T22:47:49Z",
+      "updated_at": "2026-12-18T22:47:50Z",
+      "digest": "sha256:2474875bfdf20d311782812331f21eff541513fe55e60ef7bf17d5b77e9f93d2",
+      "workflow_run": {
+        "id": 50341735446,
+        "repository_id": 1502060402,
+        "head_repository_id": 1502060402,
+        "head_branch": "shifts/observe-20261218",
+        "head_sha": "43d533a6cb67480dc1b1de0b132677628faa7ed0"
+      }
+    },
+    {
+      "id": 17261092893,
+      "name": "nightwatch-midpoint",
+      "size_in_bytes": 78241,
+      "url": "https://api.github.com/repos/Rohan-Bhandari162/repo-nightwatch/actions/artifacts/17261092893",
+      "archive_download_url": "https://api.github.com/repos/Rohan-Bhandari162/repo-nightwatch/actions/artifacts/17261092893/zip",
+      "expired": false,
+      "created_at": "2026-12-18T19:47:10Z",
+      "expires_at": "2027-01-01T19:47:09Z",
+      "updated_at": "2026-12-18T19:47:10Z",
+      "digest": "sha256:0c8cb17d65fc8643e79760125bfe201b38cd02d2adbb260640a0f37755bbb7b5",
+      "workflow_run": {
+        "id": 50341735446,
+        "repository_id": 1502060402,
+        "head_repository_id": 1502060402,
+        "head_branch": "shifts/observe-20261218",
+        "head_sha": "43d533a6cb67480dc1b1de0b132677628faa7ed0"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": 50344412352,
+      "name": "RepoNightwatch verification",
+      "conclusion": "success"
+    },
+    {
+      "id": 50341572239,
+      "name": "RepoNightwatch verification",
+      "conclusion": "success"
+    },
+    {
+      "id": 50341735446,
+      "name": "Night Shift observation",
+      "conclusion": "success"
+    },
+    {
+      "id": 50341559391,
+      "name": "RepoNightwatch verification",
+      "conclusion": "success"
+    }
+  ],
+  "pr": {
+    "state": "closed",
+    "merged": true,
+    "head": "43d533a6cb67480dc1b1de0b132677628faa7ed0",
+    "merge": "ac4ab4d56025c0bd51e252ddcf0c18b26d9b354d",
+    "url": "https://github.com/Rohan-Bhandari162/repo-nightwatch/pull/1"
+  }
+}

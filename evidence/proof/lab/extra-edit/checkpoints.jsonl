@@ -1,0 +1,9 @@
+{"id":"workflow_checkpoint_a0e29805-15aa-465a-936c-ff2a71788c56","phase":"after_superstep","next":["scout"]}
+{"id":"workflow_checkpoint_ef50ab05-04f0-4891-8290-4da35a34ab97","phase":"after_superstep","next":["planner"]}
+{"id":"workflow_checkpoint_3e0c9781-1107-489b-a11a-fbd53f2bd943","phase":"after_superstep","next":["fixer"]}
+{"id":"workflow_checkpoint_18451925-ebfb-4209-9a5a-907ea3aa80b4","phase":"after_superstep","next":["verifier"]}
+{"id":"workflow_checkpoint_53508803-89d2-44ff-ad43-c8215be46c6f","phase":"after_superstep","next":["publisher"]}
+{"id":"workflow_checkpoint_dc8caf82-19fe-4eaf-a28e-1933aace7d89","phase":"after_superstep","next":["reporter"]}
+{"id":"workflow_checkpoint_792fcd67-63b0-486e-a389-a23f54f42fde","phase":"after_superstep","next":["final"]}
+{"id":"workflow_checkpoint_bf1d49c1-c718-49e7-90da-5d7c7ae85e1a","phase":"after_superstep","next":[]}
+{"id":"workflow_checkpoint_11fd5e20-f23e-4854-aa66-41ffcd538844","phase":"finished","next":[]}

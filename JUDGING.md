@@ -1,21 +1,38 @@
-# Night Shift · evidence guide
+# RepoNightwatch • Night Shift scorecard
 
-Use this as a checklist against the [official judging rubric](https://www.wemakedevs.org/hackathons/nightshift#judging). The weights are available points, not a self-assessed score. Integration breaks ties.
+**19 December 2026 · Historical assessment before publication**
 
-| Points | What judges evaluate | Evidence to show |
-| ---: | --- | --- |
-| 25 | Tirion and SonarQube | Match [Tirion's session receipts](evidence/development/tirion-sessions.json) to the code. Open a real SonarQube issue, show the edit, then the analysis for that exact SHA. Verify the unchanged gate on substantive code on main. |
-| 25 | Omega | Follow [six specialist calls](evidence/development/agent-review.json) and their checkpoints. Reproduce the force-stop test, show the same task resuming, then inspect a separate six-hour unattended log. |
-| 20 | Integration · tie-breaker | Follow one finding key from Scout to Planner, its worktree, Tirion session, tested diff, SonarQube analysis ID, gate and review link. Show how missing evidence stops publication. |
-| 20 | Would a real team leave it running? | Show a real repository, the narrow rule allowlist, duplicate protection, CI failure handling, limits and the morning handover. Review remains human. |
-| 10 | Video | Follow the [168-second shot list](DEMO_SCRIPT.md). Include both tools and an actual stop and recovery. Keep it under three minutes. |
+[Official rubric and FAQ](https://www.wemakedevs.org/hackathons/nightshift#judging) · [Rules](https://www.wemakedevs.org/hackathons/nightshift/rules) · [Repository](https://github.com/Rohan-Bhandari162/repo-nightwatch) · [Main gate](https://sonarcloud.io/dashboard?id=Rohan-Bhandari162_repo-nightwatch&branch=main)
 
-## Reproduce the recovery check
+Only finalists receive marks. The categories and maxima below are official. Readiness judgments are independent. Integration breaks ties. The combined evidence does not establish a 90+ result. A project that misses eligibility can receive no judging opportunity, regardless of engineering quality.
 
-Run `npm ci --ignore-scripts`, then `npm run test:recovery` with Node 22.18+ and Git. The test starts a real compiler, kills the runner and starts a new process. Check the two PIDs, the same logical task ID and a single fixer entry. The external operations in that test use controlled adapters. This test alone does not establish a connected repair or the overnight duration.
+## A · Criterion review
 
-## Separate bonuses
+| Official criterion | Max | Verified evidence | Gap and improvement | Owner and verification |
+| --- | ---: | --- | --- | --- |
+| How well you used Tirion and SonarQube | 25 | Earlier development writes in three modules, 11 historical findings, passing PR and public main. Real offline CLI scan in the new lab. | Primary use is uncertain. Two original editing turns were incomplete. Public analysis cannot cover the private changes. | Participant records genuine new work and reconciles contributions. Confirm primary use with organizers if unclear. Compare the final SHA with analysis revision and event gate. See CONTRIBUTIONS.md, evidence/proof/main.json and evidence/proof/branch=main.json. |
+| How well you used Omega | 25 | Six roles, 36 successful consultations in six rounds, 36 distinct scans, 21,600,035 active milliseconds. Midpoint and final hashes match. Forced termination recovered in both controlled and live read-only checks. | Six hours cover observation on an earlier revision. No independent proof of participant inactivity. | Automated verification completed. Participant confirms an untouched run and provides reviewed access. See evidence/proof/replay.txt, evidence/proof/live-recovery.txt and evidence/proof/check.txt. |
+| How well the two tools work together | 20 | Omega consumes Sonar results and calls Tirion's actual offline scanner. A real deterministic edit passed fixture contracts. Two proposals were rejected. | No successful Tirion-generated, candidate-gated cloud repair. The integration test double proves the local contract only. | Automated fixture complete. A separately authorized eligible issue, Tirion edit, test receipt, candidate CI and exact gate would strengthen this category. See evidence/proof/lab and evidence/proof/release.txt. |
+| Would a real team leave this running? | 20 | Read-only default, approval interlock, state checksums, receipt recovery, duplicate checks, gated retries, tested keyboard dashboard and auditable patch. | No multi-host lock, trusted checkout required, current vulnerability advisory assessment missing. Real publication path remains untested. | Code and tests completed. Operator verifies access, approved advisory scan and residual risks before enabling any writes. See SECURITY.md and evidence/proof/browser.json. |
+| Demo video | 10 | Private narrated draft shows agent roles, recorded crash, overnight replay, separate controlled lab evidence and limits. | Direct Tirion coding footage and final judge-access link are missing. Historical shot summaries alone are insufficient. | Participant supplies an authentic coding clip and reviews the final cut at 180 seconds or less. See DEMO_SCRIPT.md and evidence/proof/video.txt. |
 
-For the morning report, lead with what changed, verification, failures and who needs to act. Preserve the original timestamps. Distinguish branch fixes from merged changes. Share the report only after reviewing the content. [Social drafts](SOCIAL_POSTS.md) require owner approval before publication.
+## B · Qualification and release checklist
 
-Do not use a development transcript, time spent waiting for a model, or a scan of a README-only default branch as qualifying proof. Missing evidence stays missing.
+| State | Requirement | Evidence or action |
+| --- | --- | --- |
+| Confirm | Solo or one team of up to four. Every member registered. Personal code and data. | Participant attestation and registration. Respect the event code of conduct. |
+| Partial | Work created from 17 December 00:01 through 23 December 23:59 IST. | Initial GitHub commit dated 18 December and two dated public analyses. Verify project creation and ownership independently. |
+| Partial | New public repository, open license, README and no exposed credentials. | MIT and README present. Changes were private at the time of this assessment. Confirm history and review every public export. |
+| At risk | Tirion was primary. Other assistants disclosed. | README identifies Codex. Do not imply a new session retroactively satisfies the rule. |
+| Verified for public main | Event SonarQube gate passes on substantive code. | PR 1 at 43d533a and main at ac4ab4d each report OK. Gate assignment and historical settings were not independently proven. Recheck after changes. |
+| Verified duration | Unattended Omega evidence and restart. | Original archive and logs preserved. Participant must confirm no responses or interventions. Provide reviewed log access. |
+| Pending | Demo, feedback and submission. | Record true development work. Do not portray a fixture as a real production incident. Keep it in QA only if organizers question its inclusion. Finalists should expect an independent restart test. |
+| Pending | Judge access and final CI. | Only after owner approval. Run checks on the exact shared revision. Test links as a judge. The GitHub artifact is temporary and may require sign-in. |
+
+## C · Next decisions
+
+1. Start with the Tirion task in TIRION_TASK.md. Preserve both successful and unsuccessful records.
+2. Confirm registration, event eligibility, creation dates, attribution and actual non-intervention. If Tirion was secondary, explain the facts to organizers before asserting qualification.
+3. Review the draft. Use the genuine six-hour footage and actual restart. Do not misrepresent controlled tests. The morning report bonus is separate. Social posts and the star draw are optional.
+4. Approve a minimal source and evidence release only when ready. Keep the checkpoint archive and full session exports private. Check CI, main SHA and Sonar again after any change.
+5. Complete the mandatory feedback and submission at the official site by **23 December 2026, 11:59 PM IST**. No form has been submitted.

@@ -10,7 +10,7 @@ import {
 	appendFileSync,
 } from "node:fs";
 import { resolve, join } from "node:path";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
 import {
 	FileOmegaDurableTaskJournalStore,
@@ -19,7 +19,13 @@ import {
 } from "@future-agi/omega-core";
 import { roles, runShiftFlow, type Role } from "./workflow.ts";
 import { consult } from "./agents.ts";
-import { recoverLedger, record, readEvents, type EventRow } from "./ledger.ts";
+import {
+	restoreTextLogs,
+	recoverLedger,
+	record,
+	readEvents,
+	type EventRow,
+} from "./ledger.ts";
 import { triage, type Finding } from "./triage.ts";
 import { writeReport } from "./report.ts";
 import {
@@ -32,6 +38,8 @@ import {
 } from "./cloud.ts";
 import {
 	fix,
+	approvalFor,
+	revalidateFinding,
 	taskKey,
 	verifyLocal,
 	publishCandidate,
@@ -69,15 +77,72 @@ type State = {
 	tasks: Record<string, Task>;
 	round?: Round;
 	due: number;
+	pendingScan?: {
+		task: string;
+		round: string;
+		result: string;
+		evidence: Evidence;
+	};
 };
 const reason = (e: unknown) =>
 	e instanceof Hold || e instanceof ServiceError
 		? e.message
 		: "Operation failed. Review local diagnostics";
-const pending = (t: Task) => !t.pr && !t.failure && Boolean(t.candidate);
-function saveJson(file: string, v: unknown) {
-	writeFileSync(`${file}.new`, JSON.stringify(v), { flush: true, mode: 0o600 });
-	renameSync(`${file}.new`, file);
+const pending = (t: Task) =>
+	!t.pr &&
+	!t.failure &&
+	Boolean(t.candidate || (t.tests && t.session && !t.intent));
+function checksum(state: State) {
+	return createHash("sha256").update(JSON.stringify(state)).digest("hex");
+}
+export function saveCheckpoint(file: string, state: State) {
+	const tmp = file + "." + randomUUID() + ".new";
+	writeFileSync(tmp, JSON.stringify({ ...state, checksum: checksum(state) }), {
+		flag: "wx",
+		flush: true,
+		mode: 0o600,
+	});
+	renameSync(tmp, file);
+}
+function loadCheckpoint(file: string): State {
+	const { checksum: stored, ...state } = JSON.parse(readFileSync(file, "utf8"));
+	requireFact(
+		stored === checksum(state) && /^[a-f0-9-]{36}$/.test(state.id),
+		"Unverified checkpoint. Preserve it and inspect before continuing",
+	);
+	return state;
+}
+function settleScan(dir: string, state: State, recovering: boolean) {
+	const pending = state.pendingScan;
+	if (!pending) return;
+	const found = recovering
+		? readEvents(dir).filter(
+				(e) =>
+					e.shift === state.id &&
+					e.operation === "scan" &&
+					e.evidence.round === pending.round,
+			)
+		: [];
+	requireFact(
+		found.length <= 1 &&
+			found.every(
+				(e) =>
+					e.task === pending.task &&
+					e.result === pending.result &&
+					JSON.stringify(e.evidence) === JSON.stringify(pending.evidence),
+			),
+		"Conflicting scan receipt",
+	);
+	if (!found.length)
+		record(dir, {
+			agent: "omega",
+			operation: "scan",
+			result: pending.result,
+			evidence: pending.evidence,
+			task: pending.task,
+			shift: state.id,
+		});
+	state.pendingScan = undefined;
 }
 function acquire(dir: string) {
 	const path = join(dir, "supervisor.lock");
@@ -103,13 +168,19 @@ function acquire(dir: string) {
 	}
 	return () => unlinkSync(path);
 }
+export const allowsRepair = (advice?: string) =>
+	Boolean(
+		advice &&
+			/^ALLOW\b/.test(advice) &&
+			!/\b(HOLD|DENY|REJECT|UNSAFE)\b/i.test(advice),
+	);
 export function gateDecision(
 	ci: string,
 	findings: Finding[],
 	cfg: Config,
 	tasks: Record<string, Task>,
 ) {
-	if (ci !== "passed" && ci !== "absent") return [];
+	if (ci !== "passed" && (ci !== "absent" || cfg.mode === "repair")) return [];
 	return triage(
 		findings,
 		cfg.project,
@@ -135,7 +206,7 @@ export async function supervise(opts: {
 	try {
 		recoverLedger(dir);
 		const previous: State | undefined = existsSync(file)
-			? JSON.parse(readFileSync(file, "utf8"))
+			? loadCheckpoint(file)
 			: undefined;
 		if (action === "resume") {
 			requireFact(
@@ -178,7 +249,12 @@ export async function supervise(opts: {
 		const store = new FileOmegaDurableTaskJournalStore(
 			join(cpDir, `${state.id}.jsonl`),
 		);
-		const save = () => saveJson(file, state);
+		const save = () => saveCheckpoint(file, state);
+		if (action === "resume") {
+			restoreTextLogs(dir);
+			settleScan(dir, state, true);
+			save();
+		}
 		let last = performance.now();
 		function tick() {
 			const now = performance.now();
@@ -362,9 +438,16 @@ export async function supervise(opts: {
 				}
 				if (role === "planner") {
 					const waiting = Object.values(state.tasks).find(pending);
-					if (waiting?.candidate && cfg.mode === "repair") {
+					if (waiting && cfg.mode === "repair") {
+						if (!waiting.candidate)
+							requireFact(
+								r.head === waiting.base && r.ci === "passed",
+								"Pending edit needs fresh base and CI",
+							);
 						r.task = waiting.id;
-						note("reconcile", "waiting", { revision: waiting.candidate });
+						note("reconcile", "waiting", {
+							revision: waiting.candidate ?? waiting.base,
+						});
 						return;
 					}
 					const plan = r.plans?.[0];
@@ -444,6 +527,16 @@ export async function supervise(opts: {
 				}
 				if (role === "verifier") {
 					if (!task.candidate) {
+						if (
+							task.tests &&
+							process.env.NIGHTWATCH_APPROVED_PATCH !== approvalFor(task)
+						) {
+							note("approval", "hold", {
+								reason: "Review tested worktree before publication",
+								approval: approvalFor(task),
+							});
+							return;
+						}
 						let edit: Awaited<ReturnType<typeof verifyLocal>>;
 						try {
 							edit = await verifyLocal(task, cfg, note);
@@ -464,6 +557,16 @@ export async function supervise(opts: {
 							await fix(task, cfg, save, noteFor("fixer"), consume);
 							edit = await verifyLocal(task, cfg, note);
 						}
+						const approval = approvalFor(task);
+						if (process.env.NIGHTWATCH_APPROVED_PATCH !== approval) {
+							note("approval", "hold", {
+								reason: "Review tested worktree before publication",
+								approval,
+							});
+							return;
+						}
+						await revalidateFinding(api, task, cfg.project);
+						note("approval", "verified", { approval });
 						await publishCandidate(api, task, edit, save, note);
 					}
 					const candidate = task.candidate;
@@ -480,6 +583,12 @@ export async function supervise(opts: {
 						analysis: scan.id,
 						revision: candidate,
 						url: api.dashboard(task.branch),
+					});
+					return;
+				}
+				if (!task.candidate) {
+					note("pull_request", "skipped", {
+						reason: "Patch awaiting human approval",
 					});
 					return;
 				}
@@ -537,7 +646,7 @@ export async function supervise(opts: {
 							cfg.mode === "repair" &&
 							role === "planner" &&
 							!active() &&
-							!/^ALLOW\b/.test(a?.text ?? "")
+							!allowsRepair(a?.text)
 						)
 							r.plans = [];
 						if (
@@ -613,7 +722,6 @@ export async function supervise(opts: {
 						act,
 						(cp) => {
 							r.cp = cp;
-							save();
 							log("omega", "checkpoint", cp.phase, {
 								id: cp.id,
 								step: cp.superstep,
@@ -638,17 +746,28 @@ export async function supervise(opts: {
 					(!t.candidate || t.intent || !r.problem?.match(/HTTP (429|5\d\d|0)$/))
 				)
 					t.failure = r.problem ?? "Interrupted operation";
-				log("omega", "scan", "hold", {
-					reason: r.problem ?? "Inspect incomplete workflow journal",
-				});
-			} else
-				log("omega", "scan", "completed", { revision: r.head ?? "unknown" });
+			}
+			tick();
+			state.pendingScan = {
+				round: r.id,
+				task: r.task ?? r.id,
+				result: ok ? "completed" : "hold",
+				evidence: {
+					...(ok
+						? { revision: r.head ?? "unknown" }
+						: { reason: r.problem ?? "Inspect incomplete workflow journal" }),
+					round: r.id,
+					activeMs: state.activeMs,
+				},
+			};
 			const backoff = Math.max(
 				r.retry ?? 0,
 				1000 * cfg.interval * 2 ** Math.min(state.errors, 4),
 			);
 			state.round = undefined;
 			state.due = Date.now() + backoff;
+			save();
+			settleScan(dir, state, false);
 			save();
 			if (action === "once") break;
 			log("omega", "poll", "idle", { seconds: Math.ceil(backoff / 1000) });

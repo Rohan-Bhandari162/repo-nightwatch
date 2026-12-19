@@ -1,3 +1,4 @@
+import { allowedPath } from "./triage.ts";
 import { setTimeout as delay } from "node:timers/promises";
 import type { Finding } from "./triage.ts";
 
@@ -114,6 +115,7 @@ export function client(
 	config: Config,
 	request: Fetcher = fetch,
 	env: NodeJS.ProcessEnv = process.env,
+	timing = { timeoutMs: 20000, backoffMs: 1000 },
 ) {
 	const sonar =
 		config.region === "eu" ? "https://sonarcloud.io" : "https://sonarqube.us";
@@ -124,6 +126,7 @@ export function client(
 		q: Query = {},
 		method = "GET",
 		body?: unknown,
+		approval?: string,
 	): Promise<T> => {
 		const git = service === "GitHub";
 		const url = new URL((git ? root : `${sonar}/api`) + path);
@@ -137,6 +140,20 @@ export function client(
 				(git && config.mode === "repair" && ["POST", "PUT"].includes(method)),
 			"Write disabled",
 		);
+		if (method !== "GET") {
+			const validPath =
+				method === "POST"
+					? path === "/git/refs" || path === "/pulls"
+					: path.startsWith("/contents/") &&
+						allowedPath(path.slice("/contents/".length));
+			requireFact(
+				validPath &&
+					approval &&
+					/^[a-f0-9]{64}$/.test(approval) &&
+					approval === env.NIGHTWATCH_APPROVED_PATCH,
+				"Human patch approval required",
+			);
+		}
 		const token = git ? env.GITHUB_TOKEN : env.SONAR_TOKEN;
 		const headers: Record<string, string> = {
 			Accept: "application/json",
@@ -151,7 +168,7 @@ export function client(
 					method,
 					headers,
 					redirect: "error",
-					signal: AbortSignal.timeout(20000),
+					signal: AbortSignal.timeout(timing.timeoutMs),
 					body: body ? JSON.stringify(body) : undefined,
 				});
 				if (!response.ok) {
@@ -176,12 +193,17 @@ export function client(
 					(problem.status > 0 && problem.status < 500)
 				)
 					throw problem;
-				await delay(1000 * 2 ** i);
+				await delay(timing.backoffMs * 2 ** i);
 			}
 		}
 	};
-	const git = <T>(path: string, q?: Query, method?: string, body?: unknown) =>
-		api<T>("GitHub", path, q, method, body);
+	const git = <T>(
+		path: string,
+		q?: Query,
+		method?: string,
+		body?: unknown,
+		approval?: string,
+	) => api<T>("GitHub", path, q, method, body, approval);
 	const sq = <T>(path: string, q: Query) => api<T>("SonarQube", path, q);
 	async function head(branch: string) {
 		const c = await git<{ sha: string }>(
@@ -193,19 +215,53 @@ export function client(
 	async function checks(sha: string) {
 		const runs = await git<{
 			total_count: number;
-			check_runs: { status: string; conclusion: string | null }[];
+			check_runs: {
+				status: string;
+				conclusion: string | null;
+				app?: { slug?: string };
+				details_url?: string;
+				name?: string;
+				id?: number;
+				head_sha?: string;
+			}[];
 		}>(`/commits/${sha}/check-runs`, { per_page: "100" });
 		const states = await git<{ total_count: number; state: string }>(
 			`/commits/${sha}/status`,
 			{ per_page: "100" },
 		);
 		requireFact(
-			Array.isArray(runs.check_runs) && Number.isInteger(states.total_count),
+			Array.isArray(runs.check_runs) &&
+				Number.isSafeInteger(states.total_count) &&
+				states.total_count >= 0,
 			"Invalid CI response",
 		);
 		if (runs.total_count !== runs.check_runs.length) return "unknown";
+		// Observation can run on the very commit being watched. Ignore only
+		// this active job, never a different workflow, a failure or a repair check.
+		const ownRun = env.GITHUB_RUN_ID;
+		const observing =
+			config.mode === "observe" &&
+			env.GITHUB_ACTIONS === "true" &&
+			env.GITHUB_SHA === sha &&
+			ownRun &&
+			/^[1-9]\d*$/.test(ownRun) &&
+			(env.GITHUB_JOB === "begin" || env.GITHUB_JOB === "finish");
+		const checks = runs.check_runs.filter(
+			(r) =>
+				!(
+					observing &&
+					r.status === "in_progress" &&
+					r.conclusion === null &&
+					r.app?.slug === "github-actions" &&
+					r.name === env.GITHUB_JOB &&
+					r.head_sha === sha &&
+					Number.isSafeInteger(r.id) &&
+					r.details_url === `${repoUrl}/actions/runs/${ownRun}/job/${r.id}`
+				),
+		);
+
 		if (
-			runs.check_runs.some(
+			checks.some(
 				(r) =>
 					r.status === "completed" &&
 					!["success", "neutral", "skipped"].includes(r.conclusion ?? ""),
@@ -214,16 +270,13 @@ export function client(
 		)
 			return "failed";
 		if (
-			runs.check_runs.some((r) => r.status !== "completed") ||
+			checks.some((r) => r.status !== "completed") ||
 			(states.total_count > 0 && states.state !== "success")
 		)
 			return "pending";
-		if (
-			states.total_count ||
-			runs.check_runs.some((r) => r.conclusion === "success")
-		)
+		if (states.total_count || checks.some((r) => r.conclusion === "success"))
 			return "passed";
-		return runs.total_count ? "unknown" : "absent";
+		return checks.length ? "unknown" : "absent";
 	}
 	async function analysis(branch: string) {
 		const r = await sq<{ analyses: { key: string; revision?: string }[] }>(
@@ -234,6 +287,8 @@ export function client(
 	}
 	async function issues(scope: Query) {
 		const list: Finding[] = [];
+		const seen = new Set<string>();
+		let total: number | undefined;
 		for (let page = 1; page <= 10; page++) {
 			const r = await sq<{ issues: unknown; paging: { total: number } }>(
 				"/issues/search",
@@ -245,8 +300,21 @@ export function client(
 					ps: "100",
 				},
 			);
-			list.push(...cleanIssues(r.issues));
-			requireFact(Number.isInteger(r.paging?.total), "Missing issue count");
+			const batch = cleanIssues(r.issues);
+			total ??= r.paging?.total;
+			requireFact(
+				Number.isSafeInteger(total) &&
+					total === r.paging?.total &&
+					total >= 0 &&
+					list.length + batch.length <= total &&
+					(total === 0 || batch.length > 0),
+				"Inconsistent issue count",
+			);
+			for (const issue of batch) {
+				requireFact(!seen.has(issue.key), "Duplicate issue page");
+				seen.add(issue.key);
+				list.push(issue);
+			}
 			if (list.length === r.paging.total) return list;
 		}
 		throw new Hold("Issue scan incomplete");
@@ -338,7 +406,10 @@ export function client(
 			state: "open",
 			per_page: "100",
 		});
-		requireFact(Array.isArray(open), "Invalid review list");
+		requireFact(
+			Array.isArray(open) && open.length < 100,
+			"Incomplete review list",
+		);
 		return open
 			.filter(
 				(p) =>

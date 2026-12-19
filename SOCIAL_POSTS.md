@@ -6,7 +6,7 @@ Both drafts are unpublished. Ask the owner before posting. Select the linked org
 
 If an AI code review crashes at 3 AM, should it write the fix twice?
 
-I’m building RepoNightwatch for the Night Shift hackathon. Tirion writes the code. Omega checkpoints each handoff. The test is pulling the plug mid-task.
+I’m building RepoNightwatch for the Night Shift hackathon. Tirion drafted agent modules. Codex also contributed. Omega checkpoints each handoff. The test is pulling the plug mid-task.
 
 @SonarSource @FutureAGI_ @WeMakeDevs
 
@@ -18,7 +18,7 @@ I’m building RepoNightwatch for the Night Shift hackathon. It starts with one 
 
 I want the original SonarQube finding, a small diff from Tirion, the tests that ran and a quality gate tied to that exact revision. A person still decides what merges.
 
-I’m using Tirion to build the project and Omega to carry the work from one specialist to the next. My recovery test follows one task across a forced stop. The key evidence is which steps ran again and which stayed finished.
+I used Tirion and Codex for development and Omega to carry the work from one specialist to the next. My recovery test follows one task across a forced stop. The key evidence is which steps ran again and which stayed finished.
 
 What would you want at the top of your morning report?
 

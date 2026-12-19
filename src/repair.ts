@@ -3,6 +3,7 @@ import { promisify } from "node:util";
 import { realpathSync, readFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { createHash } from "node:crypto";
+import ts from "typescript";
 import { builtinModules } from "node:module";
 import { dispatch } from "./worker.ts";
 import {
@@ -15,7 +16,7 @@ import {
 	type Config,
 	type Pull,
 } from "./cloud.ts";
-import { allowedPath, type Finding } from "./triage.ts";
+import { allowedPath, triage, type Finding } from "./triage.ts";
 
 export type Plan = {
 	key: string;
@@ -58,6 +59,10 @@ export function taskKey(key: string) {
 	return digest(`${repository}|${key}`).slice(0, 16);
 }
 export function proposal(source: string, plan: Plan) {
+	requireFact(
+		source.length <= 500000 && ["INFO", "MINOR"].includes(plan.severity),
+		"Unapproved repair scope",
+	);
 	const lines = source.split("\n");
 	const before = lines[plan.line - 1];
 	requireFact(
@@ -76,6 +81,18 @@ export function proposal(source: string, plan: Plan) {
 	requireFact(
 		m && builtinModules.includes(m[2]) && source.split(before).length === 2,
 		"Unsupported import",
+	);
+	const file = ts.createSourceFile(plan.path, source, ts.ScriptTarget.Latest);
+	requireFact(
+		file.statements.some(
+			(statement) =>
+				ts.isImportDeclaration(statement) &&
+				file.getLineAndCharacterOfPosition(statement.getStart(file)).line ===
+					plan.line - 1 &&
+				ts.isStringLiteral(statement.moduleSpecifier) &&
+				statement.moduleSpecifier.text === m[2],
+		),
+		"Not a top-level import",
 	);
 	const after = before.replace(`from ${m[1]}`, `from ${m[1]}node:`);
 	lines[plan.line - 1] = after;
@@ -97,6 +114,21 @@ export function confirmAnalysis(
 		"Candidate still has unresolved findings",
 	);
 	return { revision: scan.revision, id: scan.id, gate: scan.gate, clear: true };
+}
+// Kept outside the journal and worker environment. An approval covers one planned diff.
+export function approvalFor(t: Task) {
+	requireFact(
+		t.id === taskKey(t.plan.key) &&
+			t.branch === "nightwatch/" + t.id &&
+			shaPattern.test(t.base) &&
+			allowedPath(t.plan.path) &&
+			t.tests &&
+			/^[a-f0-9]{64}$/.test(t.tests),
+		"Invalid publication identity",
+	);
+	return digest(
+		JSON.stringify([repository, t.base, t.id, t.branch, t.plan.path, t.tests]),
+	);
 }
 export function canOpen(task: Task) {
 	const a = task.analysis;
@@ -173,12 +205,18 @@ export async function openReview(
 		"Human review required. No automatic merge.",
 	].join("\n\n");
 	verify(
-		await api.git<Pull>("/pulls", {}, "POST", {
-			title: `Use an explicit Node built-in import in ${t.plan.path}`,
-			head: t.branch,
-			base: "main",
-			body,
-		}),
+		await api.git<Pull>(
+			"/pulls",
+			{},
+			"POST",
+			{
+				title: `Use an explicit Node built-in import in ${t.plan.path}`,
+				head: t.branch,
+				base: "main",
+				body,
+			},
+			approvalFor(t),
+		),
 	);
 }
 const execute = promisify(execFile);
@@ -197,6 +235,9 @@ async function run(
 		GIT_CONFIG_GLOBAL: "/dev/null",
 		GIT_CONFIG_NOSYSTEM: "1",
 		...extra,
+		DO_NOT_TRACK: "1",
+		TIRION_DISABLE_TELEMETRY: "1",
+		SONAR_TELEMETRY_DISABLED: "true",
 	};
 	const { stdout } = await execute(command, args, {
 		cwd,
@@ -253,6 +294,11 @@ export async function fix(
 	);
 	const source = await run(root, "git", ["show", `${t.base}:${t.plan.path}`]);
 	const edit = proposal(source, t.plan);
+	requireFact(
+		!existsSync(resolve(".worktrees")) ||
+			realpathSync(resolve(".worktrees")) === resolve(".worktrees"),
+		"Unsafe worktree parent",
+	);
 	const folder = resolve(".worktrees", `${t.id}-${t.attempts + 1}`);
 	requireFact(!existsSync(folder), "Reconcile existing worktree");
 	const env = vortex(cfg);
@@ -337,7 +383,11 @@ export async function verifyLocal(t: Task, cfg: Config, note: Note) {
 		),
 	);
 	requireFact(
-		scan.data?.outcome === "clean" && scan.data?.complete === true,
+		scan.data?.outcome === "clean" &&
+			scan.data?.complete === true &&
+			scan.data.scanned_files > 0 &&
+			Array.isArray(scan.data.findings) &&
+			scan.data.findings.length === 0,
 		"Secret scan incomplete",
 	);
 	note("secret_scan", "passed");
@@ -353,6 +403,27 @@ export async function verifyLocal(t: Task, cfg: Config, note: Note) {
 	t.tests = digest(edit.expected);
 	note("tests", "passed", { content: t.tests, outputHash: digest(output) });
 	return { source, content: edit.expected };
+}
+export async function revalidateFinding(api: Cloud, t: Task, project: string) {
+	requireFact(
+		(await api.head("main")) === t.base &&
+			(await api.checks(t.base)) === "passed",
+		"Main or CI changed since review",
+	);
+	const current = await api.scan("main", t.base);
+	const eligible = triage(current.findings, project, new Set());
+	requireFact(
+		current.revision === t.base &&
+			eligible.some(
+				(p) =>
+					p.key === t.plan.key &&
+					p.path === t.plan.path &&
+					p.rule === t.plan.rule &&
+					p.line === t.plan.line &&
+					p.severity === t.plan.severity,
+			),
+		"Finding changed since review",
+	);
 }
 export async function publishCandidate(
 	api: Cloud,
@@ -379,10 +450,16 @@ export async function publishCandidate(
 		t.intent = "branch";
 		save();
 		note("branch", "started", { branch: t.branch });
-		await api.git("/git/refs", {}, "POST", {
-			ref: `refs/heads/${t.branch}`,
-			sha: t.base,
-		});
+		await api.git(
+			"/git/refs",
+			{},
+			"POST",
+			{
+				ref: `refs/heads/${t.branch}`,
+				sha: t.base,
+			},
+			approvalFor(t),
+		);
 		head = await api.head(t.branch);
 		requireFact(head === t.base, "Unexpected new head");
 	}
@@ -412,6 +489,7 @@ export async function publishCandidate(
 				sha: original.sha,
 				content: Buffer.from(edit.content).toString("base64"),
 			},
+			approvalFor(t),
 		);
 		head = r.commit.sha;
 	}

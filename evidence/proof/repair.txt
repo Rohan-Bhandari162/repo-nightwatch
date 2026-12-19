@@ -1,0 +1,28 @@
+CONTROLLED FIXTURES   |   Omega + deterministic edit   |   zero remote writes
+Evidence [workspace]/app/runs/repair-lab/48c6d679-53ab-454a-a385-e50d74de57d3
+
+SUCCESS  /  1080ba53-8d13-4ec9-b2b7-ae6dfc4b7ff4
+scout      FAIL  src/label.ts:1  /  explicit Node built-in imports
+planner    MINOR  /  one import only
+fixer      path  ->  node:path
+verifier   PASS  /  2 of 2 contracts
+verifier   PASS  /  Tirion offline scan
+publisher  PENDING  /  human review required
+reporter   RESTORED  /  disposable input verified
+review     LOCAL PATCH  /  review.patch
+
+REGRESSION  /  9b5124cf-f206-46bc-96fd-178c57b8d59c
+scout      FAIL  src/label.ts:1  /  explicit Node built-in imports
+planner    MINOR  /  one import only
+fixer      path  ->  node:path
+verifier   REJECT  /  filename regression
+publisher  BLOCKED  /  no review patch
+reporter   RESTORED  /  disposable input verified
+
+EXTRA-EDIT  /  8858fe58-e043-4a91-8149-ce67a4065c58
+scout      FAIL  src/label.ts:1  /  explicit Node built-in imports
+planner    MINOR  /  one import only
+fixer      path  ->  node:path
+verifier   REJECT  /  additional edit, execution blocked
+publisher  BLOCKED  /  no review patch
+reporter   RESTORED  /  disposable input verified

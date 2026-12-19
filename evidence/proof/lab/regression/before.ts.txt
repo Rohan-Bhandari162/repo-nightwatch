@@ -1,0 +1,2 @@
+import { basename } from "path";
+export function label(path: string) { return basename(path).toUpperCase(); }

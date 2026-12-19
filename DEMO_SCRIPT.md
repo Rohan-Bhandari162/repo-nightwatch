@@ -1,26 +1,23 @@
-# Recording plan · 2 minutes 48 seconds
+# Review cut • 2 minutes 24 seconds
 
-This is a shot list. Record the real run and replace the evidence cues with observed facts. A missing gate, an absent PR or an unsuccessful restart stays visible. Never narrate a result ahead of the screen.
+[This review cut](https://github.com/Rohan-Bhandari162/repo-nightwatch/blob/e22b23ce9c25a2fecbc5dc17a944f75c7f5ecfa3/media/RepoNightwatch-review.mp4) uses synthetic narration. It reuses the earlier real recovery capture and historical result summaries through 01:52. The last four panels are derived from the new test outputs. They are labeled as test results. They are not a recording of Tirion editing code. Keep the full original logs private.
 
-| Elapsed | Capture | Voiceover |
+| Time | Show | What the viewer should learn |
 | --- | --- | --- |
-| 0–12 s | Open the selected public repository and a real unresolved finding. Hold on its rule and location. | “One small code smell is easy to overlook. Can I trust an overnight worker to fix it once, even if it loses power?” |
-| 12–30 s | Show the real Tirion plan and a completed file edit. Match it to the commit. Include Vortex guidance from the connected workspace. | “I planned and built the workflow with Tirion. Here’s the code it changed and the feedback SonarQube gave it.” |
-| 30–47 s | Show the backed-up finding, risk decision, branch and Omega step IDs. | “Scout brings in the finding. Planner checks the rule, path and risk. This task is isolated on its own branch.” |
-| 47–66 s | Capture Tirion starting, its actual edit and a minimal Git diff. Freeze the task ID and commit. | “Omega hands a narrowly scoped edit to Tirion. Verification checks the files that actually changed.” |
-| 66–88 s | During an actual incomplete operation, show the live process ID and saved checkpoint, then force-stop only the runner. Leave the terminal and clock in view. | “Keep an eye on the task ID. Here’s the last durable checkpoint. I’m ending this worker while it is still busy.” |
-| 88–109 s | Resume the same run in the same state directory. Show the next step and before/after ledger entries side by side. | “The process has changed. The work keeps its identity. Here’s what ran again and how many times the fixer was dispatched.” |
-| 109–131 s | Show the real tests, candidate SHA, analysis ID and gate. Open the resulting PR if one exists. | “The gate must belong to this revision. A passing check on another commit cannot authorize a pull request. Merging stays with the reviewer.” |
-| 131–156 s | Show a separate uninterrupted run, first and last timestamps, idle scans, failures and the morning handover. | “This is the separate overnight run. The report tells me what changed, what went wrong and what needs my attention first.” |
-| 156–168 s | End on the public project, current main-branch gate and review links. | “You can check the run, inspect the patch and make the decision yourself.” |
+| 00:00–00:11 | Morning decision | Two old warnings can outlive their cause. |
+| 00:11–00:24 | Earlier development receipts | Name Tirion’s drafts, incomplete turns and Codex contributions accurately. Replace or supplement this with real coding footage. |
+| 00:24–00:38 | Six roles | Follow one advisory round and the handoffs. |
+| 00:38–00:57 | Captured forced restart | Watch the worker exit during compilation and resume at the verifier. One fixer call. Remote services controlled. |
+| 00:57–01:10 | Separate live-service check | Distinguish read-only recovery from the planned handoff. |
+| 01:10–01:25 | Workflow and digest checks | Six active hours. Six rounds. Thirty-six unique scans. |
+| 01:25–01:52 | History and gates | Explain NONE on the old main revision, the later OK checks, PR status and zero repairs overnight. |
+| 01:52–02:00 | Separate controlled lab | Show the actual local contract failure. |
+| 02:00–02:08 | Verified patch | The rule produced the diff. Tirion scanned the result. |
+| 02:08–02:16 | Rejections | The second fixture already contained a filename defect. A third candidate violated edit scope. |
+| 02:16–02:24 | Release decision | The green public gate does not cover the private tree. Human approval remains required. |
 
-## Before recording
+## Before judging
 
-- Record the build as it happens or open a genuine saved Tirion session and label it as history. Keep setup credentials, home directories, environment dumps and raw session exports off screen.
-- Capture a process listing first. On Linux target the exact runner PID with `kill -KILL <pid>`. In PowerShell use `Stop-Process -Id <pid> -Force`. Do not stop every Node process.
-- The recovery trial and six-hour soak are separate. Show labels and original timestamps when cutting between them. Never use the controlled unit-test adapters to represent live service results.
-- Keep the recording below 180 seconds. Check duration, audio, public access, legibility and redactions before submitting any link.
+Reserve up to 30 extra seconds for the participant's genuine Tirion editing clip. Use the task in TIRION_TASK.md. Show a real test before and after and readable contribution labels. Do not reconstruct a session, invent output or claim that the lab ran overnight. The official rules prohibit staged demos. If uncertain, keep the fixture exercise in the private QA package and demonstrate the live monitoring path instead. Keep the finished duration under three minutes. Review the final frames for private information. Verify every link after approved publication.
 
-## Live recovery capture
-
-Run `npm run test:live-recovery` on Linux in a separate terminal. Keep the SIGKILL line and the restored shift, task and checkpoint IDs visible. Compare the printed evidence directory with the matching lines in its runs/events.jsonl. Count one Scout repository read and one pass through planning and the edit policy. This demonstration uses live service reads. Show the separate compiler interruption with `npm run test:recovery` if time permits. Attribute the first PR's security corrections to the reviewer.
+To reproduce the technical scenes use TESTING.md. Take all IDs for a restart from one recording. Later reruns have different IDs. See [captions](demo/demo.srt) and the [evidence map](EVIDENCE_INDEX.md).

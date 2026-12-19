@@ -1,0 +1,4 @@
+stream|codec_name=h264|width=1280|height=720|duration=144.000000
+stream|codec_name=aac|duration=144.034104
+stream|codec_name=mov_text|width=N/A|height=N/A|duration=143.870000
+Decoded successfully
