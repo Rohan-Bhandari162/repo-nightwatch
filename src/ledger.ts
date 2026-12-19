@@ -46,7 +46,12 @@ function validate(row: EventRow) {
 export function readEvents(dir: string): EventRow[] {
 	const file = join(dir, "events.jsonl");
 	if (!existsSync(file)) return [];
-	const rows = readFileSync(file, "utf8").split("\n");
+	return parseEvents(readFileSync(file, "utf8"));
+}
+
+// Replay must parse the same bytes that passed the digest check.
+export function parseEvents(text: string): EventRow[] {
+	const rows = text.split("\n");
 	// Only newline-terminated rows have been committed by the writer.
 	rows.pop();
 	return rows.map((line) => validate(JSON.parse(line)));

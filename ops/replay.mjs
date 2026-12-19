@@ -1,21 +1,40 @@
 // Read-only replay of the archived run. No credentials, inference, or remote calls.
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, realpathSync, lstatSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readEvents } from "../src/ledger.ts";
+import { parseEvents } from "../src/ledger.ts";
 import { roles } from "../src/workflow.ts";
 import { duration, summarize, writeReport } from "../src/report.ts";
 
-const dir = process.argv[2] ?? "runs";
+// Arguments select a mode. No argument is ever used as a path.
+const args = process.argv.slice(2);
+const overnightOnly =
+	args.length === 1 &&
+	["--overnight-only", "evidence/overnight"].includes(args[0]);
+const withFollowup =
+	args.length === 0 ||
+	(args.length === 2 &&
+		args[0] === "evidence/overnight" &&
+		args[1] === "evidence/recheck");
+if (!overnightOnly && !withFollowup)
+	throw new Error("Use npm run replay or npm run replay -- --overnight-only");
+function readArchive(url) {
+	const file = fileURLToPath(url);
+	if (realpathSync(file) !== file || !lstatSync(file).isFile())
+		throw new Error("Unsafe evidence entry");
+	return readFileSync(file);
+}
 const digest = (data) => createHash("sha256").update(data).digest("hex");
-const bytes = readFileSync(join(dir, "events.jsonl"));
+const bytes = readArchive(
+	new URL("../evidence/overnight/events.jsonl", import.meta.url),
+);
 const finalHash =
 	"df16fbf458b4fedcfe4b021b679298277b8a652cd38a553290ac7a73905ddae1";
 const midHash =
 	"e7b607e70cba76ac3b444dc61a3910767bd4f6e6544d3425ef53a6a58c34613b";
 assert.equal(digest(bytes), finalHash, "Journal differs from run 50341735446");
-const rows = readEvents(dir);
+const rows = parseEvents(bytes.toString("utf8"));
 const s = summarize(rows);
 assert.equal(rows.length, s.events.length);
 const lines = bytes.toString().split("\n");
@@ -36,14 +55,19 @@ const log = rows.map(
 			JSON.stringify(r.evidence),
 		].join(" ") + "\n",
 );
-assert.equal(
-	readFileSync(join(dir, "night-shift.log"), "utf8"),
-	log.join(""),
+assert.ok(
+	readArchive(
+		new URL("../evidence/overnight/night-shift.log", import.meta.url),
+	).equals(Buffer.from(log.join(""))),
 	"Run log mismatch",
 );
-assert.equal(
-	readFileSync(join(dir, "recovery.log"), "utf8"),
-	log.filter((_, i) => rows[i].operation === "resume").join(""),
+assert.ok(
+	readArchive(
+		new URL("../evidence/overnight/recovery.log", import.meta.url),
+	).equals(
+		Buffer.from(log.filter((_, i) => rows[i].operation === "resume").join("")),
+	),
+	"Recovery log mismatch",
 );
 const first = rows[0],
 	end = rows.at(-1);
@@ -82,7 +106,7 @@ for (const row of s.find("scan", "completed")) {
 }
 console.log("RepoNightwatch   /   GitHub Actions 50341735446");
 console.log("Ledger matches both job digests and both text logs.");
-console.log(first.at, "to", end.at);
+
 console.log(
 	"Active time",
 	duration(s.runtime),
@@ -90,7 +114,9 @@ console.log(
 	Math.max(...step),
 	"ms",
 );
-console.log("Handoff", rows[handoff].at, "  Resumed", rows[handoff + 1].at);
+console.log(
+	"One handoff and one resume verified. See the report for timestamps.",
+);
 console.log(
 	s.completed,
 	"unique scans  | ",
@@ -112,31 +138,25 @@ console.log(
 	" |  Unresolved",
 	s.unresolved.length,
 );
-console.log(
-	"Last observed gates   main",
-	s.gate,
-	"  PR",
-	s.latest("pr_gate")?.result,
-);
 let followup;
-if (process.argv[3]) {
-	const follow = process.argv[3];
+if (withFollowup) {
+	const follow = readArchive(
+		new URL("../evidence/recheck/events.jsonl", import.meta.url),
+	);
 	assert.equal(
-		digest(readFileSync(join(follow, "events.jsonl"))),
+		digest(follow),
 		"98c70018adb98f4d9a3bcfef7b94f41aa6274238224a3ed23e6eb977454eb5b3",
 		"Unexpected follow-up journal",
 	);
-	const check = summarize(readEvents(follow));
+	const check = summarize(parseEvents(follow.toString("utf8")));
 	followup = check.latest("head_recheck");
 	assert.ok(
 		followup &&
 			check.completed === 1 &&
-			followup.evidence.revision === s.latest("repository").evidence.revision,
+			followup.evidence.revision === s.latest("repository").evidence.revision &&
+			followup.result === "verified" &&
+			followup.evidence.ci === "passed",
 	);
-	console.log(
-		"CI pending during shift. Separate recheck:",
-		followup.evidence.ci,
-		followup.at,
-	);
-} else console.log(s.attention);
+	console.log("Independent CI recheck passed on the monitored revision.");
+}
 writeReport("reports/replay", rows, followup);

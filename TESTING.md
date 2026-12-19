@@ -33,7 +33,7 @@ The baseline passed 43 tests. Intermediate runs cover different revisions. Earli
 Use the checked-in logs below. For the separate state verifier, extract the [original artifact](https://github.com/Rohan-Bhandari162/repo-nightwatch/raw/e22b23ce9c25a2fecbc5dc17a944f75c7f5ecfa3/media/nightwatch-evidence-50341735446.zip) to a different directory.
 
 ```bash
-node ops/replay.mjs evidence/overnight evidence/recheck
+npm run replay
 ```
 
 Open reports/replay/morning-report.html. The original artifact remains unchanged. To validate the original state, change to the extracted shift root and run Node with the absolute path to the source ops/verify-shift.mjs followed by resume. This verifier reads the archived files without launching the supervisor.

@@ -1,0 +1,6 @@
+# Evidence digests and the replay compare exact bytes on every operating system.
+evidence/overnight/** -text
+evidence/recheck/** -text
+evidence/original/** -text
+evidence/replay/** -text
+evidence/proof/** -text

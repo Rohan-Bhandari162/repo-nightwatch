@@ -111,11 +111,12 @@ export type Pull = {
 	head: { sha: string; ref: string; repo: { full_name: string } };
 	base: { ref: string };
 };
+const defaultTiming = Object.freeze({ timeoutMs: 20000, backoffMs: 1000 });
 export function client(
 	config: Config,
 	request: Fetcher = fetch,
 	env: NodeJS.ProcessEnv = process.env,
-	timing = { timeoutMs: 20000, backoffMs: 1000 },
+	timing: Readonly<{ timeoutMs: number; backoffMs: number }> = defaultTiming,
 ) {
 	const sonar =
 		config.region === "eu" ? "https://sonarcloud.io" : "https://sonarqube.us";

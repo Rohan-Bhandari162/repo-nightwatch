@@ -30,7 +30,7 @@ Use Node.js 22.18 or later, npm and Git. The default suite needs no accounts or 
 npm ci --ignore-scripts --no-audit --no-fund
 npm run check
 npm run test:recovery
-npm run replay -- evidence/overnight evidence/recheck
+npm run replay
 ```
 
 The recovery command creates a temporary test run. One Node process starts the real TypeScript compiler at the verifier step. The parent forcibly terminates that runner. A second process opens the saved graph checkpoint and Omega tool journal. The test fails if the task identity changes, if the fixer runs twice or if the resumed verifier cannot finish. Unit tests use controlled adapters for the external services.

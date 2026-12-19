@@ -7,10 +7,10 @@ The [18–19 December run](https://github.com/Rohan-Bhandari162/repo-nightwatch/
 With dependencies installed, use the included copy of the original journal and logs. The separate follow-up provides the later CI result.
 
 ```sh
-npm run replay -- evidence/overnight evidence/recheck
+npm run replay
 ```
 
-The second directory is optional. It is a separate journal from a later live read-only recovery test. The command works offline and writes only to `reports/replay/`. It checks the final journal and its midpoint prefix against the SHA-256 values in the two job logs, then checks the human-readable logs, shift identity, active-clock continuity, role coverage, handoff and distinct consultation IDs. A modified journal fails before a report is written. Do not reuse these fixed digests for another shift. To inspect a new workflow artifact with its own state use `node ops/verify-shift.mjs resume` from a reviewed checkout.
+The default includes a separate journal from a later live read-only recovery test. Use `npm run replay -- --overnight-only` to omit that check. The replay accepts only the bundled files, refuses symlinks and parses each journal directly from the verified bytes. The command works offline and writes only to `reports/replay/`. It checks the final journal and its midpoint prefix against the SHA-256 values in the two job logs, then checks the human-readable logs, shift identity, active-clock continuity, role coverage, handoff and distinct consultation IDs. A modified journal fails before a report is written. Do not reuse these fixed digests for another shift. To inspect a new workflow artifact with its own state use `node ops/verify-shift.mjs resume` from a reviewed checkout.
 
 ## Read the report
 
